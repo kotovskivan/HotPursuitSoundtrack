@@ -157,6 +157,12 @@ ol.list li::before{content:counter(n);position:absolute;left:12px;top:50%;width:
 ol.list li:nth-child(even)::before{background:linear-gradient(90deg,var(--blue),#0b3fb0)}
 .note{margin:12px 0 0;color:var(--muted);font-size:14px}
 .alerts{display:grid;gap:12px}
+/* 02.12 выпуск: «Что нового» — как на сайте Heat */
+dl.log{margin:0 0 12px;display:grid;gap:8px}
+dl.log div{display:grid;grid-template-columns:120px 1fr;background:var(--plate);border:1px solid var(--line)}
+dl.log dt{padding:12px 16px;font:italic 800 20px/1.2 Bahnschrift,"Arial Narrow",sans-serif;color:var(--amber)}
+dl.log dt small{display:block;font:12px "Segoe UI",sans-serif;color:var(--muted)}
+dl.log dd{margin:0;padding:12px 16px;color:#d5dae4}
 .alert{position:relative;padding:18px 22px 20px;background:var(--plate);border:1px solid var(--line);border-top:3px solid var(--red)}
 .alert.amber{border-top-color:var(--amber)}
 .alert h3{margin:0 0 8px;font:italic 800 20px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--red2)}
@@ -284,11 +290,8 @@ footer p{margin:0 0 6px}
     <ol class="list"><li>{{n1}}</li><li>{{n2}}</li><li>{{n3}}</li></ol>
   </section>
   <section id="status">
-    <h2><span class="n">03</span>{{hStatus}}</h2>
-    <div class="alerts">
-      <div class="alert amber"><h3>{{hProg}}</h3><p>{{prog}}</p></div>
-      <div class="alert"><h3>{{hOff}}</h3><p>{{off}}</p></div>
-    </div>
+    <h2><span class="n">03</span>{{!status_h}}</h2>
+    {{!status}}
   </section>
 </div></div>
 </main>

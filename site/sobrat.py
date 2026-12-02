@@ -90,6 +90,7 @@ def main():
     template = (ROOT / "shablon.html").read_text(encoding="utf-8")
     need = sorted(set(re.findall(r"\{\{([\w .-]+?)(?:\|attr)?\}\}", template)) |
                   ({f"log {v}" for v, _ in versions} if released else set()) |   # «Что нового» — только после выпуска
+                  ({"hLog"} if released else {"hStatus", "hProg", "prog"}) | {"hOff", "off"} |   # 02.12: раздел 03 строит сборщик
                   {"seo_title", "seo_desc", "og_locale", "lang_name", "suggest",
                    "soon", "download", "source", "guide", "hubReady", "hubSoon"})
 
@@ -231,8 +232,18 @@ def main():
                  for k, n, s in tiles if cfg.get(k)]
         more = f'<div class="cta-more">{"".join(tiles)}</div>' if tiles else ""
 
+        # 02.12 выпуск: раздел 03 — до выпуска «Как дела» (в работе + офлайн), после — «Что нового» (версии сверху вниз) + офлайн
+        off_alert = f'<div class="alert"><h3>{T["hOff"]}</h3><p>{T["off"]}</p></div>'
+        if released:
+            status_h = T["hLog"]
+            status = ('<dl class="log">' + "".join(f'<div><dt>{esc(v)}<small>{esc(d)}</small></dt><dd>{T["log " + v]}</dd></div>' for v, d in versions)
+                      + f'</dl><div class="alerts">{off_alert}</div>')
+        else:
+            status_h = T["hStatus"]
+            status = f'<div class="alerts"><div class="alert amber"><h3>{T["hProg"]}</h3><p>{T["prog"]}</p></div>{off_alert}</div>'
+
         special = {
-            "more": more, "cta_mini": cta_mini,
+            "more": more, "cta_mini": cta_mini, "status_h": status_h, "status": status,
             "hp_st": "ready" if released else "soon", "hp_st_txt": T["hubReady"] if released else T["hubSoon"],
             "ticker": esc(TICKER * 12), "hubTicker": esc(f"NFS OWN MUSIC → {plain(T['hubStrip'])} / " * 12),
             "lang": HTML_LANG.get(L, L), "code": L, "cls": "cjk" if L in CJK else "", "rel": rel, "home": href_to(L),

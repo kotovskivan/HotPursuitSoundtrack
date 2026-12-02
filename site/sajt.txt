@@ -3,12 +3,12 @@
 
 # --- выпуск. released = no -> на первом экране и в шапке «Скоро», своя карточка в блоке NFS Own Music — «Скоро».
 #     Выпуск: released = yes + version / size / versions + в shablon.html разделы скринов / как пользоваться / что нового (как у Heat). ---
-released = no
+released = yes
 version = 1.0
-size = 0
+size = 25.9
 
 # --- «Что нового»: версии сверху вниз, через ; (версия дата). До выпуска не выводится ---
-versions = 1.0 2026-11-21
+versions = 1.0 2026-12-02
 
 # --- ссылки ---
 download = https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip
