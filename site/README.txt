@@ -30,5 +30,5 @@
                 как вырезать — outputs\nfs-own-music\dizajn\README.txt (строка hp); то же фото — хаб img\hp.jpg, сайты Unbound / Heat.
   static\img\og.jpg, bg.jpg — полицейский Mustang из UI\MOVIES\275249.VP6 (8 с); исходник превью — outputs\nfs-hp\sajt-dizajn\og.html
   static\img\hub-unbound.jpg, hub-heat.jpg — копии с сайта Heat
-  static\favicon.svg     «мигалка» красный | синий
+  static\favicon*.png / .ico, apple-touch-icon.png   значок «HP-сигнал» (02.12; favicon.svg — тот же, на случай старых ссылок)
   og.jpg (превью ссылки 1200x630) — ЕЩЕ НЕТ: снять с первого экрана перед публикацией.

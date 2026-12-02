@@ -5,7 +5,7 @@
 #     Выпуск: released = yes + version / size / versions + в shablon.html разделы скринов / как пользоваться / что нового (как у Heat). ---
 released = yes
 version = 1.0
-size = 25.9
+size = 26.2
 
 # --- «Что нового»: версии сверху вниз, через ; (версия дата). До выпуска не выводится ---
 versions = 1.0 2026-12-02
