@@ -58,3 +58,10 @@ learned2 = [Unbound Soundtrack](unbound) 和 [Heat Soundtrack](heat)——我们
 foot = 粉丝项目，与 Electronic Arts、Criterion Games 或 Stellar Entertainment 无关。Need for Speed 和 Hot Pursuit 是 Electronic Arts Inc. 的商标。首屏视频来自游戏片头。
 hLog = 更新内容
 log 1.0 = 首个版本：在五个位置把你的歌作为新曲目、追逐中平滑渐入、YouTube / Spotify / Deezer、恢复原版、14 种语言、Steam Deck 的 zip。
+
+# --- 02.12 окно «Скачать» (GitHub / Google Диск), как у Heat ---
+dlInfo = v{version} · zip {size} MB · Steam Deck：[SteamOS 版 zip](download_steamos)
+dlGh = 直接下载 zip
+dlDrive = Google 云端硬盘
+dlDriveSub = zip 所在的文件夹
+close = 关闭

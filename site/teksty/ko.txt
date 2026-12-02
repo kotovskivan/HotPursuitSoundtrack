@@ -58,3 +58,10 @@ learned2 = [Unbound Soundtrack](unbound)와 [Heat Soundtrack](heat) — NFS Unbo
 foot = 팬 프로젝트이며 Electronic Arts, Criterion Games, Stellar Entertainment와 관련이 없습니다. Need for Speed와 Hot Pursuit는 Electronic Arts Inc.의 상표입니다. 상단 영상은 게임 인트로에서 가져왔습니다.
 hLog = 새 소식
 log 1.0 = 첫 릴리스: 다섯 곳에 내 노래를 새 트랙으로, 추격의 부드러운 시작, YouTube / Spotify / Deezer, 원본 복원, 14개 언어, Steam Deck용 zip.
+
+# --- 02.12 окно «Скачать» (GitHub / Google Диск), как у Heat ---
+dlInfo = v{version} · zip {size} MB · Steam Deck: [SteamOS용 zip](download_steamos)
+dlGh = zip 바로 받기
+dlDrive = Google 드라이브
+dlDriveSub = zip이 있는 폴더
+close = 닫기

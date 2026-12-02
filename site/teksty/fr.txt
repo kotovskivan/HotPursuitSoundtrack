@@ -58,3 +58,10 @@ learned2 = [Unbound Soundtrack](unbound) et [Heat Soundtrack](heat) — nos logi
 foot = Projet de fan, sans lien avec Electronic Arts, Criterion Games ou Stellar Entertainment. Need for Speed et Hot Pursuit sont des marques d'Electronic Arts Inc. La vidéo d'en-tête provient de l'intro du jeu.
 hLog = Nouveautés
 log 1.0 = Première version : tes chansons comme nouveaux titres dans cinq endroits, départ en douceur en poursuite, YouTube / Spotify / Deezer, Restaurer l'original, 14 langues, zip pour Steam Deck.
+
+# --- 02.12 окно «Скачать» (GitHub / Google Диск), как у Heat ---
+dlInfo = v{version} · zip {size_c} Mo · Steam Deck : [zip pour SteamOS](download_steamos)
+dlGh = zip direct
+dlDrive = Google Drive
+dlDriveSub = dossier avec le zip
+close = Fermer

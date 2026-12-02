@@ -12,6 +12,9 @@ versions = 1.0 2026-12-02
 
 # --- ссылки ---
 download = https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip
+# 02.12 (1.0): окно «Скачать» как у Unbound / Heat — GitHub или Google Диск; Steam Deck — второй zip релиза (новая версия — поменять v1.0 в адресе дважды)
+download_steamos = https://github.com/kotovskivan/HotPursuitSoundtrack/releases/download/v1.0/HotPursuitSoundtrack-1.0-SteamOS.zip
+download_drive = https://drive.google.com/drive/folders/1s1v5vTKoa0yYAqg7Wx2BgcLDJpnSq7_H?usp=drive_link
 github = https://github.com/kotovskivan/HotPursuitSoundtrack
 hub = https://kotovskivan.github.io/NFSOwnMusic/
 kitivski = https://steamcommunity.com/id/kitivski/

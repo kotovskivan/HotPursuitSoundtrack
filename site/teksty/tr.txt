@@ -58,3 +58,10 @@ learned2 = [Unbound Soundtrack](unbound) ve [Heat Soundtrack](heat) — NFS Unbo
 foot = Hayran projesi; Electronic Arts, Criterion Games ya da Stellar Entertainment ile bağlantısı yoktur. Need for Speed ve Hot Pursuit, Electronic Arts Inc.'in ticari markalarıdır. Üstteki video oyunun açılışından.
 hLog = Yenilikler
 log 1.0 = İlk sürüm: beş yerde yeni parça olarak kendi şarkıların, takiplerde yumuşak başlangıç, YouTube / Spotify / Deezer, Orijinali geri yükle, 14 dil, Steam Deck zip'i.
+
+# --- 02.12 окно «Скачать» (GitHub / Google Диск), как у Heat ---
+dlInfo = v{version} · zip {size_c} MB · Steam Deck: [SteamOS için zip](download_steamos)
+dlGh = doğrudan zip
+dlDrive = Google Drive
+dlDriveSub = zip'in olduğu klasör
+close = Kapat
