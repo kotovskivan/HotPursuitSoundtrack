@@ -241,6 +241,19 @@ ol.list li::before{content:counter(n);position:absolute;left:12px;top:50%;width:
 ol.list li:nth-child(even)::before{background:linear-gradient(90deg,var(--blue),#0b3fb0)}
 .note{margin:12px 0 0;color:var(--muted);font-size:14px}
 .alerts{display:grid;gap:12px}
+/* 02.12 выпуск: окно «Скачать» (GitHub / Google Диск) — как у Unbound / Heat, цвета HP */
+dialog#dl{width:min(560px,calc(100vw - 32px));max-width:none;padding:0;border:1px solid var(--blue);background:#0f0f16;color:var(--paper);box-shadow:8px 8px 0 var(--red)}
+dialog#dl::backdrop{background:rgba(0,0,0,.78)}
+.dl-box{position:relative;padding:22px 22px 24px}
+.dl-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 18px;padding-right:48px}
+.dl-head h2{margin:0;font-size:22px}
+.dl-head small{color:var(--muted);font-size:13px;letter-spacing:.04em}
+.dl-head small a{color:var(--cyan)}
+.dl-x{position:absolute;top:14px;right:14px;width:40px;height:40px;cursor:pointer;background:var(--bg);color:var(--paper);border:1px solid var(--line);font-size:20px;line-height:1}
+.dl-x:hover{border-color:var(--cyan);color:var(--cyan)}
+.dl-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:479px){.dl-pick{grid-template-columns:1fr}}
+.dl-pick .btn{min-height:78px;padding:14px 18px;font-size:18px;letter-spacing:.12em}
 /* 02.12 выпуск: «Что нового» — как на сайте Heat */
 dl.log{margin:0 0 12px;display:grid;gap:8px}
 dl.log div{display:grid;grid-template-columns:120px 1fr;background:var(--plate);border:1px solid var(--line)}
@@ -311,7 +324,7 @@ footer p{margin:0 0 6px}
     <summary aria-label="Dil"><span>TR<span class="ln"> · Türkçe</span></span><span class="ar" aria-hidden="true">▼</span></summary>
     <nav><a href="../" hreflang="uk" lang="uk"><b>UA</b>Українська</a><a href="../en/" hreflang="en" lang="en"><b>EN</b>English</a><a href="../de/" hreflang="de" lang="de"><b>DE</b>Deutsch</a><a href="../es/" hreflang="es" lang="es"><b>ES</b>Español</a><a href="../fr/" hreflang="fr" lang="fr"><b>FR</b>Français</a><a href="../it/" hreflang="it" lang="it"><b>IT</b>Italiano</a><a href="../pl/" hreflang="pl" lang="pl"><b>PL</b>Polski</a><a href="../pt/" hreflang="pt" lang="pt"><b>PT</b>Português</a><a href="../tr/" hreflang="tr" lang="tr" aria-current="page"><b>TR</b>Türkçe</a><a href="../ru/" hreflang="ru" lang="ru"><b>RU</b>Русский</a><a href="../zh/" hreflang="zh" lang="zh-Hans"><b>ZH</b>简体中文</a><a href="../ja/" hreflang="ja" lang="ja"><b>JA</b>日本語</a><a href="../ko/" hreflang="ko" lang="ko"><b>KO</b>한국어</a><a href="../fi/" hreflang="fi" lang="fi"><b>FI</b>Suomi</a><p class="ai">Çeviriler yapay zekâ ile yapıldı (Claude)</p></nav>
   </details>
-  <a class="dl-mini" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener">İndir</a>
+  <a class="dl-mini" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener" data-dl>İndir</a>
 </div></header>
 
 <main>
@@ -323,7 +336,7 @@ footer p{margin:0 0 6px}
       <p class="tag">Kendi müziğin için mod · NFS Hot Pursuit · 2010 + Remastered · PC</p>
       <h1><b>Hot<br>Pursuit</b><span class="bar">Soundtrack</span></h1>
       <p class="lead"><b>Need for Speed Hot Pursuit</b> ve <b>Hot Pursuit Remastered</b>'da kendi şarkıların — yarışlarda ve kovalamacalarda, oyunun müziğinin yanında yeni parçalar olarak.</p>
-      <div class="cta"><a class="btn main" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener">İndir<small>v1.0 · 25.9 MB</small></a><a class="btn" href="https://github.com/kotovskivan/HotPursuitSoundtrack" target="_blank" rel="noopener">Kaynak kodu</a></div>
+      <div class="cta"><a class="btn main" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener" data-dl>İndir<small>v1.0 · 25.9 MB</small></a><a class="btn" href="https://github.com/kotovskivan/HotPursuitSoundtrack" target="_blank" rel="noopener">Kaynak kodu</a></div>
       
       <p class="facts">Ücretsiz · Windows 10/11 · Steam Deck · Hayran yapımı, EA ile bağlantısı yok</p>
     </div>
@@ -464,6 +477,30 @@ footer p{margin:0 0 6px}
       return;
     }
   }
+})();
+</script>
+<dialog id="dl" aria-labelledby="dlT"><div class="dl-box">
+  <div class="dl-head"><h2 id="dlT">İndir</h2><small>v1.0 · zip 25,9 MB · Steam Deck: <a href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/download/v1.0/HotPursuitSoundtrack-1.0-SteamOS.zip" target="_blank" rel="noopener">SteamOS için zip</a></small></div>
+  <button type="button" class="dl-x" aria-label="Kapat">✕</button>
+  <div class="dl-pick">
+    <a class="btn" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener"><span translate="no">GitHub</span><small>doğrudan zip</small></a>
+    <a class="btn" href="https://drive.google.com/drive/folders/1s1v5vTKoa0yYAqg7Wx2BgcLDJpnSq7_H?usp=drive_link" target="_blank" rel="noopener"><span>Google Drive</span><small>zip'in olduğu klasör</small></a>
+  </div>
+</div></dialog>
+<script>
+(function () {
+  /* 02.12 (как Unbound / Heat): «Завантажити» -> окно GitHub / Google Диск; без JS, колесиком или Ctrl+клик — ссылка прямо на GitHub */
+  var dl = document.getElementById("dl");
+  if (!dl) return;
+  document.querySelectorAll("[data-dl]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (!dl.showModal || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); dl.showModal();
+    });
+  });
+  dl.querySelector(".dl-x").addEventListener("click", function () { dl.close(); });
+  dl.addEventListener("click", function (e) { if (e.target === dl) dl.close(); });
+  dl.querySelectorAll(".dl-pick a").forEach(function (a) { a.addEventListener("click", function () { dl.close(); }); });
 })();
 </script>
 </body>
