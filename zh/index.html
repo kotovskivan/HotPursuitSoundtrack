@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hot Pursuit Soundtrack — 为《极品飞车：热力追踪》及重制版加入自己的音乐（PC 模组）</title>
-<meta name="description" content="即将推出：把你自己的歌曲作为新曲目加入《极品飞车：热力追踪》（2010）和《热力追踪 重制版》的比赛与追逐中。支持 YouTube / YT Music / Spotify 歌曲。免费、开源。">
+<meta name="description" content="在 Need for Speed Hot Pursuit（2010）和 Hot Pursuit Remastered 中，把你自己的歌作为新曲目放进比赛、计时赛、Rapid Response、自由驾驶和追逐。歌曲可来自 YouTube / YT Music / Spotify / Deezer。也支持 Steam Deck。免费、开源。">
 <link rel="canonical" href="https://kotovskivan.github.io/HotPursuitSoundtrack/zh/">
 <link rel="alternate" hreflang="uk" href="https://kotovskivan.github.io/HotPursuitSoundtrack/">
 <link rel="alternate" hreflang="en" href="https://kotovskivan.github.io/HotPursuitSoundtrack/en/">
@@ -24,7 +24,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hot Pursuit Soundtrack">
 <meta property="og:title" content="Hot Pursuit Soundtrack — 为《极品飞车：热力追踪》及重制版加入自己的音乐（PC 模组）">
-<meta property="og:description" content="即将推出：把你自己的歌曲作为新曲目加入《极品飞车：热力追踪》（2010）和《热力追踪 重制版》的比赛与追逐中。支持 YouTube / YT Music / Spotify 歌曲。免费、开源。">
+<meta property="og:description" content="在 Need for Speed Hot Pursuit（2010）和 Hot Pursuit Remastered 中，把你自己的歌作为新曲目放进比赛、计时赛、Rapid Response、自由驾驶和追逐。歌曲可来自 YouTube / YT Music / Spotify / Deezer。也支持 Steam Deck。免费、开源。">
 <meta property="og:url" content="https://kotovskivan.github.io/HotPursuitSoundtrack/zh/">
 <meta property="og:image" content="https://kotovskivan.github.io/HotPursuitSoundtrack/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -45,7 +45,7 @@
 <meta property="og:locale:alternate" content="fi_FI">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hot Pursuit Soundtrack — 为《极品飞车：热力追踪》及重制版加入自己的音乐（PC 模组）">
-<meta name="twitter:description" content="即将推出：把你自己的歌曲作为新曲目加入《极品飞车：热力追踪》（2010）和《热力追踪 重制版》的比赛与追逐中。支持 YouTube / YT Music / Spotify 歌曲。免费、开源。">
+<meta name="twitter:description" content="在 Need for Speed Hot Pursuit（2010）和 Hot Pursuit Remastered 中，把你自己的歌作为新曲目放进比赛、计时赛、Rapid Response、自由驾驶和追逐。歌曲可来自 YouTube / YT Music / Spotify / Deezer。也支持 Steam Deck。免费、开源。">
 <meta name="twitter:image" content="https://kotovskivan.github.io/HotPursuitSoundtrack/img/og.jpg">
 <script type="application/ld+json">
 {
@@ -53,7 +53,7 @@
  "@type": "SoftwareApplication",
  "name": "Hot Pursuit Soundtrack",
  "alternateName": "Hot Pursuit Soundtrack — NFS Hot Pursuit / Hot Pursuit Remastered custom music mod",
- "description": "即将推出：把你自己的歌曲作为新曲目加入《极品飞车：热力追踪》（2010）和《热力追踪 重制版》的比赛与追逐中。支持 YouTube / YT Music / Spotify 歌曲。免费、开源。",
+ "description": "在 Need for Speed Hot Pursuit（2010）和 Hot Pursuit Remastered 中，把你自己的歌作为新曲目放进比赛、计时赛、Rapid Response、自由驾驶和追逐。歌曲可来自 YouTube / YT Music / Spotify / Deezer。也支持 Steam Deck。免费、开源。",
  "url": "https://kotovskivan.github.io/HotPursuitSoundtrack/zh/",
  "inLanguage": "zh-Hans",
  "applicationCategory": "GameApplication",
@@ -75,7 +75,17 @@
  },
  "sameAs": [
   "https://github.com/kotovskivan/HotPursuitSoundtrack"
- ]
+ ],
+ "softwareVersion": "1.0",
+ "fileSize": "25.9 MB",
+ "downloadUrl": "https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "datePublished": "2026-12-02",
+ "dateModified": "2026-12-02"
 }
 </script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -231,6 +241,12 @@ ol.list li::before{content:counter(n);position:absolute;left:12px;top:50%;width:
 ol.list li:nth-child(even)::before{background:linear-gradient(90deg,var(--blue),#0b3fb0)}
 .note{margin:12px 0 0;color:var(--muted);font-size:14px}
 .alerts{display:grid;gap:12px}
+/* 02.12 выпуск: «Что нового» — как на сайте Heat */
+dl.log{margin:0 0 12px;display:grid;gap:8px}
+dl.log div{display:grid;grid-template-columns:120px 1fr;background:var(--plate);border:1px solid var(--line)}
+dl.log dt{padding:12px 16px;font:italic 800 20px/1.2 Bahnschrift,"Arial Narrow",sans-serif;color:var(--amber)}
+dl.log dt small{display:block;font:12px "Segoe UI",sans-serif;color:var(--muted)}
+dl.log dd{margin:0;padding:12px 16px;color:#d5dae4}
 .alert{position:relative;padding:18px 22px 20px;background:var(--plate);border:1px solid var(--line);border-top:3px solid var(--red)}
 .alert.amber{border-top-color:var(--amber)}
 .alert h3{margin:0 0 8px;font:italic 800 20px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--red2)}
@@ -295,7 +311,7 @@ footer p{margin:0 0 6px}
     <summary aria-label="语言"><span>ZH<span class="ln"> · 简体中文</span></span><span class="ar" aria-hidden="true">▼</span></summary>
     <nav><a href="../" hreflang="uk" lang="uk"><b>UA</b>Українська</a><a href="../en/" hreflang="en" lang="en"><b>EN</b>English</a><a href="../de/" hreflang="de" lang="de"><b>DE</b>Deutsch</a><a href="../es/" hreflang="es" lang="es"><b>ES</b>Español</a><a href="../fr/" hreflang="fr" lang="fr"><b>FR</b>Français</a><a href="../it/" hreflang="it" lang="it"><b>IT</b>Italiano</a><a href="../pl/" hreflang="pl" lang="pl"><b>PL</b>Polski</a><a href="../pt/" hreflang="pt" lang="pt"><b>PT</b>Português</a><a href="../tr/" hreflang="tr" lang="tr"><b>TR</b>Türkçe</a><a href="../ru/" hreflang="ru" lang="ru"><b>RU</b>Русский</a><a href="../zh/" hreflang="zh" lang="zh-Hans" aria-current="page"><b>ZH</b>简体中文</a><a href="../ja/" hreflang="ja" lang="ja"><b>JA</b>日本語</a><a href="../ko/" hreflang="ko" lang="ko"><b>KO</b>한국어</a><a href="../fi/" hreflang="fi" lang="fi"><b>FI</b>Suomi</a><p class="ai">翻译由 AI（Claude）完成</p></nav>
   </details>
-  <span class="dl-mini soon">即将推出</span>
+  <a class="dl-mini" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener">下载</a>
 </div></header>
 
 <main>
@@ -307,9 +323,9 @@ footer p{margin:0 0 6px}
       <p class="tag">自定义音乐模组 · NFS Hot Pursuit · 2010 + Remastered · PC</p>
       <h1><b>Hot<br>Pursuit</b><span class="bar">Soundtrack</span></h1>
       <p class="lead">在 <b>Need for Speed Hot Pursuit</b> 和 <b>Hot Pursuit Remastered</b> 里播放你自己的歌——作为比赛和追逐中的新曲目，与游戏音乐并存。</p>
-      <div class="cta"><span class="btn soon">即将推出</span></div>
+      <div class="cta"><a class="btn main" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener">下载<small>v1.0 · 25.9 MB</small></a><a class="btn" href="https://github.com/kotovskivan/HotPursuitSoundtrack" target="_blank" rel="noopener">源代码</a></div>
       
-      <p class="facts">免费 · Windows 10/11 · 仅限单人游戏 · 粉丝作品，与 EA 无关</p>
+      <p class="facts">免费 · Windows 10/11 · Steam Deck · 粉丝制作，与 EA 无关</p>
     </div>
   </div>
 </section>
@@ -320,7 +336,7 @@ footer p{margin:0 0 6px}
     <p class="hubx-tag"><span class="eq4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>我们的系列网站</p>
     <h2 class="hubx-logo" id="hubx-h" translate="no">NFS <b>Own Music</b></h2>
     <p class="hubx-lead">在 <b>Need for Speed</b> 里放你自己的歌——作为新曲目，与游戏音乐并存。</p>
-    <p class="hubx-sub">免费开源程序。Unbound 和 Heat 已完成，下一个是 Hot Pursuit。</p>
+    <p class="hubx-sub">免费的开源程序。Unbound、Heat 和 Hot Pursuit 都已就绪。</p>
     <a class="btn hubx-go" href="https://kotovskivan.github.io/NFSOwnMusic/zh/" target="_blank" rel="noopener">访问网站 →</a>
   </div>
   <div class="hubx-cards">
@@ -332,21 +348,21 @@ footer p{margin:0 0 6px}
       <img src="../img/hub-heat.jpg" alt="Need for Speed Heat" width="1200" height="600" loading="lazy">
       <span class="st">已发布</span><span class="hubx-meta"><b translate="no">Heat</b><small>2019</small></span>
     </a>
-    <a class="hubx-card wide soon" href="../zh/"><!-- своя карточка — наверх страницы; ПРИ ВЫПУСКЕ сама станет «Готово» (released = yes) -->
+    <a class="hubx-card wide ready" href="../zh/"><!-- своя карточка — наверх страницы; ПРИ ВЫПУСКЕ сама станет «Готово» (released = yes) -->
       <img src="../img/hub-hp.jpg" alt="Need for Speed Hot Pursuit" width="1200" height="600" loading="lazy">
-      <span class="st">即将推出</span><span class="hubx-meta"><b translate="no">Hot Pursuit</b><small>2010 · Remastered 2020</small></span>
+      <span class="st">已发布</span><span class="hubx-meta"><b translate="no">Hot Pursuit</b><small>2010 · Remastered 2020</small></span>
     </a>
   </div>
 </div></section>
 <a class="ticker hub" href="https://kotovskivan.github.io/NFSOwnMusic/zh/" target="_blank" rel="noopener" aria-label="NFS Own Music — 整个 NFS 系列都能放自己的歌"><span class="ticker-track" aria-hidden="true">NFS OWN MUSIC → 整个 NFS 系列都能放自己的歌 / NFS OWN MUSIC → 整个 NFS 系列都能放自己的歌 / NFS OWN MUSIC → 整个 NFS 系列都能放自己的歌 / NFS OWN MUSIC → 整个 NFS 系列都能放自己的歌 / NFS OWN MUSIC → 整个 NFS 系列都能放自己的歌 / NFS OWN MUSIC → 整个 NFS 系列都能放自己的歌 / NFS OWN MUSIC → 整个 NFS 系列都能放自己的歌 / NFS OWN MUSIC → 整个 NFS 系列都能放自己的歌 / NFS OWN MUSIC → 整个 NFS 系列都能放自己的歌 / NFS OWN MUSIC → 整个 NFS 系列都能放自己的歌 / NFS OWN MUSIC → 整个 NFS 系列都能放自己的歌 / NFS OWN MUSIC → 整个 NFS 系列都能放自己的歌 / </span></a>
 
 <section class="sec" id="what"><div class="wrap">
-  <h2><span class="n">01</span>将会支持</h2>
+  <h2><span class="n">01</span>功能</h2>
   <div class="feats">
     <article><h3>你的歌曲</h3><p>mp3、flac、wav、ogg、m4a——作为带有自己名称的<b>新</b>曲目，与游戏原声并存，而不是替换。游戏曲目可以保留，也可以关闭。</p></article>
-    <article><h3>比赛与追逐</h3><p>游戏有两个播放列表：比赛和警察追逐。用勾选框决定每首歌在哪里播放。</p></article>
+    <article><h3>五个位置</h3><p>比赛（含对决和在线）、计时赛、Rapid Response、自由驾驶、追逐 —— 勾选每首歌在哪里播放。追逐中歌曲平滑渐入，而不是突然响起。</p></article>
     <article><h3>2010 与重制版</h3><p>一个程序支持两个版本：自动在 Steam 或 EA app 中找到游戏。两个版本的音乐结构相同。</p></article>
-    <article><h3>YouTube · YT Music · Spotify</h3><p>粘贴歌曲、播放列表或专辑链接——程序会自动下载，和 Unbound、Heat Soundtrack 一样。</p></article>
+    <article><h3>YouTube · Spotify · Deezer</h3><p>粘贴歌曲、播放列表或专辑的链接 —— 程序会自己下载，和 Unbound、Heat Soundtrack 一样。</p></article>
     <article><h3>恢复原样</h3><p>第一次安装到游戏前，程序会备份游戏原始音乐文件。一键即可恢复原样。无需 Frosty 和密钥：Hot Pursuit 不是 Frostbite 引擎。</p></article>
     <article><h3>干净的 zip</h3><p>zip 里既没有音乐也没有游戏文件：歌曲是你的，游戏文件由程序从你的游戏中读取。</p></article>
   </div>
@@ -355,14 +371,11 @@ footer p{margin:0 0 6px}
 <div class="sec cop"><div class="wrap two">
   <section id="need">
     <h2><span class="n">02</span>你需要</h2>
-    <ol class="list"><li><b>Windows 10 或 11</b>。</li><li><b>Need for Speed Hot Pursuit</b>（2010）或 <b>Hot Pursuit Remastered</b>——Steam 或 EA app。</li><li>别的都不需要：无需 Frosty Mod Manager，无需加密密钥。</li></ol>
+    <ol class="list"><li><b>Windows 10 或 11</b> —— 或者 <b>Steam Deck</b>（单独的 SteamOS zip）。</li><li><b>Need for Speed Hot Pursuit</b>（2010）或 <b>Hot Pursuit Remastered</b>——Steam 或 EA app。</li><li>别的都不需要：无需 Frosty Mod Manager，无需加密密钥。</li></ol>
   </section>
   <section id="status">
-    <h2><span class="n">03</span>进度</h2>
-    <div class="alerts">
-      <div class="alert amber"><h3>开发中</h3><p>我们已经弄清游戏如何存储音乐：核心已经能把歌曲加入比赛和追逐，并恢复原样——已在游戏文件副本上测试。程序的第一个版本已经完成，正在游戏里测试。发布——在这里和 NFS Own Music。</p></div>
-      <div class="alert"><h3>仅限离线</h3><p>程序会修改游戏的音乐文件。联机前请恢复原始文件——程序里一键完成。</p></div>
-    </div>
+    <h2><span class="n">03</span>更新内容</h2>
+    <dl class="log"><div><dt>1.0<small>2026-12-02</small></dt><dd>首个版本：在五个位置把你的歌作为新曲目、追逐中平滑渐入、YouTube / Spotify / Deezer、恢复原版、14 种语言、Steam Deck 的 zip。</dd></div></dl><div class="alerts"><div class="alert"><h3>仅限离线</h3><p>程序会修改游戏的音乐文件。联机前请恢复原始文件——程序里一键完成。</p></div></div>
   </section>
 </div></div>
 </main>

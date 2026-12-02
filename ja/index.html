@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hot Pursuit Soundtrack — NFS ホット・パースート／リマスターに自分の音楽を（PC用MOD）</title>
-<meta name="description" content="近日公開：Need for Speed Hot Pursuit（2010）と Hot Pursuit Remastered のレースと追跡に、自分の曲を新しいトラックとして追加。YouTube / YT Music / Spotify の曲にも対応。無料・オープンソース。">
+<meta name="description" content="Need for Speed Hot Pursuit（2010）と Hot Pursuit Remastered に、自分の曲を新しい曲として — レース、タイムトライアル、Rapid Response、フリードライブ、追跡に。YouTube / YT Music / Spotify / Deezer の曲も。Steam Deck にも対応。無料・オープンソース。">
 <link rel="canonical" href="https://kotovskivan.github.io/HotPursuitSoundtrack/ja/">
 <link rel="alternate" hreflang="uk" href="https://kotovskivan.github.io/HotPursuitSoundtrack/">
 <link rel="alternate" hreflang="en" href="https://kotovskivan.github.io/HotPursuitSoundtrack/en/">
@@ -24,7 +24,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hot Pursuit Soundtrack">
 <meta property="og:title" content="Hot Pursuit Soundtrack — NFS ホット・パースート／リマスターに自分の音楽を（PC用MOD）">
-<meta property="og:description" content="近日公開：Need for Speed Hot Pursuit（2010）と Hot Pursuit Remastered のレースと追跡に、自分の曲を新しいトラックとして追加。YouTube / YT Music / Spotify の曲にも対応。無料・オープンソース。">
+<meta property="og:description" content="Need for Speed Hot Pursuit（2010）と Hot Pursuit Remastered に、自分の曲を新しい曲として — レース、タイムトライアル、Rapid Response、フリードライブ、追跡に。YouTube / YT Music / Spotify / Deezer の曲も。Steam Deck にも対応。無料・オープンソース。">
 <meta property="og:url" content="https://kotovskivan.github.io/HotPursuitSoundtrack/ja/">
 <meta property="og:image" content="https://kotovskivan.github.io/HotPursuitSoundtrack/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -45,7 +45,7 @@
 <meta property="og:locale:alternate" content="fi_FI">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hot Pursuit Soundtrack — NFS ホット・パースート／リマスターに自分の音楽を（PC用MOD）">
-<meta name="twitter:description" content="近日公開：Need for Speed Hot Pursuit（2010）と Hot Pursuit Remastered のレースと追跡に、自分の曲を新しいトラックとして追加。YouTube / YT Music / Spotify の曲にも対応。無料・オープンソース。">
+<meta name="twitter:description" content="Need for Speed Hot Pursuit（2010）と Hot Pursuit Remastered に、自分の曲を新しい曲として — レース、タイムトライアル、Rapid Response、フリードライブ、追跡に。YouTube / YT Music / Spotify / Deezer の曲も。Steam Deck にも対応。無料・オープンソース。">
 <meta name="twitter:image" content="https://kotovskivan.github.io/HotPursuitSoundtrack/img/og.jpg">
 <script type="application/ld+json">
 {
@@ -53,7 +53,7 @@
  "@type": "SoftwareApplication",
  "name": "Hot Pursuit Soundtrack",
  "alternateName": "Hot Pursuit Soundtrack — NFS Hot Pursuit / Hot Pursuit Remastered custom music mod",
- "description": "近日公開：Need for Speed Hot Pursuit（2010）と Hot Pursuit Remastered のレースと追跡に、自分の曲を新しいトラックとして追加。YouTube / YT Music / Spotify の曲にも対応。無料・オープンソース。",
+ "description": "Need for Speed Hot Pursuit（2010）と Hot Pursuit Remastered に、自分の曲を新しい曲として — レース、タイムトライアル、Rapid Response、フリードライブ、追跡に。YouTube / YT Music / Spotify / Deezer の曲も。Steam Deck にも対応。無料・オープンソース。",
  "url": "https://kotovskivan.github.io/HotPursuitSoundtrack/ja/",
  "inLanguage": "ja",
  "applicationCategory": "GameApplication",
@@ -75,7 +75,17 @@
  },
  "sameAs": [
   "https://github.com/kotovskivan/HotPursuitSoundtrack"
- ]
+ ],
+ "softwareVersion": "1.0",
+ "fileSize": "25.9 MB",
+ "downloadUrl": "https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "datePublished": "2026-12-02",
+ "dateModified": "2026-12-02"
 }
 </script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -231,6 +241,12 @@ ol.list li::before{content:counter(n);position:absolute;left:12px;top:50%;width:
 ol.list li:nth-child(even)::before{background:linear-gradient(90deg,var(--blue),#0b3fb0)}
 .note{margin:12px 0 0;color:var(--muted);font-size:14px}
 .alerts{display:grid;gap:12px}
+/* 02.12 выпуск: «Что нового» — как на сайте Heat */
+dl.log{margin:0 0 12px;display:grid;gap:8px}
+dl.log div{display:grid;grid-template-columns:120px 1fr;background:var(--plate);border:1px solid var(--line)}
+dl.log dt{padding:12px 16px;font:italic 800 20px/1.2 Bahnschrift,"Arial Narrow",sans-serif;color:var(--amber)}
+dl.log dt small{display:block;font:12px "Segoe UI",sans-serif;color:var(--muted)}
+dl.log dd{margin:0;padding:12px 16px;color:#d5dae4}
 .alert{position:relative;padding:18px 22px 20px;background:var(--plate);border:1px solid var(--line);border-top:3px solid var(--red)}
 .alert.amber{border-top-color:var(--amber)}
 .alert h3{margin:0 0 8px;font:italic 800 20px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--red2)}
@@ -295,7 +311,7 @@ footer p{margin:0 0 6px}
     <summary aria-label="言語"><span>JA<span class="ln"> · 日本語</span></span><span class="ar" aria-hidden="true">▼</span></summary>
     <nav><a href="../" hreflang="uk" lang="uk"><b>UA</b>Українська</a><a href="../en/" hreflang="en" lang="en"><b>EN</b>English</a><a href="../de/" hreflang="de" lang="de"><b>DE</b>Deutsch</a><a href="../es/" hreflang="es" lang="es"><b>ES</b>Español</a><a href="../fr/" hreflang="fr" lang="fr"><b>FR</b>Français</a><a href="../it/" hreflang="it" lang="it"><b>IT</b>Italiano</a><a href="../pl/" hreflang="pl" lang="pl"><b>PL</b>Polski</a><a href="../pt/" hreflang="pt" lang="pt"><b>PT</b>Português</a><a href="../tr/" hreflang="tr" lang="tr"><b>TR</b>Türkçe</a><a href="../ru/" hreflang="ru" lang="ru"><b>RU</b>Русский</a><a href="../zh/" hreflang="zh" lang="zh-Hans"><b>ZH</b>简体中文</a><a href="../ja/" hreflang="ja" lang="ja" aria-current="page"><b>JA</b>日本語</a><a href="../ko/" hreflang="ko" lang="ko"><b>KO</b>한국어</a><a href="../fi/" hreflang="fi" lang="fi"><b>FI</b>Suomi</a><p class="ai">翻訳は AI（Claude）によるものです</p></nav>
   </details>
-  <span class="dl-mini soon">近日公開</span>
+  <a class="dl-mini" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener">ダウンロード</a>
 </div></header>
 
 <main>
@@ -307,9 +323,9 @@ footer p{margin:0 0 6px}
       <p class="tag">自分の音楽MOD · NFS Hot Pursuit · 2010 + Remastered · PC</p>
       <h1><b>Hot<br>Pursuit</b><span class="bar">Soundtrack</span></h1>
       <p class="lead"><b>Need for Speed Hot Pursuit</b> と <b>Hot Pursuit Remastered</b> に自分の曲を。レースと追跡の新しいトラックとして、ゲームの音楽と一緒に流れます。</p>
-      <div class="cta"><span class="btn soon">近日公開</span></div>
+      <div class="cta"><a class="btn main" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener">ダウンロード<small>v1.0 · 25.9 MB</small></a><a class="btn" href="https://github.com/kotovskivan/HotPursuitSoundtrack" target="_blank" rel="noopener">ソースコード</a></div>
       
-      <p class="facts">無料 · Windows 10/11 · シングルプレイ専用 · ファンメイド、EA とは無関係</p>
+      <p class="facts">無料 · Windows 10/11 · Steam Deck · ファン製作、EA とは無関係</p>
     </div>
   </div>
 </section>
@@ -320,7 +336,7 @@ footer p{margin:0 0 6px}
     <p class="hubx-tag"><span class="eq4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>シリーズ共通サイト</p>
     <h2 class="hubx-logo" id="hubx-h" translate="no">NFS <b>Own Music</b></h2>
     <p class="hubx-lead"><b>Need for Speed</b> に自分の曲を——ゲームの音楽と並ぶ新しいトラックとして。</p>
-    <p class="hubx-sub">無料のオープンソース・アプリ。Unbound と Heat は完成、次は Hot Pursuit。</p>
+    <p class="hubx-sub">無料のオープンソースアプリ。Unbound、Heat、Hot Pursuit が完成しました。</p>
     <a class="btn hubx-go" href="https://kotovskivan.github.io/NFSOwnMusic/ja/" target="_blank" rel="noopener">サイトへ →</a>
   </div>
   <div class="hubx-cards">
@@ -332,21 +348,21 @@ footer p{margin:0 0 6px}
       <img src="../img/hub-heat.jpg" alt="Need for Speed Heat" width="1200" height="600" loading="lazy">
       <span class="st">公開中</span><span class="hubx-meta"><b translate="no">Heat</b><small>2019</small></span>
     </a>
-    <a class="hubx-card wide soon" href="../ja/"><!-- своя карточка — наверх страницы; ПРИ ВЫПУСКЕ сама станет «Готово» (released = yes) -->
+    <a class="hubx-card wide ready" href="../ja/"><!-- своя карточка — наверх страницы; ПРИ ВЫПУСКЕ сама станет «Готово» (released = yes) -->
       <img src="../img/hub-hp.jpg" alt="Need for Speed Hot Pursuit" width="1200" height="600" loading="lazy">
-      <span class="st">近日公開</span><span class="hubx-meta"><b translate="no">Hot Pursuit</b><small>2010 · Remastered 2020</small></span>
+      <span class="st">公開中</span><span class="hubx-meta"><b translate="no">Hot Pursuit</b><small>2010 · Remastered 2020</small></span>
     </a>
   </div>
 </div></section>
 <a class="ticker hub" href="https://kotovskivan.github.io/NFSOwnMusic/ja/" target="_blank" rel="noopener" aria-label="NFS Own Music — NFS シリーズ全体に自分の曲を"><span class="ticker-track" aria-hidden="true">NFS OWN MUSIC → NFS シリーズ全体に自分の曲を / NFS OWN MUSIC → NFS シリーズ全体に自分の曲を / NFS OWN MUSIC → NFS シリーズ全体に自分の曲を / NFS OWN MUSIC → NFS シリーズ全体に自分の曲を / NFS OWN MUSIC → NFS シリーズ全体に自分の曲を / NFS OWN MUSIC → NFS シリーズ全体に自分の曲を / NFS OWN MUSIC → NFS シリーズ全体に自分の曲を / NFS OWN MUSIC → NFS シリーズ全体に自分の曲を / NFS OWN MUSIC → NFS シリーズ全体に自分の曲を / NFS OWN MUSIC → NFS シリーズ全体に自分の曲を / NFS OWN MUSIC → NFS シリーズ全体に自分の曲を / NFS OWN MUSIC → NFS シリーズ全体に自分の曲を / </span></a>
 
 <section class="sec" id="what"><div class="wrap">
-  <h2><span class="n">01</span>できるようになること</h2>
+  <h2><span class="n">01</span>できること</h2>
   <div class="feats">
     <article><h3>自分の曲</h3><p>mp3・flac・wav・ogg・m4a を、自分の名前の<b>新しい</b>トラックとして追加。ゲームのサウンドトラックの置き換えではなく、隣に並びます。ゲームの曲は残しても、オフにしてもOK。</p></article>
-    <article><h3>レースと追跡</h3><p>ゲームのプレイリストは2つ：レースと警察の追跡。各曲をどこで流すか、チェックで選べます。</p></article>
+    <article><h3>5 つの場所</h3><p>レース（デュエルとオンラインを含む）、タイムトライアル、Rapid Response、フリードライブ、追跡 — 曲ごとに流す場所をチェック。追跡では曲がいきなりではなく、なめらかに入ります。</p></article>
     <article><h3>2010とRemastered</h3><p>両バージョンに1つのアプリで対応。Steam や EA app のゲームを自動で見つけます。音楽の仕組みはどちらも同じです。</p></article>
-    <article><h3>YouTube · YT Music · Spotify</h3><p>曲・プレイリスト・アルバムのリンクを貼るだけで、アプリが自動でダウンロード。Unbound・Heat Soundtrack と同じです。</p></article>
+    <article><h3>YouTube · Spotify · Deezer</h3><p>曲、プレイリスト、アルバムのリンクを貼るだけ — Unbound や Heat Soundtrack と同じく自動でダウンロードします。</p></article>
     <article><h3>元に戻す</h3><p>最初にゲームへインストールする前に、ゲームの元の音楽ファイルをバックアップ。ボタン1つで元どおり。Frosty も鍵も不要：Hot Pursuit は Frostbite ではありません。</p></article>
     <article><h3>クリーンな zip</h3><p>zip には音楽もゲームファイルも入っていません。曲はあなたのもの、ゲームファイルはあなたのゲームから読み込みます。</p></article>
   </div>
@@ -355,14 +371,11 @@ footer p{margin:0 0 6px}
 <div class="sec cop"><div class="wrap two">
   <section id="need">
     <h2><span class="n">02</span>必要なもの</h2>
-    <ol class="list"><li><b>Windows 10 または 11</b>。</li><li><b>Need for Speed Hot Pursuit</b>（2010）または <b>Hot Pursuit Remastered</b> — Steam か EA app。</li><li>ほかには何もいりません：Frosty Mod Manager も暗号鍵も不要。</li></ol>
+    <ol class="list"><li><b>Windows 10 または 11</b> — または <b>Steam Deck</b>（SteamOS 用の別 zip）。</li><li><b>Need for Speed Hot Pursuit</b>（2010）または <b>Hot Pursuit Remastered</b> — Steam か EA app。</li><li>ほかには何もいりません：Frosty Mod Manager も暗号鍵も不要。</li></ol>
   </section>
   <section id="status">
-    <h2><span class="n">03</span>進捗</h2>
-    <div class="alerts">
-      <div class="alert amber"><h3>開発中</h3><p>ゲームが音楽をどう保存しているかは解明済み。コアはすでにレースと追跡に曲を追加し、元に戻せます（ゲームファイルのコピーでテスト済み）。アプリの最初のバージョンは完成、いまゲーム内でテスト中。公開はここと NFS Own Music で。</p></div>
-      <div class="alert"><h3>オフライン専用</h3><p>アプリはゲームの音楽ファイルを変更します。オンラインで遊ぶ前に、元のファイルに戻してください（アプリのボタン1つ）。</p></div>
-    </div>
+    <h2><span class="n">03</span>新機能</h2>
+    <dl class="log"><div><dt>1.0<small>2026-12-02</small></dt><dd>最初のリリース：5 つの場所に自分の曲を新しい曲として、追跡でのスムーズスタート、YouTube / Spotify / Deezer、オリジナルに戻す、14 言語、Steam Deck 用 zip。</dd></div></dl><div class="alerts"><div class="alert"><h3>オフライン専用</h3><p>アプリはゲームの音楽ファイルを変更します。オンラインで遊ぶ前に、元のファイルに戻してください（アプリのボタン1つ）。</p></div></div>
   </section>
 </div></div>
 </main>
