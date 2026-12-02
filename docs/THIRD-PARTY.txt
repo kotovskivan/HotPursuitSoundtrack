@@ -1,0 +1,57 @@
+HOT PURSUIT SOUNDTRACK — what is inside, who made it, licenses
+
+Made by Kitivski + Claude (Claude — AI by Anthropic).
+Not affiliated with Electronic Arts, Criterion Games or Stellar Entertainment.
+Need for Speed and Hot Pursuit are trademarks of Electronic Arts Inc.
+
+---------------------------------------------------------------------
+SHIPPED IN THIS FOLDER
+---------------------------------------------------------------------
+EA audio encoder — app\encoder\Tool.exe + eaxmaenc.dll — from the Sound Editor plugin of Frosty Editor
+  (Frosty Toolsuite, GNU GPL v3; HarGabt fork — https://github.com/HarGabt/FrostyToolsuite ,
+  original — https://github.com/CadeEvs/FrostyToolsuite). Turns your song into the game's audio format (EALayer3).
+  With its libraries: LAME (libmp3lame.dll) — https://lame.sourceforge.io ;
+  LibAtrac9 (libatrac9.dll) — https://github.com/Thealexbarney/LibAtrac9 ;
+  Microsoft Visual C++ runtime (msvcr120.dll, vcruntime140.dll).
+
+yt-dlp — app\yt-dlp.exe — downloads a song (sound, cover, artist and title) from a YouTube / YT Music link,
+  album or playlist (the "From YT Music" and "From Spotify" buttons). Official release yt-dlp.exe 2026.11.23, unchanged.
+  Made by the yt-dlp team (contributors of the yt-dlp project). License: The Unlicense (public domain).
+  https://github.com/yt-dlp/yt-dlp
+
+This program — Hot Pursuit Soundtrack.exe, source code in source\ and on GitHub — GNU GPL v3.
+  https://github.com/kotovskivan/HotPursuitSoundtrack
+  The game's music files (SONGS.BNDL, LANGUAGE, CHALLENGEDEFINITIONS.BNDL — Criterion's BND2 bundles) are read
+  and written by the program's own code (src\Hp.cs); no Criterion or EA code is used.
+
+---------------------------------------------------------------------
+YOU WILL NEED (not shipped)
+---------------------------------------------------------------------
+Microsoft Edge — built into Windows 10/11, used for the program window (another browser also works — ⚙ Settings → Browser).
+
+---------------------------------------------------------------------
+ONLINE SERVICES (only when you use them)
+---------------------------------------------------------------------
+YouTube / YT Music — through yt-dlp, when you add a song by link.
+Spotify — only the public song list of a link (no login); a bigger playlist — a .csv file from https://exportify.app (you log in there yourself).
+Deezer / iTunes — 30-second previews of the game's tracks in the window (▶), if available. Nothing is uploaded.
+
+---------------------------------------------------------------------
+WE LEARNED FROM
+---------------------------------------------------------------------
+vgmstream — https://github.com/vgmstream/vgmstream (EA SNR / EALayer3 audio)
+Ghidra — https://github.com/NationalSecurityAgency/ghidra (how the game picks its playlists)
+Burnout Paradise community docs on BND2 bundles (the same family of Criterion files)
+
+---------------------------------------------------------------------
+USED WHILE BUILDING (not shipped)
+---------------------------------------------------------------------
+Python — https://www.python.org · PyAV — https://github.com/PyAV-Org/PyAV ·
+NumPy — https://numpy.org · Pillow — https://python-pillow.org (research scripts)
+
+---------------------------------------------------------------------
+NOT SHIPPED
+---------------------------------------------------------------------
+No game files and no EA audio are in this archive. The window background (app\web\img\bg.jpg) is a screenshot
+Kitivski took in Hot Pursuit Remastered; the "Credits" picture (app\web\img\thanks.jpg) is made from the same screenshot.
+The names of the game's tracks are read from YOUR installed game on the first start and stay in data\ on your PC.

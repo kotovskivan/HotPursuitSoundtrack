@@ -1,0 +1,653 @@
+/* Hot Pursuit Soundtrack — главное окно «как меню игры» (21.11.2026, выбор Вани: B — начальный экран, A — вид списком).
+   Цвета, формы, анимации — knowledge/stil-hp.md, раздел «Меню игры — записи Вани 21.11»; макет — outputs/nfs-hp/dizajn-okna/okno-menu.html.
+   Раскладка в «пикселях» 1920×1080, все окно масштабирует zoom (JS fitHp): ширина / высота ≥ 1920 / 1080, лишнее место — по краям (привязка к краям).
+   Свои классы (старые .app/.side/.card/.grid сюда не попадают); панель песни — пауза игры (низ этого файла), окна — dialog.css (21.11 (шаг 2)). */
+:root {
+  --race: #f07d3c; --race-l: #ff9a5a; --race-d: #c4561f;   /* гонщик — оранжевый (замер с кадров игры) */
+  --cop: #48c8f8; --cop-ring: #63a5e3; --cop-d: #225292;     /* полиция — голубой */
+  --item: #b4cfec; --dim: #6f8aa6; --hpink: #0b0f14;
+  --hpanel: rgba(18,22,26,.8); --hline: rgba(255,255,255,.24);
+  --sk: -12deg;   /* наклон плашек и полос «///»: в игре ~−22°, Ваня 21.11 — «мягче» */
+}
+/* 29.11 Ваня: «запретить выделять, как на сайтах, — оставить только где реально надо»: раньше нельзя было только внутри .hp — окна (dialog.js) выделялись.
+   Выделять можно: поля ввода и пути / команды в окнах (<code>) */
+html { -webkit-user-select: none; user-select: none; }
+input, textarea, [contenteditable], .dlg-text code { -webkit-user-select: text; user-select: text; }
+.hp { position: fixed; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; color: #fff; user-select: none;
+  font-family: var(--font); font-variation-settings: "wdth" 100, "wght" 500; }
+.hp button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-align: left; }
+.hp button:disabled { cursor: default; opacity: .38; }
+.hp a { color: inherit; text-decoration: none; }
+body.booting .hp > :not(.hp-bg):not(.ft) { visibility: hidden; }
+body.booting .hp .ft > :not(#langBar) { visibility: hidden; }
+
+/* ---------- фон: скрин Вани, затемнен в синеву, как фон меню игры ---------- */
+.hp-bg { position: absolute; inset: 0; background: url("img/bg.jpg") 62% center / cover; filter: brightness(.42) saturate(.45) contrast(1.05); }
+.hp-bg::after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(90deg, rgba(6,12,20,.93) 0%, rgba(8,16,26,.72) 36%, rgba(10,22,34,.38) 70%, rgba(6,12,20,.55) 100%),
+  linear-gradient(180deg, rgba(20,40,64,.35), rgba(4,8,12,.45)); }
+
+/* ---------- заголовок: тонкая линия + «//» + название экрана (A) ---------- */
+.hdr { position: absolute; left: 0; right: 0; top: 0; height: 124px; pointer-events: none; }
+.hdr::before { content: ""; position: absolute; left: 0; right: 0; top: 60px; height: 1.5px; background: var(--hline); }
+.hdr::after { content: ""; position: absolute; left: 84px; top: 60px; width: 680px; height: 76px; border-left: 1.5px solid var(--hline); border-bottom: 1.5px solid var(--hline);
+  transform: skewX(-10deg); transform-origin: 0 0; }
+.hdr .sl { position: absolute; top: 60px; width: 1.5px; height: 76px; background: var(--hline); transform: skewX(-10deg); transform-origin: 0 0; }
+.hdr .sl:nth-child(1) { left: 22px; } .hdr .sl:nth-child(2) { left: 52px; } .hdr .sl:nth-child(3) { display: none; }
+.scr-t { position: absolute; left: 132px; top: 62px; max-width: 560px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 44px; line-height: 1.1;
+  font-style: italic; font-variation-settings: "wdth" 100, "wght" 700; text-transform: uppercase; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+.hlogo { position: absolute; right: 40px; top: 24px; height: 100px; display: block; }
+.hlogo img { height: 66px; display: block; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
+.hlogo .plate { position: absolute; right: 26%; top: 58px; background: #fff; color: #000; font-size: 14px; letter-spacing: .42em; padding: 3px 8px 3px 14px;
+  transform: skewX(-26deg); font-variation-settings: "wdth" 100, "wght" 350; white-space: nowrap; }
+.hlogo .hver { position: absolute; right: 0; top: 64px; font-size: 13px; color: var(--dim); letter-spacing: .08em; font-style: italic; }
+.hp.vB .hdr::after, .hp.vB .hdr .sl, .hp.vB .scr-t { display: none; }
+.hp.vB .hlogo { left: 52px; right: auto; top: 30px; }
+.hp.vB .hlogo img { height: 52px; }
+.hp.vB .hlogo .plate { top: 44px; font-size: 12px; }
+.hp.vB .hlogo .hver { top: 50px; right: -46px; }
+
+/* ---------- переключатель вида: МЕНЮ (B) / СПИСОК (A) — косые вкладки, как вкладки Select Color ---------- */
+.vsw { position: absolute; left: 720px; top: 74px; display: flex; gap: 6px; }
+.hp.vB .vsw { left: 650px; top: 40px; }
+.vsw button { position: relative; isolation: isolate; height: 34px; padding: 0 22px; font-size: 17px; letter-spacing: .06em; text-transform: uppercase; color: var(--item);
+  font-style: italic; font-variation-settings: "wdth" 100, "wght" 700; }
+.vsw button::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(var(--sk)); border: 1.5px solid rgba(180,207,236,.35); background: rgba(0,0,0,.3); }
+.vsw button:hover { color: #fff; }
+.vsw button.on { color: var(--hpink); }
+.vsw button.on::before { background: linear-gradient(90deg, #fff, #f3fbfe 50%, #c5e0f3); border-color: #fff; }
+.vsw button[hidden] { display: none; }
+
+/* ---------- полоса выбора «///» (пункты лесенки, настройки) ---------- */
+.it { position: relative; display: inline-block; cursor: pointer; color: var(--item); font-style: italic; text-transform: uppercase; white-space: nowrap;
+  font-variation-settings: "wdth" 100, "wght" 700; transition: color .1s; }
+.it:hover { color: #dbe9f7; }
+.it .sb { position: absolute; left: -74px; top: -7px; bottom: -7px; width: 640px; display: flex; gap: 6px; pointer-events: none; opacity: 0; transition: opacity .1s; }
+.it .sb i { width: 10px; background: #fff; transform: skewX(var(--sk)); }
+.it .sb b { flex: 1; margin-left: 4px; transform: skewX(var(--sk));
+  background: linear-gradient(90deg, #fff 0%, #f3fbfe 28%, #c5e0f3 48%, rgba(120,158,181,.75) 66%, rgba(55,82,103,.35) 84%, transparent 100%); }
+.it.amber .sb b { background: linear-gradient(90deg, #fff 0%, #fffdf6 30%, #f6dcae 50%, rgba(236,176,110,.8) 68%, rgba(192,125,55,.35) 86%, transparent 100%);
+  filter: drop-shadow(18px 0 14px rgba(240,140,60,.35)); }
+.it.cop .sb b { background: linear-gradient(90deg, #fff 0%, #f0fbff 30%, #b9e8fb 50%, rgba(72,200,248,.75) 68%, rgba(34,82,146,.35) 86%, transparent 100%); }
+.it .tx { position: relative; }
+.it.on { color: var(--hpink); }
+.it.on .sb { opacity: 1; animation: hpDraw .14s ease-out; }
+@keyframes hpDraw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -40px 0 0); } }
+.cnt2 { font-size: .6em; margin-left: 9px; color: var(--dim); font-variation-settings: "wdth" 100, "wght" 700; }
+.cnt2.o { color: var(--race); } .cnt2.c { color: var(--cop); }
+.it.on .cnt2 { color: #29425a; }
+.grp { color: var(--race); font-style: italic; text-transform: uppercase; font-size: 21px; letter-spacing: .04em; font-variation-settings: "wdth" 100, "wght" 700; }
+
+/* ---------- A: лесенка разделов слева ---------- */
+.stair { position: absolute; left: 0; top: 150px; width: 660px; height: 660px; }
+.stair::before { content: ""; position: absolute; left: 0; top: 26px; width: 164px; height: 1.5px; background: var(--hline); }
+.stair::after { content: ""; position: absolute; left: 164px; top: 26px; width: 1.5px; height: 640px; background: var(--hline); transform: skewX(-10deg); transform-origin: 0 0; }   /* параллельно лесенке: 8 px на строку 46 px */
+.stair .row { height: 46px; display: flex; align-items: center; font-size: 27px; }
+.stair .grp { height: 46px; display: flex; align-items: flex-end; padding-bottom: 6px; }
+.hp.vB .stair { display: none; }
+
+/* ---------- B: места по линии, выбранное — в кольцах (главное меню игры) ---------- */
+.car { position: absolute; left: 0; right: 0; top: 118px; height: 250px; display: none; }
+.hp.vB .car { display: block; }
+.car-ln { position: absolute; left: 120px; right: 120px; top: 150px; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(180,207,236,.45) 6%, rgba(180,207,236,.45) 94%, transparent); }
+.node { position: absolute; top: 0; width: 210px; margin-left: -105px; height: 200px; cursor: pointer; }
+.node .lb { position: absolute; left: 0; right: 0; bottom: 78px; text-align: center; font-size: 21px; line-height: 1.05; font-style: italic; color: var(--item);
+  text-transform: uppercase; font-variation-settings: "wdth" 100, "wght" 700; transition: color .12s, font-size .12s, bottom .12s; }
+.node .ic { position: absolute; left: 83px; top: 128px; width: 44px; height: 44px; border-radius: 50%; background: #a9c8e6; display: grid; place-items: center;
+  transition: transform .12s, background .12s; }
+.node .ic svg { width: 22px; height: 22px; fill: #16273a; }
+.node .ic svg.st { fill: none; stroke: #16273a; stroke-width: 2.2; }
+.node.cp .ic { background: #8fd3f5; }
+.node:hover .lb { color: #fff; }
+.node.on .lb { color: #fff; font-size: 29px; bottom: 84px; }
+.node.on .ic { transform: scale(1.32); background: #fff; }
+.ring { position: absolute; top: 150px; width: 0; height: 0; transition: left .13s ease-out; pointer-events: none; }
+.ring i { position: absolute; border-radius: 50%; border: 2px solid rgba(99,165,227,.55); transform: translate(-50%,-50%); }
+.ring i:nth-child(1) { width: 150px; height: 150px; border-color: rgba(255,255,255,.55); }
+.ring i:nth-child(2) { width: 196px; height: 196px; border-width: 3px; border-color: rgba(99,165,227,.75); border-left-color: transparent; border-right-color: transparent;
+  transform: translate(-50%,-50%) rotate(-12deg); }
+.ring i:nth-child(3) { width: 238px; height: 238px; border-color: rgba(99,165,227,.25); }
+.ring.in i { animation: hpRing .3s ease-out; }
+@keyframes hpRing { from { opacity: 0; width: 330px; height: 330px; } }
+.car-sum { position: absolute; top: 298px; width: 420px; margin-left: -210px; text-align: center; font-size: 20px; color: var(--item); transition: left .13s ease-out; }
+.car-sum b { color: #fff; font-variation-settings: "wdth" 100, "wght" 600; }
+
+/* ---------- поиск, сортировка, фильтр ---------- */
+.tbar { position: absolute; left: 720px; right: 52px; top: 150px; height: 56px; display: flex; align-items: center; gap: 22px; }
+.hp.vB .tbar { left: auto; right: 52px; top: 36px; width: auto; }
+.srch { position: relative; width: 380px; height: 46px; display: flex; align-items: center; padding: 0 18px 0 26px; flex: none; }
+.hp.vB .srch { width: 330px; }
+.srch::before { content: ""; position: absolute; inset: 0; border: 1.5px solid rgba(180,207,236,.4); transform: skewX(var(--sk)); background: rgba(0,0,0,.35); }
+.srch:focus-within::before { border-color: #fff; }
+.srch input { position: relative; width: 100%; background: none; border: 0; outline: none; color: #fff; font: inherit; font-size: 18px; font-style: italic; letter-spacing: .03em; }
+.srch input::placeholder { color: var(--dim); text-transform: uppercase; }
+.sel { position: relative; height: 46px; display: flex; align-items: center; flex: none; }
+.sel::before { content: ""; position: absolute; inset: 0; border: 1.5px solid rgba(180,207,236,.25); transform: skewX(var(--sk)); background: rgba(0,0,0,.25); pointer-events: none; }
+.sel::after { content: ""; position: absolute; right: 12px; top: 18px; width: 18px; height: 9px; background: #5d98c4; clip-path: polygon(0 0, 100% 0, 50% 100%); pointer-events: none; }
+.sel:hover::before { border-color: #fff; }
+.sel select { position: relative; appearance: none; height: 100%; max-width: 250px; padding: 0 40px 0 20px; background: none; border: 0; outline: none; color: #fff;
+  font: inherit; font-size: 18px; text-transform: uppercase; letter-spacing: .03em; cursor: pointer; }
+.sel option { background: #141a22; color: #fff; text-transform: none; }
+
+/* ---------- строка над списком: раздел, фильтр, «увімкнути / вимкнути всі», «+» для места ---------- */
+.bar2 { position: absolute; left: 720px; right: 52px; top: 220px; height: 40px; display: flex; align-items: center; gap: 26px; }
+.bar2 .grp { margin-right: 6px; }
+.hp.cop .bar2 .grp { color: var(--cop); }   /* раздел за копов (погони, Rapid Response) — заголовок голубой */
+.hp.vB .bar2 { left: 96px; right: auto; top: 372px; }
+.h { display: inline-flex; align-items: center; gap: 10px; color: #e8eef5; white-space: nowrap; text-transform: uppercase; font-size: 19px; letter-spacing: .02em; }
+.hp button.h:hover:not(:disabled), .hp a.h:hover { color: #fff; }
+.hp button.h:hover:not(:disabled) .k { background: #fff; color: var(--hpink); border-color: #fff; }
+.k { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 5px; border-radius: 50%; border: 2px solid currentColor; font-size: 14px;
+  font-variation-settings: "wdth" 100, "wght" 700; flex: none; transition: background .1s, color .1s; }
+.k.sq { border-radius: 3px; background: #2a333d; border: 0; color: #fff; }
+.k.o { color: var(--race); } .k.c { color: var(--cop); } .k.ytc { color: #ff4848; } .k.sp { color: #1ed760; } .k.dz { color: #a238ff; }   /* 02.12 Deezer (как Unbound 1.0.6) */
+.flt { display: inline-flex; align-items: center; gap: 14px; font-size: 18px; text-transform: uppercase; }
+.flt .v { min-width: 120px; text-align: center; }
+.arr { width: 22px; height: 10px; background: #5d98c4; cursor: pointer; flex: none; display: inline-block; }
+.arr.l { clip-path: polygon(100% 0, 100% 100%, 0 100%); } .arr.r { clip-path: polygon(0 0, 0 100%, 100% 100%); }
+.arr:hover { background: #9fd0ff; }
+
+/* ---------- список песен: общее ---------- */
+.lst { position: absolute; }
+.lst.fade, .setp.fade { animation: hpIn .22s ease-out; }
+@keyframes hpIn { from { opacity: 0; } }
+.song .pv { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 2px solid rgba(180,207,236,.5); color: #fff; font-size: 12px; cursor: pointer; }
+.song .pv:hover, .song .pv.on { background: #fff; color: var(--hpink); border-color: #fff; }
+.song .pbar { position: absolute; left: 0; right: 0; bottom: 2px; height: 3px; pointer-events: none; }
+.song .pbar i { display: block; height: 100%; width: 0; background: var(--race); }
+.pc { width: 36px; height: 26px; display: inline-grid; place-items: center; transform: skewX(var(--sk)); border: 1.5px solid rgba(180,207,236,.35); cursor: pointer; flex: none; }
+.pc svg { width: 15px; height: 15px; transform: skewX(calc(var(--sk) * -1)); fill: rgba(180,207,236,.55); }
+.pc:hover { border-color: #fff; }
+.pc.on { background: var(--race); border-color: var(--race); }
+.pc.on.c-pursuit, .pc.on.c-rr { background: var(--cop); border-color: var(--cop); }   /* 22.11 RR — за копов (Ваня) */
+.pc.on svg { fill: var(--hpink); }
+.pcs { display: inline-flex; gap: 6px; }
+.tag { display: inline-block; margin-left: 10px; padding: 1px 7px; font-size: 12px; letter-spacing: .08em; font-style: normal; vertical-align: 3px;
+  background: var(--race); color: var(--hpink); transform: skewX(var(--sk)); font-variation-settings: "wdth" 100, "wght" 700; }
+.tag.off { background: #3a4450; color: #c9d3dd; }
+.empty { padding: 30px 0; color: var(--dim); font-size: 20px; font-style: italic; }
+/* 29.11 (из Unbound, песочница-2 п.10): поиск / фильтр ничего не нашли — строка + «Скинути пошук і фільтр» */
+.nores { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+.nores .h { font-style: normal; font-size: 18px; }
+
+/* ---------- A: таблица, как Speedwall ---------- */
+.hp.vA .lst { left: 720px; right: 52px; top: 272px; bottom: 262px; overflow-y: auto; overflow-x: hidden; padding: 0 10px 0 40px; margin-left: -40px; }
+.lst::-webkit-scrollbar { width: 6px; } .lst::-webkit-scrollbar-thumb { background: rgba(180,207,236,.3); }
+.th { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 48px 62px 1fr 230px 56px; align-items: end; gap: 0 14px; height: 40px; padding-bottom: 6px;
+  border-bottom: 1px solid var(--hline); background: linear-gradient(180deg, rgba(8,14,20,.95), rgba(8,14,20,.75));
+  color: var(--race); font-style: italic; font-size: 18px; text-transform: uppercase; letter-spacing: .04em; font-variation-settings: "wdth" 100, "wght" 700; }
+.sub-h { display: flex; align-items: center; gap: 18px; height: 50px; margin-top: 6px; color: var(--race); font-style: italic; font-size: 19px; text-transform: uppercase;
+  letter-spacing: .04em; font-variation-settings: "wdth" 100, "wght" 700; border-bottom: 1px solid rgba(255,255,255,.08); }
+.sub-h .n2 { color: var(--dim); font-size: 15px; }
+.sub-h .h { font-size: 15px; font-style: normal; color: #cfd9e3; }
+.sub-h .h .k { min-width: 24px; height: 24px; font-size: 12px; }
+.hp.vA .song { position: relative; display: grid; grid-template-columns: 48px 62px 1fr 230px 56px; align-items: center; gap: 0 14px; height: 60px; cursor: pointer; }
+.hp.vA .song::before { content: ""; position: absolute; left: -30px; right: -6px; top: 5px; bottom: 5px; transform: skewX(var(--sk)); opacity: 0; transition: opacity .1s;
+  background: linear-gradient(90deg, rgba(242,214,164,.15), rgba(242,214,164,.92) 4%, #f6dcae 50%, rgba(222,173,115,.95) 90%, rgba(192,125,55,.45)); }
+.hp.vA .song.cop::before { background: linear-gradient(90deg, rgba(185,232,251,.15), rgba(214,242,253,.92) 4%, #d6f2fd 50%, rgba(120,200,240,.95) 90%, rgba(34,82,146,.45)); }
+.hp.vA .song > * { position: relative; }
+.hp.vA .song:hover::before { opacity: .12; }
+.hp.vA .song.on::before { opacity: 1; animation: hpDraw .14s ease-out; }
+.cv { width: 50px; height: 44px; transform: skewX(var(--sk)); overflow: hidden; background: #1a222c; border: 1px solid rgba(255,255,255,.16); display: grid; place-items: center; cursor: pointer; }
+.cv > * { transform: skewX(calc(var(--sk) * -1)) scale(1.3); }
+.cv img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cv span { font-size: 14px; color: var(--item); font-variation-settings: "wdth" 100, "wght" 700; transform: skewX(calc(var(--sk) * -1)); }
+.cv:hover { border-color: #fff; }
+.song.mine .cv { border-color: var(--race); }
+.tt2 { min-width: 0; line-height: 1.12; }
+.tt2 b { display: block; font-size: 23px; font-style: italic; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: normal;
+  font-variation-settings: "wdth" 100, "wght" 700; }
+.tt2 small { display: block; font-size: 16px; color: var(--item); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.act { display: flex; justify-content: center; }
+.act button { width: 34px; height: 34px; display: grid; place-items: center; opacity: .6; color: #fff; font-size: 12px; letter-spacing: .02em; }
+.act button:hover { opacity: 1; }
+.act svg { width: 20px; height: 20px; fill: currentColor; }
+.song.off .tt2, .song.off .cv { opacity: .45; }
+.hp.vA .song.on .tt2 b, .hp.vA .song.on .act button { color: var(--hpink); }
+.hp.vA .song.on .tt2 small { color: #5a3a1c; }
+.hp.vA .song.cop.on .tt2 small { color: #1c3a5a; }
+.hp.vA .song.on .pv { border-color: rgba(11,15,20,.5); color: var(--hpink); }
+.hp.vA .song.on .pc { border-color: rgba(60,35,10,.45); }
+.hp.vA .song.on .pc svg { fill: rgba(60,35,10,.7); }
+.hp.vA .song.on .pc.on { background: var(--hpink); border-color: var(--hpink); }
+.hp.vA .song.on .pc.on svg { fill: var(--race); }
+.hp.vA .song.on .pc.on.c-pursuit svg, .hp.vA .song.on .pc.on.c-rr svg { fill: var(--cop); }
+.song.dragging { opacity: .35; }
+.song.dropbefore { box-shadow: 0 -3px 0 var(--race); } .song.dropafter { box-shadow: 0 3px 0 var(--race); }
+
+/* ---------- B: песни лесенкой с медалями (Select Event) + карточка песни ---------- */
+.hp.vB .lst { left: 0; right: 0; top: 452px; bottom: 152px; }   /* ниже подписи под кольцом («34 · Грають 34») */
+.blist { position: absolute; left: 0; top: 0; width: 900px; }
+.hp.vB .song.row { position: relative; height: 62px; display: flex; align-items: center; gap: 18px; }
+.md { width: 46px; height: 46px; border-radius: 50%; flex: none; display: grid; place-items: center; overflow: hidden; cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, #ffe9b0, #d9a640 55%, #8a5a14); box-shadow: 0 0 0 2px rgba(0,0,0,.35); }
+.md svg { width: 22px; height: 22px; fill: #3b2408; }
+.md img { width: 100%; height: 100%; object-fit: cover; }
+.md.cp { background: radial-gradient(circle at 35% 30%, #d6f3ff, #58b6e8 55%, #1d4f7a); }
+.md.cp svg { fill: #0d2a44; }
+.song.off .md { background: radial-gradient(circle at 35% 30%, #8a96a3, #46505b 60%, #262c33); }
+.song.off .md img { filter: grayscale(1) brightness(.6); }
+.md:hover { box-shadow: 0 0 0 2px #fff; }
+.blist .it { font-size: 24px; line-height: 1.02; }
+.blist .it small { display: block; font-size: 17px; font-style: normal; letter-spacing: .05em; color: #d9e3ee; font-variation-settings: "wdth" 100, "wght" 450; }
+.blist .it.on small { color: #1b2a38; }
+.blist .it .sb { left: -132px; width: 780px; }
+.blist .song.off .it .tx { opacity: .5; }
+.bpg { position: absolute; left: 230px; display: flex; align-items: center; gap: 30px; font-size: 18px; color: #dfe8f1; text-transform: uppercase; }
+.bpg .n2 { color: var(--dim); }
+.bcard { position: absolute; right: 0; top: 30px; width: 880px; height: 330px; }
+.bcard .pan { position: absolute; inset: 0; background: var(--hpanel); clip-path: polygon(110px 0, 100% 0, 100% 100%, 0 100%); }
+.bcard .stripes { position: absolute; left: 24px; top: 0; bottom: 0; display: flex; gap: 10px; }
+.bcard .stripes i { width: 12px; background: rgba(255,255,255,.16); transform: skewX(var(--sk)); }
+.bcard .in { position: absolute; left: 150px; right: 52px; top: 24px; }
+.bcard .in > * { animation: hpIn .18s ease-out both; }
+.bcard .in > :nth-child(2) { animation-delay: .07s; } .bcard .in > :nth-child(3) { animation-delay: .14s; } .bcard .in > :nth-child(4) { animation-delay: .21s; }
+.bcard .pt { font-size: 32px; font-style: italic; text-transform: uppercase; color: var(--race); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-variation-settings: "wdth" 100, "wght" 700; }
+.bcard.cop .pt { color: var(--cop); }
+.bcard .r2 { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-top: 2px; font-style: italic; text-transform: uppercase; font-size: 21px;
+  font-variation-settings: "wdth" 100, "wght" 700; }
+.bcard .r2 span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bcard .r2 span:last-child { flex: none; font-size: 18px; color: #dfe8f1; }
+.bcard .kv { display: flex; align-items: center; gap: 26px; margin-top: 22px; font-size: 20px; text-transform: uppercase; }
+.bcard .kv .pc { width: 44px; height: 30px; } .bcard .kv .pc svg { width: 17px; height: 17px; }
+.bcard .acts { display: flex; gap: 34px; margin-top: 26px; }
+.bcard .acts .h { font-size: 19px; }
+
+/* ---------- экран «Налаштування» (как Display Settings) ---------- */
+.setp { position: absolute; left: 720px; right: 52px; top: 170px; bottom: 262px; overflow-y: auto; }
+.hp.vB .setp { left: 96px; top: 430px; bottom: 262px; }
+.setp[hidden] { display: none; }
+.srow { display: flex; align-items: center; gap: 40px; min-height: 76px; }
+.srow.top { align-items: flex-start; padding-top: 18px; }
+.srow > .sl-l { width: 300px; flex: none; font-size: 26px; font-style: italic; text-transform: uppercase; color: var(--item); font-variation-settings: "wdth" 100, "wght" 700; }
+.gsw2 { display: flex; gap: 8px; }
+.gsw2 button { position: relative; isolation: isolate; height: 44px; padding: 0 30px; font-size: 21px; text-transform: uppercase; letter-spacing: .04em; color: var(--item); }
+.gsw2 button::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(var(--sk)); border: 1.5px solid rgba(180,207,236,.35); background: rgba(0,0,0,.3); }
+.gsw2 button:hover { color: #fff; }
+.gsw2 button.on { color: var(--hpink); }
+.gsw2 button.on::before { background: linear-gradient(90deg, #fff, #f3fbfe 50%, #c5e0f3); border-color: #fff; }
+.gsw2 button.none { opacity: .45; }
+.pfw { display: flex; flex-direction: column; gap: 10px; min-width: 420px; }
+.pfl { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+.hp .pf { transform: none; isolation: isolate; position: relative; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px 0 22px; cursor: pointer; font-size: 21px; color: var(--item);
+  font-style: italic; text-transform: uppercase; font-variation-settings: "wdth" 100, "wght" 700; background: none; border: 0; }
+.hp .pf::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(var(--sk)); border: 1.5px solid rgba(180,207,236,.25); background: rgba(0,0,0,.25); }
+.hp .pf .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hp .pf.on { color: var(--hpink); }
+.hp .pf.on::before { background: linear-gradient(90deg, #fff, #f6dcae 70%, rgba(240,125,60,.6)); border-color: #fff; }
+.hp .pf button { font-size: 16px; opacity: .7; padding: 4px; color: inherit; }
+.hp .pf button:hover { opacity: 1; }
+.crd { display: flex; flex-direction: column; gap: 12px; }
+.crd .cr2 { display: flex; align-items: center; gap: 14px; }
+.crd .cr2 .ic { width: 44px; height: 44px; flex: none; display: grid; place-items: center; background: #fff; clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%); }
+.crd .cr2 .ic svg { width: 30px; height: 30px; }
+.crd .cr2 b { display: block; font-size: 21px; font-style: italic; text-transform: uppercase; font-weight: normal; font-variation-settings: "wdth" 100, "wght" 700; }
+.crd .cr2 i { display: block; font-size: 15px; font-style: normal; color: var(--item); }
+.crd .cr2:hover b { color: var(--race); }
+.crd .cfoot { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 4px; font-size: 16px; color: var(--item); }
+.crd .cfoot a, .crd .cfoot button { color: #e8eef5; text-transform: uppercase; font-size: 16px; }
+.crd .cfoot a:hover, .crd .cfoot button:hover { color: var(--race); }
+
+/* ---------- «ТРЕК / ВИКОНАВЕЦЬ» — играет превью (как пауза игры) ---------- */
+.np { position: absolute; left: 24px; bottom: 186px; max-width: 520px; padding: 14px 26px 14px 24px; border: 1px solid rgba(255,255,255,.28); border-left: 0;
+  font-size: 21px; letter-spacing: .1em; line-height: 1.45; text-transform: uppercase; background: rgba(0,0,0,.35); font-variation-settings: "wdth" 100, "wght" 600;
+  animation: hpIn .2s ease-out; }
+.np[hidden] { display: none; }
+.np::before { content: ""; position: absolute; left: -24px; top: -1px; bottom: -1px; width: 14px; border: 1px solid rgba(255,255,255,.28); border-left: 0; }
+.np div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np .eq { display: inline-flex; gap: 3px; align-items: flex-end; height: 16px; margin-left: 12px; }
+.np .eq i { width: 4px; background: var(--race); animation: hpEq .9s ease-in-out infinite; }
+.np .eq i:nth-child(2) { animation-delay: -.3s; } .np .eq i:nth-child(3) { animation-delay: -.6s; }
+@keyframes hpEq { 0%, 100% { height: 4px; } 50% { height: 16px; } }
+
+/* ---------- «Встановити в гру» — оранжевая плашка «///» ---------- */
+.cta { position: absolute; right: 52px; bottom: 172px; height: 62px; display: flex !important; gap: 8px; }
+.cta > i { width: 14px; background: #fff; transform: skewX(var(--sk)); }
+.cta > b { display: flex; align-items: center; padding: 0 46px 0 34px; margin-left: 4px; transform: skewX(var(--sk)); font-weight: normal;
+  background: linear-gradient(90deg, var(--race-l), var(--race) 55%, var(--race-d)); box-shadow: 0 0 26px rgba(240,125,60,.45); transition: filter .1s; }
+.cta > b span { transform: skewX(calc(var(--sk) * -1)); font-size: 30px; font-style: italic; letter-spacing: .02em; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25); text-transform: uppercase;
+  font-variation-settings: "wdth" 100, "wght" 700; white-space: nowrap; }
+.cta:hover > b { filter: brightness(1.12); }
+
+/* ---------- подвал, как в игре: белая линия, подсказки, профиль ---------- */
+.ft { position: absolute; left: 0; right: 0; bottom: 0; height: 152px; background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.86)); }
+.ft::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #fff; opacity: .92; }
+.ownm { position: absolute; left: 130px; top: 24px; font-style: italic; color: #5f7d9c; line-height: 1; }
+.ownm small { display: block; font-size: 11px; letter-spacing: .3em; margin-left: 26px; text-transform: uppercase; font-variation-settings: "wdth" 100, "wght" 600; }
+.ownm b { font-size: 27px; font-weight: normal; font-variation-settings: "wdth" 100, "wght" 800; white-space: nowrap; }
+.ownm b i { display: inline-block; width: 20px; height: 24px; margin-right: 6px; vertical-align: -3px; background: currentColor; clip-path: polygon(40% 0, 100% 0, 60% 100%, 0 100%); }
+.ownm:hover { color: var(--race); }
+#langBar.lang { position: absolute; left: 470px; top: 26px; right: auto; bottom: auto; display: flex; align-items: center; gap: 24px; transform: none; z-index: 3; }
+#langBar.lang button, #langBar.lang .beta { margin: 0; }
+#langBar .lsel { position: relative; }
+#langBar .lcur { height: 30px; padding: 0 12px; font-size: 16px; letter-spacing: .06em; border: 2px solid rgba(180,207,236,.5); color: #fff; background: rgba(0,0,0,.3); border-radius: 3px; }
+#langBar .lsel.open .lcur, #langBar .lcur:hover { background: #fff; color: var(--hpink); border-color: #fff; }
+#langBar .lmenu { top: auto; bottom: calc(100% + 10px); right: auto; left: 0; }
+#langBar .li.on, #langBar .li.on b { color: var(--race); }
+.hints { position: absolute; left: 130px; top: 90px; display: flex; gap: 34px; }
+.hints .h { font-size: 22px; }
+.hints .k { min-width: 30px; height: 30px; }
+.pst { position: absolute; right: 52px; top: 16px; width: 600px; height: 116px; }
+.pst .nm2 { position: absolute; right: 140px; top: 6px; font-size: 25px; font-style: italic; color: var(--race); white-space: nowrap; max-width: 420px; overflow: hidden; text-overflow: ellipsis;
+  font-variation-settings: "wdth" 100, "wght" 700; }
+.pst .gm { position: absolute; right: 140px; top: 38px; font-size: 17px; font-style: italic; white-space: nowrap; text-transform: uppercase; font-variation-settings: "wdth" 100, "wght" 600; }
+.pst .rk { position: absolute; right: 140px; top: 62px; font-size: 19px; font-style: italic; color: var(--race); text-transform: uppercase; white-space: nowrap;
+  font-variation-settings: "wdth" 100, "wght" 700; }
+.pst .pb { position: absolute; right: 120px; top: 92px; width: 520px; height: 18px; border: 2px solid #fff; transform: skewX(var(--sk)); overflow: hidden; }
+.pst .pb i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, rgba(240,125,60,.15), rgba(240,125,60,.6)); transition: width .3s; }
+.pst .lv { position: absolute; right: 50px; top: 76px; min-width: 70px; height: 40px; padding: 0 8px; background: #3b2414; border: 2px solid var(--race); transform: skewX(var(--sk));
+  display: grid; place-items: center; font-size: 28px; font-style: italic; font-variation-settings: "wdth" 100, "wght" 700; }
+.pst .lv span { transform: skewX(calc(var(--sk) * -1)); }
+.pst .av { position: absolute; right: 58px; top: 0; width: 60px; height: 70px; background: #fff; clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%); display: grid; place-items: center; }
+.pst .av::before { content: ""; width: 44px; height: 54px; clip-path: polygon(22% 0, 100% 0, 78% 100%, 0 100%);
+  background: linear-gradient(115deg, transparent 0 30%, #ff2242 30% 52%, transparent 52% 58%, #1f6fff 58% 80%, transparent 80%), #10141a; }
+.hp.cop .pst .nm2, .hp.cop .pst .rk { color: var(--cop); }
+.hp.cop .pst .lv { background: #10293a; border-color: var(--cop); }
+.hp.cop .pst .pb i { background: linear-gradient(90deg, rgba(72,200,248,.15), rgba(72,200,248,.6)); }
+
+/* подсказка-тост внизу — в цвет игры (была кислотная тень Unbound) */
+.note { box-shadow: 8px 8px 0 var(--race); }
+
+/* старые правила шапки (.lang span / .lang button — плашки Unbound) не трогают подвал */
+#langBar span, #langBar button, #langBar a { transform: none; background: none; border: 0; padding: 0; margin: 0; letter-spacing: inherit; color: inherit; font-size: inherit; }
+#langBar .h { color: #e8eef5; font-size: 19px; letter-spacing: .02em; }
+#langBar .h:hover { color: #fff; }
+#langBar .k.sq { display: inline-grid; background: #2a333d; color: #fff; min-width: 28px; height: 28px; padding: 0 5px; border-radius: 3px; font-size: 14px; }
+#langBar .h:hover .k.sq { background: #fff; color: var(--hpink); }
+#langBar .lcur { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; font-size: 16px; letter-spacing: .06em; border: 2px solid rgba(180,207,236,.5); border-radius: 3px; background: rgba(0,0,0,.3); color: #fff; }
+.hp .pv { transform: none; }
+/* старая кнопка ▶ плиток (.pv: absolute, прозрачная до наведения, кислотная) — в строках и карточке своя */
+.hp .song .pv { position: relative; z-index: auto; left: auto; bottom: auto; opacity: 1; transform: none; box-shadow: none; font-weight: normal; }
+.hp .song button.pv { width: 34px; height: 34px; background: none; color: #fff; border: 2px solid rgba(180,207,236,.5); border-radius: 50%; font-size: 12px; }
+.hp .song button.pv:hover, .hp .song button.pv.on { background: #fff; color: var(--hpink); border-color: #fff; }
+.hp .song .k.pv { width: auto; height: 28px; background: #2a333d; color: #fff; border: 0; border-radius: 3px; font-size: 13px; }
+.hp .song .k.pv.on, .hp .bcard button.h:hover .k.pv { background: #fff; color: var(--hpink); }
+/* курсив вылезает за край блока с overflow: hidden — последняя буква срезалась (Ваня 21.11: «MY SONGS»): запас справа */
+.scr-t, .tt2 b, .tt2 small, .bcard .pt, .bcard .r2 span:first-child, .pst .nm2, .hp .pf .nm, .np div { padding-right: .25em; }
+
+/* ==================== панель песни = ПАУЗА игры (21.11 (шаг 2), шаг 2; кадр паузы — inputs/hp-menu-video/kadry/full/v2-342.4-pauza.jpg) ====================
+   Черные полосы сверху / снизу (общие .pz-* — dialog.css), за ними главное окно в затемнении; слева обложка и «ТРЕК / ВИКОНАВЕЦЬ» в рамке
+   (игра так же показывает нашу песню на паузе), справа косая темная панель: файл песни оранжевым, поля, места, волна, ручки-сегменты.
+   Раскладка 1920×1080 и тот же zoom, что у главного окна (--hpk / --hpw / --hph, fitHp). */
+.rp-dim { position: fixed; inset: 0; z-index: 6; background: linear-gradient(90deg, rgba(0,0,0,.8), rgba(0,0,0,.72) 55%, rgba(0,0,0,.7)); opacity: 0; pointer-events: none;
+  transition: opacity .15s; }
+.rp-dim.show { opacity: 1; pointer-events: auto; }
+.rpan { position: fixed; left: 0; top: 0; width: var(--hpw, 100vw); height: var(--hph, 100vh); zoom: var(--hpk, 1); z-index: 7; display: none; color: #fff; user-select: none;
+  font-family: var(--font); font-variation-settings: "wdth" 100, "wght" 450; }
+.rpan.show { display: block; }
+.rpan.show .pz-lbt { animation: pzTop .16s ease-out; }
+.rpan.show .pz-lbb { animation: pzBot .16s ease-out; }
+.rpan.show .pz-pan { animation: pzPan .15s ease-out; }
+.rpan.show .rp-in, .rpan.show .rp-side { animation: pzIn .15s ease-out; }
+.rpan.out { pointer-events: none; }
+.rpan.out .pz-lbt { animation: pzTop .12s ease-in reverse both; }
+.rpan.out .pz-lbb { animation: pzBot .12s ease-in reverse both; }
+.rpan.out .pz-pan, .rpan.out .rp-in, .rpan.out .rp-side { animation: pzIn .12s ease-in reverse both; }
+.rpan button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.rp-pan { left: 560px; right: -400px; }
+.rp-h { text-transform: uppercase; }
+
+/* ---------- слева: обложка (3 косые полосы у края, как у карточки события) и «ТРЕК / ВИКОНАВЕЦЬ» ---------- */
+.rp-side { position: absolute; left: 0; top: 178px; bottom: 152px; width: 620px; }
+.rp-cov { position: absolute; left: 132px; top: 46px; width: 300px; }
+.rp-cov::before { content: ""; position: absolute; left: -66px; top: 0; width: 46px; height: 300px; transform: skewX(var(--sk)); transform-origin: 0 100%;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.16) 0 11px, transparent 11px 18px); }
+.rpan .cov { position: relative; width: 300px; height: 300px; cursor: pointer; background: #10151b; border: 1.5px solid rgba(255,255,255,.35); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+.rpan .cov:hover { border-color: #fff; }
+.rpan .cov canvas { width: 100%; height: 100%; display: block; }
+.rpan .cov.over { border-color: var(--race); box-shadow: 0 0 0 2px var(--race); }
+.rpan .cov-btns { display: flex; gap: 12px; margin-top: 16px; }
+.rpan .cb { position: relative; isolation: isolate; flex: 1; height: 40px; display: grid; place-items: center; padding: 0; color: #e8eef5; }
+.rpan .cb::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(var(--sk)); border: 1.5px solid rgba(180,207,236,.35); background: rgba(0,0,0,.35); }
+.rpan .cb svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rpan .cb:hover { color: var(--hpink); } .rpan .cb:hover::before { background: #fff; border-color: #fff; }
+.rpan .cb.del:hover { color: #fff; } .rpan .cb.del:hover::before { background: #ff4848; border-color: #ff4848; }
+.rpan .cov-h { margin-top: 10px; font-size: 15px; line-height: 1.35; color: var(--dim); font-style: italic; }
+.rpan .cov-h a { color: var(--race); cursor: pointer; text-decoration: underline; }
+.rpan .rp-np { top: 446px; bottom: auto; left: 24px; max-width: 560px; animation: none; }
+.rpan.noaud .rp-cov, .rpan.noaud .rp-np { display: none; }
+
+/* ---------- справа, в панели ---------- */
+/* лесенка (Ваня 21.11): левый край — у нижнего угла панели +60 px; выше подписи строк, заголовок и волна сдвигаются вправо вдоль косого края
+   (index.html rpLadder: сдвиг = (высота − y) · tg 12°), поля — ровным столбцом с x 1050, как значения в Display Settings */
+.rp-in { position: absolute; left: 624px; right: 60px; top: 204px; bottom: 172px; overflow-y: auto; overflow-x: hidden; padding: 0 12px 0 0; }
+.rp-in::-webkit-scrollbar { width: 6px; } .rp-in::-webkit-scrollbar-thumb { background: rgba(180,207,236,.3); }
+/* без песни: большое поле «перетягни файл» (косая пунктирная рамка); с песней — строка «файл · длина» оранжевым, как название события на паузе */
+.rpan .drop { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px; height: 320px; margin: 60px 40px 0 0;
+  padding: 0 60px 0 90px; cursor: pointer; text-align: left; }
+.rpan .drop:not(.small) > b { transform: translateX(7px); }   /* текст и кнопка — лесенкой вдоль косой рамки (рамка скошена вокруг середины) */
+.rpan .drop:not(.small) > .btn { transform: translateX(-7px); }
+.rpan .drop::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(var(--sk)); border: 2px dashed rgba(180,207,236,.4); background: rgba(0,0,0,.25);
+  transition: border-color .12s, background .12s; }
+.rpan .drop:hover::before, .rpan .drop.over::before { border-color: var(--race); background: rgba(240,125,60,.08); }
+.rpan .drop b { font-size: 26px; font-style: italic; text-transform: uppercase; color: var(--item); font-weight: normal; font-variation-settings: "wdth" 100, "wght" 700; }
+.rpan .drop .btn { position: relative; isolation: isolate; padding: 10px 34px; font-size: 21px; font-style: italic; text-transform: uppercase; color: var(--hpink);
+  font-variation-settings: "wdth" 100, "wght" 700; letter-spacing: .02em; background: none; border: 0; }
+.rpan .drop .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(var(--sk)); background: linear-gradient(90deg, #fff, #f3fbfe 50%, #c5e0f3); }
+.rpan .drop.small { display: block; height: auto; margin: 0 0 16px; padding: 0 0 12px; cursor: default; text-align: left; border-bottom: 1.5px solid var(--hline); }
+.rpan .drop.small::before, .rpan .drop.small .btn { display: none; }
+.rpan .drop.small b { display: block; font-size: 30px; color: var(--race); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: .25em; }
+
+/* строки как в настройках игры: слева пункт бледно-голубым курсивом, справа значение */
+.rpan .rp-f { display: flex; flex-direction: column; gap: 10px; }
+.rpan .rp-f label > span, .rpan .rp-where > small, .rpan .rp-vol > small { position: absolute; left: 0; top: 50%; transform: translateY(-50%) translateX(var(--x, 0px)); width: 260px; margin: 0;
+  font-size: 22px; line-height: 1.05; font-style: italic; text-transform: uppercase; letter-spacing: 0; color: var(--item); font-variation-settings: "wdth" 100, "wght" 700; padding-right: .25em; }
+.rpan .rp-f label { position: relative; display: flex; align-items: center; height: 50px; padding-left: 426px; }
+.rpan .rp-f label::before { content: ""; position: absolute; left: 426px; right: 14px; top: 3px; bottom: 3px; transform: skewX(var(--sk)); border: 1.5px solid rgba(180,207,236,.4);
+  background: rgba(0,0,0,.4); pointer-events: none; }
+.rpan .rp-f label:focus-within::before { border-color: #fff; }
+.rpan .rp-f input { position: relative; flex: 1; min-width: 0; height: 44px; padding: 0 30px 0 20px; background: none; border: 0; outline: none; color: #fff; font: inherit; font-size: 22px;
+  user-select: text; }
+/* где играет — косые плашки мест: включено — оранжевая, погоня — голубая */
+.rpan .rp-where { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; min-height: 50px; padding-left: 426px; }
+.rpan .rp-where > small { top: 25px; }
+.rpan .cx { flex: none; position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border: 0; background: none;
+  color: var(--item); cursor: pointer; font-size: 18px; font-style: italic; text-transform: uppercase; letter-spacing: .01em; transform: none; font-variation-settings: "wdth" 100, "wght" 700; }
+.rpan .cx::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(var(--sk)); border: 1.5px solid rgba(180,207,236,.35); background: rgba(0,0,0,.3); }
+.rpan .cx svg { height: 17px; width: auto; flex: none; fill: currentColor; transform: none; }
+.rpan .cx b { font-weight: normal; }
+.rpan .cx:hover { color: #fff; } .rpan .cx:hover::before { border-color: #fff; }
+.rpan .cx.on { color: var(--hpink); background: none; }
+.rpan .cx.on::before { background: var(--race); border-color: var(--race); }
+.rpan .cx.on.c-pursuit::before, .rpan .cx.on.c-rr::before { background: var(--cop); border-color: var(--cop); }
+
+/* волна: только слушать (HP — песня играет целиком): клик — играть с этого места, колесо — зум, время под курсором */
+.rpan .wave { position: relative; margin-top: 20px; height: 130px; background: rgba(0,0,0,.38); border: 1.5px solid rgba(180,207,236,.22); cursor: crosshair; user-select: none; }
+.rpan .wave canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wv-ph { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--race); box-shadow: 0 0 8px rgba(240,125,60,.7); pointer-events: none; display: none; }
+.wv-msg { position: absolute; inset: 0; display: grid; place-items: center; font-size: 17px; font-style: italic; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); pointer-events: none; }
+.wv-t { position: absolute; bottom: 4px; padding: 1px 6px; background: rgba(0,0,0,.8); color: #fff; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none;
+  transform: translateX(-50%); display: none; z-index: 2; }
+.wv-rul { display: block; width: 100%; height: 18px; }
+.wv-bar { display: flex; gap: 10px; align-items: center; margin-top: 4px; }
+.wv-ov { position: relative; flex: 1; height: 34px; background: rgba(0,0,0,.38); border: 1.5px solid rgba(180,207,236,.22); user-select: none; }
+.wv-ov.z { cursor: pointer; }
+.wv-ov canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wv-of { position: absolute; top: -2px; bottom: -2px; min-width: 6px; box-sizing: border-box; border: 2px solid var(--race); background: rgba(240,125,60,.1); pointer-events: none; }
+.rpan .wv-bar .cb { flex: 0 0 46px; height: 36px; }
+.rpan .wv-bar .cb.wv-pl { flex-basis: 64px; color: #fff; font-size: 16px; }   /* ▶ / ❚❚ — слушать песню: оранжевая плашка */
+.rpan .wv-bar .cb.wv-pl::before { background: linear-gradient(90deg, var(--race-l), var(--race) 60%, var(--race-d)); border-color: var(--race); box-shadow: 0 0 14px rgba(240,125,60,.4); }
+.rpan .wv-bar .cb.wv-pl:hover { color: var(--hpink); } .rpan .wv-bar .cb.wv-pl:hover::before { background: #fff; border-color: #fff; }
+.rpan .wv-bar .cb.wv-pl.on::before { box-shadow: 0 0 0 2px #fff; }
+.wv-hint { margin: 8px 0 0; font-size: 15px; line-height: 1.35; color: var(--dim); font-style: italic; }
+
+/* ручки — сегменты, как яркость в Display Settings: заполнено белым, выше 100 % громкости — оранжевым, пусто — синим; ◀ ▶ — шаг */
+.rpan .rp-vol { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; min-height: 50px; margin-top: 12px; padding-left: 426px; }
+.rpan .rp-vol > small { top: 25px; }
+.rpan .rp-pin[hidden] { display: none; }   /* плавный старт в погоне — только когда песня в погоне */
+.rpan .rp-pin > small { display: flex; align-items: center; gap: 9px; }
+.rpan .rp-pin [data-ic] svg { height: 17px; width: auto; flex: none; fill: var(--cop); }
+.rpan .rp-pin > small, .rpan .rp-pin .vv { color: var(--cop); }
+.rpan .arr { flex: none; width: 24px; height: 12px; }
+.rpan input[type=range] { flex: 1 1 300px; max-width: 460px; min-width: 200px; height: 26px; margin: 0 4px; -webkit-appearance: none; appearance: none; cursor: pointer; outline: none;
+  background: linear-gradient(90deg, #fff 0 var(--a, 0%), var(--race) var(--a, 0%) var(--p, 0%), var(--cop-d) var(--p, 0%) 100%);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 14px); mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 14px);
+  transform: skewX(var(--sk)); }
+.rpan input[type=range]::-webkit-slider-runnable-track { height: 26px; background: transparent; }
+.rpan input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 6px; height: 26px; background: transparent; }
+.rpan input[type=range]:focus-visible { filter: drop-shadow(0 0 4px rgba(255,255,255,.8)); }
+.rpan .rp-vol .vv { min-width: 80px; font-size: 22px; font-style: italic; text-transform: uppercase; font-variant-numeric: tabular-nums; font-weight: normal;
+  font-variation-settings: "wdth" 100, "wght" 700; }
+.rpan .rp-vol .vv.hot { color: var(--race); }
+.rpan .rp-vol .btn { position: relative; isolation: isolate; height: 38px; padding: 0 22px; font-size: 17px; font-style: italic; text-transform: uppercase; letter-spacing: .04em;
+  color: var(--item); background: none; border: 0; font-variation-settings: "wdth" 100, "wght" 700; }
+.rpan .rp-vol .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(var(--sk)); border: 1.5px solid rgba(180,207,236,.35); background: rgba(0,0,0,.3); }
+.rpan .rp-vol .btn:hover:not(:disabled) { color: var(--hpink); } .rpan .rp-vol .btn:hover:not(:disabled)::before { background: #fff; border-color: #fff; }
+.rpan .rp-vol .btn:disabled { opacity: .4; cursor: default; }
+/* галочка «захист» — косой квадрат: пустой / оранжевый с галочкой */
+.rpan .ck { flex-basis: 100%; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+.rpan .ck input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.rpan .ck i { flex: none; width: 26px; height: 26px; display: grid; place-items: center; transform: skewX(var(--sk)); border: 1.5px solid rgba(180,207,236,.5); background: rgba(0,0,0,.35); }
+.rpan .ck input:checked + i { background: var(--race); border-color: var(--race); }
+.rpan .ck input:checked + i::after { content: ""; width: 12px; height: 6px; border: 3px solid var(--hpink); border-top: 0; border-right: 0; transform: skewX(calc(var(--sk) * -1)) translateY(-2px) rotate(-45deg); }
+.rpan .ck input:focus-visible + i { outline: 1px solid #fff; outline-offset: 3px; }
+.rpan .ck span { font-size: 19px; text-transform: uppercase; letter-spacing: .02em; color: #e8eef5; }
+.rpan .ck:hover span { color: #fff; }
+.rpan .rp-warn { margin: 10px 0 0 426px; font-size: 17px; line-height: 1.4; color: var(--race); }
+.rpan .rp-warn:empty { display: none; }
+
+/* ---------- нижняя полоса: Esc / Видалити — подсказками, «Зберегти» — оранжевая плашка «///» (как «Встановити в гру») ---------- */
+.rpan .rp-ok { right: 70px; top: 44px; bottom: auto; height: 64px; }
+.rpan .rp-ok > b { padding: 0 54px 0 40px; }
+.rpan .rp-ok:disabled { opacity: .35; cursor: default; }
+.rpan .rp-ok:disabled:hover > b { filter: none; }
+
+/* ==================== 24.11 из Unbound 1.0.6 (Ваня: «да все переносить»): «Фільтр ▾», «Вибрати» + «Дії з вибраними ▾», окно «Гучність і переходи»,
+   «⚙ Налаштування ▾» в подвале. Поведение — как в Unbound, вид — HP: косые плашки, белая полоса выбора, гонки оранжевым, копы голубым ==================== */
+/* выпадашка: кнопка — косая плашка, как сортировка (.sel); список — темная панель с белой линией сверху (как подвал игры) */
+.dd { position: relative; flex: none; }
+.hp .ddb { position: relative; isolation: isolate; height: 46px; display: inline-flex; align-items: center; gap: 10px; padding: 0 46px 0 20px; font-size: 18px; text-transform: uppercase;
+  letter-spacing: .03em; color: #fff; white-space: nowrap; }
+.hp .ddb::before { content: ""; position: absolute; inset: 0; z-index: -1; border: 1.5px solid rgba(180,207,236,.25); transform: skewX(var(--sk)); background: rgba(0,0,0,.25); }
+.hp .ddb::after { content: ""; position: absolute; right: 14px; top: calc(50% - 4px); width: 18px; height: 9px; background: #5d98c4; clip-path: polygon(0 0, 100% 0, 50% 100%); transition: transform .1s; }
+.hp .ddb:hover:not(:disabled)::before, .hp .dd.open > .ddb::before { border-color: #fff; }
+.hp .dd.open > .ddb::after { transform: rotate(180deg); }
+.hp .dd.fon > .ddb::before { border-color: var(--race); }
+.ddn:not(:empty) { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; background: var(--race); color: var(--hpink); font-style: normal; font-size: 15px;
+  transform: skewX(var(--sk)); font-variation-settings: "wdth" 100, "wght" 700; }
+.ddp { display: none; position: absolute; z-index: 30; top: calc(100% + 10px); right: 0; width: max-content; max-width: 760px; padding: 18px 22px 20px;
+  background: #0a0e13; border: 1.5px solid rgba(180,207,236,.3); border-top: 2px solid #fff; box-shadow: 0 18px 40px rgba(0,0,0,.7); cursor: default; }
+.dd.open > .ddp { display: grid; gap: 16px; }
+/* B: в верхней строке добавилась кнопка «Фільтр» — поиск и списки чуть уже, иначе строка наезжает на «МЕНЮ / СПИСОК» (при 16:9 и уже) */
+.hp.vB .tbar { gap: 16px; }
+.hp.vB .srch { width: 300px; }
+.hp.vB .sel select { max-width: 220px; }
+
+/* фильтр: группа — подпись курсивом, галочки — косые плашки; место включено в фильтре — значок цветом места */
+.fg > b { display: block; margin-bottom: 9px; font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); font-weight: normal; font-style: italic;
+  font-variation-settings: "wdth" 100, "wght" 700; }
+.fo { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.hp .fch { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 18px 0 14px; color: var(--item); font-size: 17px; font-style: italic;
+  text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; font-variation-settings: "wdth" 100, "wght" 700; }
+.hp .fch::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(var(--sk)); border: 1.5px solid rgba(180,207,236,.3); background: rgba(0,0,0,.35); }
+.hp .fch:hover { color: #fff; } .hp .fch:hover::before { border-color: #fff; }
+.hp .fch.on { color: #fff; } .hp .fch.on::before { border-color: #fff; background: rgba(255,255,255,.08); }
+.hp .fch svg { width: 16px; height: 16px; flex: none; fill: currentColor; }
+.hp .fch.on.c-race svg, .hp .fch.on.c-tt svg, .hp .fch.on.c-free svg { fill: var(--race); } .hp .fch.on.c-pursuit svg, .hp .fch.on.c-rr svg { fill: var(--cop); }
+.hp .fres { position: relative; isolation: isolate; height: 38px; padding: 0 22px; color: var(--item); font-size: 16px; font-style: italic; text-transform: uppercase; letter-spacing: .03em;
+  font-variation-settings: "wdth" 100, "wght" 700; }
+.hp .fres::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(var(--sk)); border: 1.5px solid rgba(180,207,236,.35); background: rgba(0,0,0,.3); }
+.hp .fres:hover:not(:disabled) { color: var(--hpink); } .hp .fres:hover:not(:disabled)::before { background: #fff; border-color: #fff; }
+
+/* галочка = чекбокс (память «Галочка»): косой квадрат, как «Захист» в панели песни — пустой / оранжевый с галочкой */
+.ckq { flex: none; width: 22px; height: 22px; display: grid; place-items: center; transform: skewX(var(--sk)); border: 1.5px solid rgba(180,207,236,.55); background: rgba(0,0,0,.35); }
+.hp .fch.on > .ckq, .song.chosen .ckq { background: var(--race); border-color: var(--race); }
+.hp .fch.on > .ckq::after, .song.chosen .ckq::after { content: ""; width: 10px; height: 5px; border: 3px solid var(--hpink); border-top: 0; border-right: 0;
+  transform: skewX(calc(var(--sk) * -1)) translateY(-2px) rotate(-45deg); }
+.hp.cop .song.chosen .ckq { background: var(--cop); border-color: var(--cop); }
+
+/* «Вибрати»: в квадрате-клавише — пустая галочка; в режиме выбора вместо «вкл / вимк всі» и «+» — строка выбора */
+#selBtn .k .ckq { width: 14px; height: 14px; border: 2px solid currentColor; background: none; }
+#selRow { display: none; }
+.hp.selmode #selRow { display: contents; }
+.hp.selmode #selBtn, .hp.selmode #allOn, .hp.selmode #allOff, .hp.selmode #bar2 [data-madd], .hp.selmode #musicBtn, .hp.selmode #musicHelp { display: none; }
+.seln { color: var(--race); font-style: italic; text-transform: uppercase; font-size: 20px; letter-spacing: .03em; white-space: nowrap; font-weight: normal;
+  font-variation-settings: "wdth" 100, "wght" 700; }
+.hp.cop .seln { color: var(--cop); }
+.hp .bar2 .ddb { height: 40px; }
+.hp.selmode .bar2 { gap: 18px; }   /* строка выбора длиннее (es — на 20 px за край при 26) */
+
+/* строки в режиме выбора (класс .chosen — не .sel: это рамка выпадающих списков выше): галочка вместо ▶ (A) / перед медалью (B), кнопки строки и карточки спрятаны — клик только выбирает */
+.hp .song .ckq { display: none; }
+.hp.selmode .song .ckq { display: grid; }
+.hp.selmode .song .pv { display: none; }
+.hp.selmode .song .act > *, .hp.selmode .bcard .acts { visibility: hidden; }
+.hp.vA .song .ckq { width: 26px; height: 26px; margin-left: 8px; }
+.hp.vB .song.row .ckq { width: 28px; height: 28px; position: relative; z-index: 2; }   /* поверх полосы «///» строки под курсором — видно, выбрана ли */
+.hp.vA .song.chosen:not(.on)::before { opacity: .3; }
+.hp.vB .song.row.chosen .md { box-shadow: 0 0 0 3px var(--race); }
+.hp.cop.vB .song.row.chosen .md { box-shadow: 0 0 0 3px var(--cop); }
+
+/* «Дії з вибраними»: «Де грає» — места плашками (у всех — залита цветом места, у части — пунктир цветом места, ни у кого — серая);
+   действие слева, что делает — справа; наведение — белая полоса, как пункт меню */
+#dii .ddp { min-width: 600px; max-width: 900px; gap: 2px; }
+.apl { display: flex; flex-direction: column; gap: 10px; padding: 0 0 14px; margin-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.14); }
+.apl > i { font-style: italic; font-size: 15px; letter-spacing: .12em; color: var(--dim); text-transform: uppercase; font-variation-settings: "wdth" 100, "wght" 700; }
+.bwh { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.pcn { --pc: var(--race); position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; cursor: pointer; color: var(--item);
+  font-size: 16px; font-style: italic; text-transform: uppercase; white-space: nowrap; font-variation-settings: "wdth" 100, "wght" 700; }
+.pcn.c-pursuit, .pcn.c-rr { --pc: var(--cop); }
+.pcn::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(var(--sk)); border: 1.5px solid rgba(180,207,236,.3); background: rgba(0,0,0,.3); }
+.pcn svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.pcn b { font-weight: normal; }
+.pcn:hover { color: #fff; } .pcn:hover::before { border-color: #fff; }
+.pcn.mix { color: var(--pc); } .pcn.mix::before { border: 1.5px dashed var(--pc); }
+.pcn.on { color: var(--hpink); } .pcn.on::before { background: var(--pc); border-color: var(--pc); }
+.hp .arow { position: relative; isolation: isolate; display: flex; align-items: baseline; justify-content: space-between; gap: 30px; width: 100%; padding: 10px 18px; color: var(--item);
+  font-size: 21px; font-style: italic; text-transform: uppercase; letter-spacing: .01em; white-space: nowrap; font-variation-settings: "wdth" 100, "wght" 700; }
+.hp .arow small { font-size: 15px; font-style: normal; text-transform: none; letter-spacing: .02em; color: var(--dim); font-variation-settings: "wdth" 100, "wght" 450; }
+.hp .arow::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(var(--sk)); opacity: 0; background: linear-gradient(90deg, #fff, #f3fbfe 55%, #c5e0f3); }
+.hp .arow:hover:not(:disabled) { color: var(--hpink); } .hp .arow:hover:not(:disabled)::before { opacity: 1; } .hp .arow:hover:not(:disabled) small { color: #2a3d52; }
+.hp .arow.del:hover:not(:disabled)::before { background: #ff4848; } .hp .arow.del:hover:not(:disabled), .hp .arow.del:hover:not(:disabled) small { color: #fff; }
+.asep { border: 0; border-top: 1px solid rgba(255,255,255,.14); margin: 6px 0; }
+
+/* «⚙ Налаштування» в подвале: открывается вверх; пункты — строки с клавишей, наведение — белая полоса */
+#langBar .smenu { position: relative; }
+#langBar .smb .k svg { width: 16px; height: 16px; fill: currentColor; }
+#langBar .smb::after { content: ""; width: 14px; height: 7px; background: #5d98c4; clip-path: polygon(0 100%, 100% 100%, 50% 0); transition: transform .1s; }
+#langBar .smenu.open > .smb { color: #fff; }
+#langBar .smenu.open > .smb .k.sq { background: #fff; color: var(--hpink); }
+#langBar .smenu.open > .smb::after { transform: rotate(180deg); }
+#langBar .smpop { display: none; position: absolute; left: -18px; bottom: calc(100% + 18px); z-index: 20; min-width: 400px; padding: 12px 10px; flex-direction: column; gap: 2px;
+  background: #0a0e13; border: 1.5px solid rgba(180,207,236,.3); border-bottom: 2px solid #fff; box-shadow: 0 -14px 40px rgba(0,0,0,.6); }
+#langBar .smenu.open .smpop { display: flex; }
+#langBar .smi { position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 16px; font-size: 19px; text-transform: uppercase;
+  letter-spacing: .02em; color: #e8eef5; cursor: pointer; text-align: left; white-space: nowrap; }
+#langBar .smi::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(var(--sk)); background: #fff; opacity: 0; }
+#langBar .smi:hover { color: var(--hpink); } #langBar .smi:hover::before { opacity: 1; }
+#langBar .smrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 16px 10px; }
+#langBar .smrow > i { font-style: italic; font-size: 15px; letter-spacing: .12em; color: var(--dim); text-transform: uppercase; font-variation-settings: "wdth" 100, "wght" 700; }
+#langBar .smpop hr { border: 0; border-top: 1px solid rgba(255,255,255,.14); margin: 6px 4px; }
+
+/* окно «Гучність і переходи»: строка = что (крупно) + что делает (мелко) + поле рядом; строки — лесенкой (dialog.js ladder, по блокам) */
+.dlg-bm .bm-h { color: #8ea4bb; font-size: 20px; margin: 0 0 4px; }
+.bmr { display: grid; grid-template-columns: minmax(0, 500px) 180px; gap: 36px; align-items: center; margin-top: 24px; max-width: 720px; }
+.bm-l { display: flex; flex-direction: column; gap: 4px; }
+.bm-l b { font-size: 24px; line-height: 1.1; font-style: italic; text-transform: uppercase; color: #b4cfec; font-weight: normal; font-variation-settings: "wdth" 100, "wght" 700; }
+.dlg-text .bm-l small { font-size: 17px; line-height: 1.35; color: #8ea4bb; }
+.bm-in { position: relative; display: inline-flex; width: 150px; height: 50px; }
+.bm-in::before { content: ""; position: absolute; inset: 0; transform: skewX(var(--sk)); border: 1.5px solid rgba(180,207,236,.4); background: rgba(0,0,0,.4); pointer-events: none; }
+.bm-in:focus-within::before { border-color: #fff; }
+.bm-in:has(input.bad)::before { border-color: #ff4848; box-shadow: 0 0 0 1px #ff4848; }
+.bm-in input { position: relative; width: 100%; min-width: 0; background: none; border: 0; outline: none; color: #fff; font: inherit; font-size: 24px; padding: 0 18px;
+  font-variant-numeric: tabular-nums; }
+.bm-in input::placeholder { color: #6f8aa6; font-size: 19px; font-style: italic; }
+.bmr .ck { display: inline-flex; align-items: center; gap: 14px; cursor: pointer; user-select: none; }
+.bmr .ck input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.bmr .ck i { flex: none; width: 30px; height: 30px; display: grid; place-items: center; transform: skewX(var(--sk)); border: 1.5px solid rgba(180,207,236,.5); background: rgba(0,0,0,.35); }
+.bmr .ck input:checked + i { background: var(--race); border-color: var(--race); }
+.bmr .ck input:checked + i::after { content: ""; width: 13px; height: 6px; border: 3px solid var(--hpink); border-top: 0; border-right: 0;
+  transform: skewX(calc(var(--sk) * -1)) translateY(-2px) rotate(-45deg); }
+.bmr .ck input:indeterminate + i { background: rgba(0,0,0,.35); border-color: rgba(180,207,236,.5); }
+.bmr .ck input:indeterminate + i::after { content: ""; width: 13px; height: 3px; background: #fff; border: 0; transform: skewX(calc(var(--sk) * -1)); }
+.bmr .ck input:focus-visible + i { outline: 1px solid #fff; outline-offset: 3px; }
+.bmr .ck span { color: #6f8aa6; font-size: 19px; font-style: italic; }
+
+/* 02.12 «Анімації: вимк.» (⚙ Налаштування) — все эффекты окна стоят, как prefers-reduced-motion. Окна и панель закрываются по таймеру (dialog.js closeFx, rpan) — не ломается */
+html.no-anim *, html.no-anim *::before, html.no-anim *::after { animation: none !important; transition: none !important; }
+#animBtn.off .k { opacity: .45; }
+/* 02.12 (как Unbound 1.0.6) держат Space — рука над волной; тянут — сжатая, где бы ни была мышь */
+body.wv-hand #wave, body.wv-hand #wave * { cursor: grab !important; }
+body.wv-handgo, body.wv-handgo * { cursor: grabbing !important; user-select: none; }

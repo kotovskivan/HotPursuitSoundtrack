@@ -1,0 +1,204 @@
+/* Окна программы = ПАУЗА игры (Hot Pursuit Remastered, кадр inputs/hp-menu-video/kadry/full/v2-342.4-pauza.jpg; разбор — knowledge/stil-hp.md).
+   21.11 (шаг 2) (шаг 2 дизайна «как меню игры»): черные полосы сверху и снизу (letterbox), сверху слева заголовок (как PAUSED), справа лого;
+   посередине — главное окно, затемненное, и косая темная панель; кнопки — список лесенкой, выбранная — белая полоса «///» (картинка Вани:
+   TIME TRIAL 1/34 — белая плашка, тает в голубой, темный курсив). Анимация — полосы въезжают ~0,16 с (как пауза), без глитча Unbound.
+   Раскладка в «пикселях» 1920×1080, масштаб — тот же zoom, что у главного окна (--hpk / --hpw / --hph, index.html fitHp).
+   Панель песни (index.html #rpan) — та же пауза: общие классы .pz-* здесь. */
+:root { --dfont: "Bahnschrift", "Segoe UI", sans-serif; }
+/* иероглифы: у Bahnschrift и Segoe UI их нет — шрифт Windows для языка (атрибут lang у страницы или у кнопки) */
+:lang(zh) { --dfont: "Bahnschrift", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; }
+:lang(ja) { --dfont: "Bahnschrift", "Yu Gothic UI", "Meiryo UI", "Meiryo", sans-serif; }
+:lang(ko) { --dfont: "Bahnschrift", "Malgun Gothic", sans-serif; }
+
+/* ==================== общее для паузы: полосы, заголовок, лого, панель, подвал ==================== */
+.pz-lbt, .pz-lbb { position: absolute; left: 0; right: 0; background: #000; z-index: 2; }
+.pz-lbt { top: 0; height: 178px; }
+.pz-lbb { bottom: 0; height: 152px; }
+.pz-lbb::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: #fff; opacity: .92; }
+.pz-t { position: absolute; left: 132px; top: 62px; right: 640px; margin: 0; font: italic 700 44px/1.15 var(--dfont); font-variation-settings: "wdth" 100, "wght" 700;
+  text-transform: uppercase; color: #e6e9ee; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: .25em; }
+/* лого — размером как у паузы (~410 px в ширину), по центру полосы */
+.pz-lbt .hlogo { right: 52px; top: 50px; height: auto; }
+.pz-lbt .hlogo img { height: 50px; }
+.pz-lbt .hlogo .plate { top: 41px; font-size: 12px; }
+/* темная косая панель (как у паузы): параллелограмм на высоту между полосами, справа — тонкая белая кромка */
+.pz-pan { position: absolute; top: 178px; bottom: 152px; background: rgba(20,23,26,.82); border-right: 2px solid rgba(255,255,255,.45);
+  transform: skewX(var(--sk, -12deg)); transform-origin: 0 100%; }
+/* подвал: «фанатская программа» серо-голубым (как POWERED BY AUTOLOG), под ним подсказки клавиш */
+.pz-own { position: absolute; left: 130px; top: 24px; font-style: italic; color: #5f7d9c; line-height: 1; white-space: nowrap; }
+.pz-own small { display: block; font-size: 11px; letter-spacing: .3em; margin-left: 26px; text-transform: uppercase; font-variation-settings: "wdth" 100, "wght" 600; }
+.pz-own b { font-size: 27px; font-weight: normal; font-variation-settings: "wdth" 100, "wght" 800; }
+.pz-own b i { display: inline-block; width: 20px; height: 24px; margin-right: 6px; vertical-align: -3px; background: currentColor; clip-path: polygon(40% 0, 100% 0, 60% 100%, 0 100%); }
+.pz-hints { position: absolute; left: 130px; top: 88px; display: flex; gap: 34px; }
+.pz-hints .h, .pz-lbb .h { display: inline-flex; align-items: center; gap: 10px; color: #e8eef5; white-space: nowrap; text-transform: uppercase; font: 22px var(--dfont);
+  letter-spacing: .02em; background: none; border: 0; padding: 0; cursor: pointer; }
+.pz-lbb .h .k { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 3px; background: #2a333d; color: #fff; font-size: 14px;
+  font-variation-settings: "wdth" 100, "wght" 700; transition: background .1s, color .1s; }
+.pz-lbb .h .k { border: 0; }
+.pz-lbb .h:hover { color: #fff; } .pz-lbb .h:hover .k { background: #fff; color: #0b0f14; }
+/* язык на первых окнах (R1-05) — в нижней полосе, список открывается вверх */
+.pz-lang.lang { position: absolute; left: 480px; top: 26px; right: auto; z-index: 3; transform: none; }
+body.booting .pz-lang.lang > * { visibility: visible !important; }   /* старое правило шапки (body.booting .lang > :not(#lang)) прятало переключатель */
+.pz-lbb .pz-lang .lcur { display: inline-flex; align-items: center; height: 30px; margin: 0; padding: 0 12px; font: 16px var(--dfont); letter-spacing: .06em; transform: none;
+  border: 2px solid rgba(180,207,236,.5); border-radius: 3px; background: rgba(0,0,0,.3); color: #fff; }
+.pz-lbb .pz-lang .lsel.open .lcur, .pz-lbb .pz-lang .lcur:hover { background: #fff; color: #0b0f14; border-color: #fff; }
+.pz-lbb .pz-lang .lmenu { top: auto; bottom: calc(100% + 10px); left: 0; right: auto; max-height: 720px; }
+.pz-lbb .pz-lang .li.on, .pz-lbb .pz-lang .li.on b { color: #f07d3c; }
+.pz-lbb .h.nok { cursor: default; } .pz-lbb .h.nok:hover .k { background: #2a333d; color: #fff; }
+/* «идет работа»: внизу справа оранжевые «/////», как индикатор загрузки события */
+.pz-load { position: absolute; right: 70px; top: 52px; display: flex; gap: 7px; }
+.pz-load i { width: 9px; height: 34px; background: #f07d3c; transform: skewX(var(--sk, -12deg)); opacity: .18; animation: pzLoad 1s linear infinite; }
+.pz-load i:nth-child(2) { animation-delay: .12s; } .pz-load i:nth-child(3) { animation-delay: .24s; } .pz-load i:nth-child(4) { animation-delay: .36s; } .pz-load i:nth-child(5) { animation-delay: .48s; }
+@keyframes pzLoad { 0%, 60%, 100% { opacity: .18; } 20% { opacity: 1; } }
+
+/* въезд: полосы сверху / снизу за 0,16 с, панель и текст проявляются за 0,15 с (покадрово пауза — pokadrovo/B-pauza.jpg) */
+@keyframes pzTop { from { transform: translateY(-100%); } }
+@keyframes pzBot { from { transform: translateY(100%); } }
+@keyframes pzIn { from { opacity: 0; } }
+@keyframes pzPan { from { opacity: 0; transform: skewX(var(--sk, -12deg)) translateX(60px); } }
+@keyframes pzDraw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -40px 0 0); } }
+
+/* ==================== окно (askYesNo / showBusy) ==================== */
+.dlg-back { position: fixed; left: 0; top: 0; width: var(--hpw, 100vw); height: var(--hph, 100vh); zoom: var(--hpk, 1); z-index: 1000; color: #fff;
+  background: linear-gradient(90deg, rgba(0,0,0,.86), rgba(0,0,0,.72) 55%, rgba(0,0,0,.66)); font-family: var(--dfont); }
+.dlg-back.show { animation: pzIn .15s ease-out; }
+.dlg-back.show .pz-lbt { animation: pzTop .16s ease-out; }
+.dlg-back.show .pz-lbb { animation: pzBot .16s ease-out; }
+.dlg-back.show .pz-pan { animation: pzPan .15s ease-out; }
+.dlg-back.show .dlg-body { animation: pzIn .15s ease-out; }
+/* окно поверх окна (одно сменяет другое): полосы уже стоят — меняется только содержимое */
+.dlg-back.swap.show, .dlg-back.swap.show .pz-lbt, .dlg-back.swap.show .pz-lbb { animation: none; }
+/* уход: полосы уезжают за 0,12 с */
+.dlg-back.out { pointer-events: none; animation: pzIn .12s ease-in reverse both; }
+.dlg-back.out .pz-lbt { animation: pzTop .12s ease-in reverse both; }
+.dlg-back.out .pz-lbb { animation: pzBot .12s ease-in reverse both; }
+.dlg-back.out.under, .dlg-back.out.under .pz-lbt, .dlg-back.out.under .pz-lbb { animation: none; opacity: 0; }
+
+.dlg { position: absolute; inset: 0; }
+.dlg .pz-pan { right: 160px; width: 1000px; }
+/* левый край тела окна — у нижнего угла панели (+50 px); выше строки сдвигаются вправо вдоль косого края — лесенка (dialog.js ladder) */
+.dlg-body { position: absolute; top: 214px; bottom: 182px; right: 190px; width: 914px; display: flex; flex-direction: column; min-height: 0; }
+/* большие окна (подсказки, списки песен, языки): панель шире — от левой части экрана */
+.dlg-tall .dlg .pz-pan, .dlg-lang .dlg .pz-pan, .dlg-pick .dlg .pz-pan { left: 300px; right: -300px; width: auto; }
+.dlg-tall .dlg-body { left: 356px; right: 130px; width: auto; }
+.dlg-lang .dlg-body, .dlg-pick .dlg-body { left: 500px; right: 130px; width: auto; }   /* сетки — без лесенки */
+/* лесенка строк текста (Ваня 21.11: «наверное стоит тоже сделать лесенкой»): невидимый косой клин слева, строки обтекают его (shape-outside) —
+   каждая строка левее предыдущей, параллельно краю панели; размер и форму ставит dialog.js ladder() */
+.lad-f { float: left; display: block; pointer-events: none; }
+
+.dlg-text { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding-right: 14px; font-size: 22px; line-height: 1.45; color: #e3eaf2; font-variation-settings: "wdth" 100, "wght" 400; }
+.dlg-text:empty { display: none; }
+.dlg-text p { margin: 0 0 12px; }
+.dlg-text ul { margin: 6px 0 12px; padding: 0; list-style: none; }
+.dlg-text ol { margin: 6px 0 12px; padding-left: 28px; }
+.dlg-text li { position: relative; padding-left: 26px; margin: 0 0 8px; }
+/* значок пункта — в строке (не absolute): едет вместе со строкой лесенки */
+.dlg-text ul > li::before { content: ""; display: inline-block; width: 7px; height: .62em; margin: 0 15px 0 -22px; vertical-align: .02em; background: #f07d3c; transform: skewX(var(--sk, -12deg)); }
+.dlg-text ol { list-style: none; counter-reset: dn; padding-left: 0; }
+.dlg-text ol > li { counter-increment: dn; padding-left: 32px; }
+.dlg-text ol > li::before { content: counter(dn) "."; display: inline-block; width: 24px; margin: 0 8px 0 -32px; text-align: right; color: #f07d3c; font-style: italic;
+  font-variation-settings: "wdth" 100, "wght" 700; }
+.dlg-text b { color: #fff; font-weight: normal; font-variation-settings: "wdth" 100, "wght" 650; }
+.dlg-text .warn { color: #ffb030; }
+.dlg-text small { color: #8ea4bb; font-size: .8em; }
+.dlg-text a { color: #48c8f8; text-decoration: none; border-bottom: 1px solid rgba(72,200,248,.35); }
+.dlg-text a:hover { color: #fff; border-color: #fff; }
+.dlg-text code { font-family: Consolas, monospace; font-size: .85em; color: #cfd9e3; word-break: break-all; }
+.dlg-text h3 { margin: 18px 0 6px; font-size: 20px; font-style: italic; text-transform: uppercase; letter-spacing: .04em; color: #f07d3c; font-weight: normal;
+  font-variation-settings: "wdth" 100, "wght" 700; }
+.dlg-text h3:first-child, .dlg-text .help h3:first-child { margin-top: 0; }
+.dlg-text .help h3 { color: #f07d3c; font-style: italic; font-size: 20px; letter-spacing: .04em; }
+.dlg-text .help b { color: #fff; }
+.dlg-text::-webkit-scrollbar { width: 6px; } .dlg-text::-webkit-scrollbar-thumb { background: rgba(180,207,236,.3); }
+
+/* кнопки — список, как в паузе: лесенкой (каждая строка на 8 px левее), выбранная — полоса «///» */
+.dlg-btns { flex: none; display: flex; flex-direction: column; align-items: flex-start; margin-top: 22px; padding-left: 20px; }
+.dlg-btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; height: 54px; padding: 0 .25em 0 0; border: 0; background: none; cursor: pointer;
+  transform: translateX(var(--x, 0px)); color: #b4cfec; font: italic 28px var(--dfont); font-variation-settings: "wdth" 100, "wght" 700;
+  text-transform: uppercase; letter-spacing: .01em; white-space: nowrap; max-width: 100%; transition: color .1s; }
+.dlg-btn .lbl { overflow: hidden; text-overflow: ellipsis; padding-right: .25em; }
+.dlg-btn:hover { color: #dbe9f7; }
+.dlg-btn:focus, .dlg-btn:focus-visible { outline: none; }
+.dlg-btn .sb { position: absolute; z-index: -1; left: -74px; right: -110px; top: 2px; bottom: 2px; min-width: 520px; display: flex; gap: 6px; pointer-events: none; opacity: 0; }
+.dlg-btn .sb i { width: 10px; background: #fff; transform: skewX(var(--sk, -12deg)); }
+.dlg-btn .sb b { flex: 1; margin-left: 4px; transform: skewX(var(--sk, -12deg));
+  background: linear-gradient(90deg, #fff 0%, #f3fbfe 30%, #d6e9f6 55%, #c2dcef 80%, rgba(170,204,230,.55) 100%); }
+.dlg-btn.focus { color: #0b0f14; }
+.dlg-btn.focus .sb { opacity: 1; animation: pzDraw .14s ease-out; }
+.dlg-btn .key, .dlg-btn .swoosh { display: none; }
+
+/* выбор языка: 14 кнопок — сеткой, без лесенки; первая (English — Continue) — на всю строку */
+.dlg-lang .dlg-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 110px; align-items: center; padding-left: 74px; }
+.dlg-lang .dlg-btn { transform: none; height: 52px; font-size: 25px; }
+.dlg-lang .dlg-btn .sb { min-width: 0; right: -60px; }
+.dlg-lang .dlg-btn:first-child { grid-column: 1 / -1; height: 64px; font-size: 32px; margin-bottom: 8px; }
+.dlg-lang .dlg-btn:first-child .sb { right: -160px; }
+.dlg-lang .pz-hints .h > span:not(.k) { display: none; }   /* язык еще не выбран — только клавиши */
+.dlg-lang .lang-ai { margin-top: 22px; font-size: 16px; color: #6f8aa6; font-style: italic; }
+
+/* «идет работа»: шаг, полоса как шкала профиля в игре (белая косая рамка, заливка оранжевым), журнал */
+.busy-step { color: #fff; }
+.busy-bar { position: relative; flex: none; height: 20px; margin-top: 20px; max-width: 700px; border: 2px solid #fff; transform: skewX(var(--sk, -12deg)); overflow: hidden; }
+.busy-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, rgba(240,125,60,.35), #f07d3c); transition: width .3s; }
+.busy-bar.run i { width: 100%; background: repeating-linear-gradient(90deg, rgba(240,125,60,.9) 0 18px, transparent 18px 34px); animation: busy-run .9s linear infinite; }
+@keyframes busy-run { from { background-position: 0 0; } to { background-position: 34px 0; } }
+.busy-log { flex: 0 1 auto; margin-top: 16px; max-width: 760px; max-height: 7.5em; overflow-y: auto; font-size: 16px; line-height: 1.5; color: #c9d3dd; }
+.busy-log:empty { display: none; }
+.busy-log .err { color: #ff6b5b; }
+.busy-log .warn { color: #ffb030; }
+
+.dlg-hint { margin-top: 14px; font-size: 15px; color: #6f8aa6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dlg-back.show, .dlg-back.show *, .dlg-back.out, .dlg-back.out *, .dlg-btn.focus .sb { animation: none !important; }
+  .pz-load i { animation: none; opacity: .8; }
+}
+
+/* ==================== содержимое отдельных окон ==================== */
+/* поля и кнопки внутри окон — косые рамки, как поиск главного окна */
+.fp-path { display: flex; gap: 10px; margin: 4px 0 10px; }
+.fp-path input, .yt-in { flex: 1; min-width: 0; background: rgba(0,0,0,.4); border: 1.5px solid rgba(180,207,236,.4); color: #fff; font: inherit; font-size: .85em; padding: 8px 12px; outline: none; }
+.fp-path input:focus { border-color: #fff; }
+.fp-path button, .fp-list button { background: rgba(0,0,0,.4); color: #e8eef5; border: 1.5px solid rgba(180,207,236,.3); font: inherit; font-size: .8em; padding: 6px 14px; cursor: pointer; }
+.fp-path button:hover, .fp-list button:hover { background: #fff; color: #0b0f14; border-color: #fff; }
+.fp-list { max-height: 330px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; padding-right: 6px; }
+.fp-list button { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fp-list button.hit { background: #f07d3c; border-color: #f07d3c; color: #0b0f14; font-weight: normal; font-variation-settings: "wdth" 100, "wght" 700; }
+.fp-list::-webkit-scrollbar { width: 6px; } .fp-list::-webkit-scrollbar-thumb { background: rgba(180,207,236,.3); }
+.fp-st { margin-top: 8px; font-size: .8em; min-height: 1.3em; }
+.fp-st.ok { color: #48c8f8; } .fp-st.no { color: #ffb030; }
+/* окно выбора папки — колонка: сжимается только список, подсказка / путь / статус видны всегда (18.11, песочница) */
+.dlg-text:has(> .fp-list) { display: flex; flex-direction: column; overflow-y: hidden; }
+.dlg-text:has(> .fp-list) > * { flex-shrink: 0; }
+.dlg-text:has(> .fp-list) > .fp-list { flex-shrink: 1; min-height: 3.5em; }
+
+/* окно «Пісні з YouTube»: строка — плашка: картинка, имя, под ним исполнитель / длина / ссылка, «✕ Прибрати» */
+.yt-list { max-height: 400px; overflow-y: auto; margin: 4px 0 6px; padding-right: 6px; display: flex; flex-direction: column; gap: 6px; }
+.yt-list:empty { display: none; }
+.yt-row { flex: none; display: flex; align-items: center; gap: 12px; padding: 7px 10px; background: rgba(0,0,0,.4); border-left: 3px solid rgba(180,207,236,.25); }
+.yt-row .n { flex: none; width: 1.6em; text-align: right; color: #6f8aa6; font-size: .75em; font-variant-numeric: tabular-nums; }
+.yt-row img, .yt-row .ph { flex: none; width: 76px; height: 43px; object-fit: cover; background: #1a222c; }
+.yt-row .ph { display: flex; align-items: center; justify-content: center; color: #f07d3c; font-size: .9em; }
+.yt-row .tx { flex: 1; min-width: 0; line-height: 1.25; }
+.yt-row .m { font-size: .85em; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yt-row .m .wait { color: #8ea4bb; font-style: italic; }
+.yt-row .s { margin-top: 2px; font-size: .62em; color: #8ea4bb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yt-row .s .u { color: #6f8aa6; }
+.yt-row .yt-tag { flex: none; font-size: .55em; padding: 4px 10px; border: 1.5px solid #8ea4bb; color: #e8eef5; text-transform: uppercase; letter-spacing: .05em; transform: skewX(var(--sk, -12deg)); }
+.yt-row .yt-tag.pl { border-color: #f07d3c; color: #f07d3c; }
+.yt-row .yt-tag.sp { border-color: #1ed760; color: #1ed760; }   /* песня из Spotify (звук — с YT Music) */
+.yt-row .s .wait { font-style: italic; }
+.yt-list:has(~ [data-sp] .sp-cut) { max-height: 260px; }   /* подсказка про 100 — список ниже, чтобы влезли подсказка и строка «У списку» */
+.go-ask { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 0 0 6px; padding: 8px 10px; border-left: 3px solid #1ed760; background: rgba(30,215,96,.08); font-size: .78em; color: #fff; }
+.go-ask span { flex: 1; min-width: 200px; }
+.go-ask button { flex: none; background: rgba(0,0,0,.4); color: #e8eef5; border: 1.5px solid rgba(180,207,236,.3); font: inherit; padding: 6px 16px; cursor: pointer; }
+.go-ask button.y { background: #fff; color: #0b0f14; border-color: #fff; }
+.go-ask button:hover { background: #1ed760; border-color: #1ed760; color: #0b0f14; }
+.sp-cut { margin: 6px 0 0; padding: 8px 10px; border-left: 3px solid #ffb030; background: rgba(255,176,48,.08); font-size: .74em; line-height: 1.4; color: #fff; }   /* плейлист Spotify уперся в 100 */
+.yt-row.off .tx, .yt-row.off img { opacity: .5; }   /* «вже є»: бледнеет имя и картинка, метка и «✕ Прибрати» — четкие */
+.yt-row.warn .m, .yt-row.warn .s { color: #ffb030; }
+.yt-row.bad .s { color: #ff6b5b; }
+.yt-row .del { flex: none; background: rgba(0,0,0,.4); color: #e8eef5; border: 1.5px solid rgba(180,207,236,.3); font: inherit; font-size: .62em; padding: 7px 12px; cursor: pointer; white-space: nowrap; }
+.yt-row .del:hover { background: #ff4848; border-color: #ff4848; color: #fff; }
+.yt-list::-webkit-scrollbar { width: 6px; } .yt-list::-webkit-scrollbar-thumb { background: rgba(180,207,236,.3); }
+.yt-ex code { display: block; padding: 10px 12px; background: rgba(0,0,0,.4); border-left: 3px solid rgba(180,207,236,.25); line-height: 1.6; word-break: break-all; }
