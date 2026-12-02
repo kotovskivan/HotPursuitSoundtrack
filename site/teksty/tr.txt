@@ -60,8 +60,46 @@ hLog = Yenilikler
 log 1.0 = İlk sürüm: beş yerde yeni parça olarak kendi şarkıların, takiplerde yumuşak başlangıç, YouTube / Spotify / Deezer, Orijinali geri yükle, 14 dil, Steam Deck zip'i.
 
 # --- 02.12 окно «Скачать» (GitHub / Google Диск), как у Heat ---
-dlInfo = v{version} · zip {size_c} MB · Steam Deck: [SteamOS için zip](download_steamos)
+dlInfo = v{version} · zip {size_c} MB
 dlGh = doğrudan zip
 dlDrive = Google Drive
 dlDriveSub = zip'in olduğu klasör
 close = Kapat
+
+# 02.12: раздел «Как установить» (Windows + Steam Deck) и плитка SteamOS в окне «Скачать» — gen.py (Claude)
+hInst = Hot Pursuit Soundtrack nasıl kurulur — Windows ve Steam Deck
+iErr = Bir şey ters giderse
+dlHowWin = Windows'a nasıl kurulur →
+dlHowOs = Steam Deck'e nasıl kurulur →
+wDl = **Hot Pursuit Soundtrack'i indir**: bu sayfanın üstündeki **İndir** düğmesi → **GitHub** (doğrudan zip) ya da **Google Drive** (zip'in olduğu klasör).
+wUnzip = **Zip'in tamamını çıkar**: dosyaya sağ tık → **Tümünü ayıkla…** → normal bir klasör seç (Masaüstü, Belgeler, D:\Mods…) → **Ayıkla**. Program Files'a değil.
+wUnzipS = Programı doğrudan zip'in içinden başlatma — yanında kendi dosyalarına ihtiyacı var.
+wRun = Çıkarılan klasörü aç ve **Hot Pursuit Soundtrack.exe** dosyasına çift tıkla.
+wRunS = Mavi pencere “Windows bilgisayarınızı korudu”? **Ek bilgi** → **Yine de çalıştır** tıkla. Program ücretli bir sertifikayla imzalı değil — tek sebep bu.
+oDesk = Deck'i **masaüstü moduna** geçir: **Steam** düğmesi → **Power** → **Switch to Desktop** (Steam Türkçeyse aynı maddeler Türkçe).
+oBrowser = Bir tarayıcı aç — **Firefox** ya da **Chrome**. Yok mu? **Discover** (alttaki çubukta alışveriş çantası) → Firefox'u bul → **Install**.
+oBrowserS = Programın penceresi bu tarayıcıda açılır — SteamOS'ta böyle çalışır, o yüzden tarayıcıyı silme.
+oDl = **SteamOS zip'ini** indir: bu sayfada **İndir** → **Steam Deck**. Dosya **Downloads** klasörüne iner.
+oUnzip = **Dolphin**'i aç (çubuktaki klasör simgesi) → **Downloads** → zip'e sağ tık → **Extract** → **Extract archive here**. **Hot Pursuit Soundtrack** klasörü çıkar.
+oFirst = **Hot Pursuit Soundtrack** klasörünü aç ve **First Launch**'a çift tıkla. Sistem çalıştırılsın mı diye sorarsa — evet.
+oFirstS = **Hot Pursuit Soundtrack.exe** SteamOS'ta çift tıkla açılmaz — bu normal, First Launch'u kullan.
+oStart = Dili seç → **Başlat**. İlk açılış bir dakikaya kadar sürer: program Steam'indeki Proton'u kullanır (hiçbir şey indirmez) ve kendini uygulama menüsüne ekler. Sonra penceresi açılır.
+oGaming = **Oyun moduna** dön (masaüstündeki **Return to Gaming Mode** simgesi) ve oyunu her zamanki gibi kütüphaneden başlat.
+eExeOs = **Hot Pursuit Soundtrack.exe'ye çift tık bir şey yapmıyor** — SteamOS'ta normal: **First Launch**'u kullan, sonra uygulama menüsü (**Oyunlar** → **Hot Pursuit Soundtrack**) ya da program klasöründeki **Launch**.
+eLogW = **Başka bir şey**: log dosyası **data\log.txt** (penceredeki **Log** düğmesi). Ne yaptığını yaz ve logun sonunu [hata bildirimine](bug) yapıştır.
+eLogO = **Başka bir şey**: loglar **data/log.txt** ve **data/steamos-start.log**. Ne yaptığını yaz ve logların sonunu [hata bildirimine](bug) yapıştır.
+pNothing = Başka bir şey gerekmez: ne Frosty, ne anahtar, ne mod yöneticisi.
+pFirst = Dili seç ve koşulları kabul et. Program oyunu kendisi bulur (önce Remastered). Yanlış oyun mu? **Oyun ve profiller** → **Oyun**: 2010 / Remastered ya da **Ayarlar** → **Oyun klasörü**.
+pSongs = Şarkı ekle: **+ Şarkı ekle** → dosya seç → nerede çalacağını işaretle → **Kaydet**. Ya da **▶ YT MUSIC'ten**, **♫ SPOTIFY'dan**, **♫ DEEZER'dan** → bağlantı yapıştır.
+pSongsS = Her yerde (yarışlar, zamana karşı, Rapid Response, serbest sürüş, takip) en az bir şarkı olmalı — oyunun orada çalacak bir şeyi olmalı.
+pInstall = **Oyunu kapat**, sonra **Oyuna kur**'a bas. Program şarkıları doğrudan oyun klasörüne yazar; ilk seferde orijinal dosyaların kopyasını saklar (data\backup).
+pInstallO = **Oyunu kapat**, sonra **Oyuna kur**'a bas. Program şarkıları doğrudan oyun klasörüne yazar; ilk seferde orijinal dosyaların kopyasını saklar (data/backup).
+pPlay = Oyunu her zamanki gibi başlat (Steam ya da EA app) — başlatıcı gerekmez. Senin şarkıların çalar, oyun adlarını gösterir.
+pAgain = Her değişiklikten sonra (şarkılar, işaretler, başka profil) — oyunu kapat ve tekrar **Oyuna kur**'a bas. 2010 ve Remastered ayrı kurulur: oyunu değiştir ve bir kez daha bas.
+pNextO = Bir dahaki sefere: uygulama menüsü → **Oyunlar** → **Hot Pursuit Soundtrack** (ya da klasöründeki **Launch**). Her değişiklikten sonra — oyunu kapat ve yine **Oyuna kur**.
+pe1 = **“Oyun klasörüne erişim yok”** — oyun Program Files'ta (EA app): programı kapat, **Hot Pursuit Soundtrack.exe**'ye sağ tık → **Yönetici olarak çalıştır**.
+pe2 = **“Oyun açık ve dosyalarını kilitliyor”** — oyunu kapat ve tekrar bas.
+pe3 = **Müzik değişmedi** — kurulum sırasında oyun kapalı mıydı? Doğru oyun seçili mi (2010 / Remastered)?
+pe4 = **Steam → Özellikler → Yüklü Dosyalar → Oyun dosyalarının bütünlüğünü doğrula** orijinal müziği geri getirir — tekrar **Oyuna kur**'a bas.
+pe5 = **Çevrim içi oynamadan önce** **Orijinali geri yükle**'a bas — program oyunun müzik dosyalarını değiştirir.
+dlSteamos = SteamOS için zip

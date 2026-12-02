@@ -60,8 +60,46 @@ hLog = 새 소식
 log 1.0 = 첫 릴리스: 다섯 곳에 내 노래를 새 트랙으로, 추격의 부드러운 시작, YouTube / Spotify / Deezer, 원본 복원, 14개 언어, Steam Deck용 zip.
 
 # --- 02.12 окно «Скачать» (GitHub / Google Диск), как у Heat ---
-dlInfo = v{version} · zip {size} MB · Steam Deck: [SteamOS용 zip](download_steamos)
+dlInfo = v{version} · zip {size} MB
 dlGh = zip 바로 받기
 dlDrive = Google 드라이브
 dlDriveSub = zip이 있는 폴더
 close = 닫기
+
+# 02.12: раздел «Как установить» (Windows + Steam Deck) и плитка SteamOS в окне «Скачать» — gen.py (Claude)
+hInst = Hot Pursuit Soundtrack 설치 방법 — Windows와 Steam Deck
+iErr = 문제가 생기면
+dlHowWin = Windows에 설치하는 방법 →
+dlHowOs = Steam Deck에 설치하는 방법 →
+wDl = **Hot Pursuit Soundtrack 다운로드**: 이 페이지 위쪽의 **다운로드** 버튼 → **GitHub**(바로 zip) 또는 **Google 드라이브**(zip이 있는 폴더).
+wUnzip = **zip 전체 압축 풀기**: 파일을 마우스 오른쪽 클릭 → **압축 풀기…** → 일반 폴더 선택(바탕 화면, 문서, D:\Mods…) → **압축 풀기**. Program Files에는 넣지 마세요.
+wUnzipS = zip 안에서 바로 프로그램을 실행하지 마세요 — 옆에 있는 파일이 필요합니다.
+wRun = 압축을 푼 폴더를 열고 **Hot Pursuit Soundtrack.exe**를 더블 클릭하세요.
+wRunS = 파란 창 “Windows의 PC 보호”이 뜨나요? **추가 정보** → **실행**을 누르세요. 유료 인증서로 서명하지 않았을 뿐입니다.
+oDesk = Deck을 **데스크톱 모드**로 전환: **Steam** 버튼 → **Power** → **Switch to Desktop** (Steam이 한국어면 같은 항목이 한국어로 보입니다).
+oBrowser = 브라우저를 여세요 — **Firefox** 또는 **Chrome**. 아직 없나요? **Discover**(아래 패널의 쇼핑백 아이콘) → Firefox 검색 → **Install**.
+oBrowserS = 프로그램 창은 이 브라우저에서 열립니다 — SteamOS에서는 이렇게 동작하니 브라우저를 지우지 마세요.
+oDl = **SteamOS용 zip** 다운로드: 이 페이지에서 **다운로드** → **Steam Deck**. 파일은 **Downloads**에 저장됩니다.
+oUnzip = **Dolphin**(패널의 폴더 아이콘) 열기 → **Downloads** → zip을 마우스 오른쪽 클릭 → **Extract** → **Extract archive here**. **Hot Pursuit Soundtrack** 폴더가 생깁니다.
+oFirst = **Hot Pursuit Soundtrack** 폴더를 열고 **First Launch**를 더블 클릭하세요. 실행할지 물으면 — 예.
+oFirstS = SteamOS에서는 **Hot Pursuit Soundtrack.exe**가 더블 클릭으로 열리지 않습니다 — 정상이니 First Launch를 쓰세요.
+oStart = 언어 선택 → **시작**. 첫 실행은 최대 1분: Steam에 있는 Proton을 쓰고(아무것도 다운로드하지 않음) 앱 메뉴에 자신을 추가합니다. 그다음 창이 열립니다.
+oGaming = **게임 모드**로 돌아가서(바탕 화면의 **Return to Gaming Mode** 아이콘) 평소처럼 라이브러리에서 게임을 실행하세요.
+eExeOs = **Hot Pursuit Soundtrack.exe를 더블 클릭해도 아무 일도 없음** — SteamOS에서는 정상: **First Launch**, 다음부터는 앱 메뉴(**게임** → **Hot Pursuit Soundtrack**)나 프로그램 폴더의 **Launch**를 쓰세요.
+eLogW = **그 밖의 문제**: 로그는 **data\log.txt**(창의 **로그** 버튼). 무엇을 했는지 쓰고 로그 끝부분을 [버그 신고](bug)에 붙여 넣으세요.
+eLogO = **그 밖의 문제**: 로그는 **data/log.txt**와 **data/steamos-start.log**. 무엇을 했는지 쓰고 로그 끝부분을 [버그 신고](bug)에 붙여 넣으세요.
+pNothing = 다른 건 필요 없습니다: Frosty도, 키도, 모드 매니저도 필요 없어요.
+pFirst = 언어를 고르고 약관에 동의하세요. 프로그램이 게임을 스스로 찾습니다(Remastered 먼저). 다른 게임인가요? **게임 및 프로필** → **게임**: 2010 / Remastered, 또는 **설정** → **게임 폴더**.
+pSongs = 노래 추가: **+ 노래 추가** → 파일 선택 → 나올 곳에 체크 → **저장**. 또는 **▶ YT Music에서**, **♫ Spotify에서**, **♫ Deezer에서** → 링크 붙여 넣기.
+pSongsS = 모든 장소(레이스, 타임 트라이얼, Rapid Response, 자유 주행, 추격)에 최소 한 곡은 있어야 합니다 — 게임이 거기서 틀 것이 있어야 해요.
+pInstall = **게임을 닫고** **게임에 설치**을 누르세요. 프로그램이 노래를 게임 폴더에 바로 쓰고, 처음에는 원본 파일의 사본을 남깁니다(data\backup).
+pInstallO = **게임을 닫고** **게임에 설치**을 누르세요. 프로그램이 노래를 게임 폴더에 바로 쓰고, 처음에는 원본 파일의 사본을 남깁니다(data/backup).
+pPlay = 평소처럼 게임을 실행하세요(Steam 또는 EA app) — 런처는 필요 없습니다. 내 노래가 나오고 게임에 곡 이름이 보입니다.
+pAgain = 무엇이든 바꾼 뒤에는(노래, 체크, 다른 프로필) — 게임을 닫고 다시 **게임에 설치**. 2010과 Remastered는 따로 설치합니다: 게임을 바꾸고 한 번 더 누르세요.
+pNextO = 다음부터: 앱 메뉴 → **게임** → **Hot Pursuit Soundtrack**(또는 폴더의 **Launch**). 무엇이든 바꾼 뒤에는 — 게임을 닫고 다시 **게임에 설치**.
+pe1 = **“게임 폴더에 접근할 수 없습니다”** — 게임이 Program Files에 있습니다(EA app): 프로그램을 닫고 **Hot Pursuit Soundtrack.exe**를 마우스 오른쪽 클릭 → **관리자 권한으로 실행**.
+pe2 = **“게임이 실행 중이라 파일을 쓰고 있어요”** — 게임을 닫고 다시 누르세요.
+pe3 = **음악이 안 바뀜** — 설치하는 동안 게임이 꺼져 있었나요? 맞는 게임(2010 / Remastered)을 골랐나요?
+pe4 = **Steam → 속성 → 설치된 파일 → 게임 파일 무결성 검사**는 원래 음악을 되돌립니다 — 다시 **게임에 설치**을 누르세요.
+pe5 = **온라인으로 하기 전에** **원본 복원**를 누르세요 — 프로그램이 게임의 음악 파일을 바꿉니다.
+dlSteamos = SteamOS용 zip

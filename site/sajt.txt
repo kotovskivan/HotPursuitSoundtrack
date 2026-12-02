@@ -17,6 +17,8 @@ download_steamos = https://github.com/kotovskivan/HotPursuitSoundtrack/releases/
 download_drive = https://drive.google.com/drive/folders/1s1v5vTKoa0yYAqg7Wx2BgcLDJpnSq7_H?usp=drive_link
 github = https://github.com/kotovskivan/HotPursuitSoundtrack
 hub = https://kotovskivan.github.io/NFSOwnMusic/
+# 02.12: ссылка для раздела «Как установить»
+bug = https://forms.gle/StNa4GFZRHckFVpi8
 kitivski = https://steamcommunity.com/id/kitivski/
 unbound = https://kotovskivan.github.io/UnboundSoundtrack/
 heat = https://kotovskivan.github.io/HeatSoundtrack/
@@ -25,10 +27,11 @@ ghidra = https://github.com/NationalSecurityAgency/ghidra
 vgm = https://github.com/vgmstream/vgmstream
 frosty = https://github.com/CadeEvs/FrostyToolsuite
 # плитки под кнопками (Steam-гайд, NFSMods, NFSAddons, Nexus) — пусто = плитки нет
-guide =
-nfsmods =
-nfsaddons =
-nexus =
+guide = https://steamcommunity.com/sharedfiles/filedetails/?id=3849740870
+guide_2010 = https://steamcommunity.com/sharedfiles/filedetails/?id=3849741325
+nfsmods = https://nfsmods.xyz/mod/8254
+nfsaddons = https://www.nfsaddons.com/downloads/nfshp2010/tools/11730/hot-pursuit-soundtrack-add-your-own-music-2010-remastered.html
+nexus = https://www.nexusmods.com/needforspeed3hotpursuitremastered/mods/51
 
 # --- адрес сайта (SEO: canonical, hreflang, sitemap, картинка в превью ссылки) ---
 base_url = https://kotovskivan.github.io/HotPursuitSoundtrack/

@@ -60,8 +60,46 @@ hLog = Nouveautés
 log 1.0 = Première version : tes chansons comme nouveaux titres dans cinq endroits, départ en douceur en poursuite, YouTube / Spotify / Deezer, Restaurer l'original, 14 langues, zip pour Steam Deck.
 
 # --- 02.12 окно «Скачать» (GitHub / Google Диск), как у Heat ---
-dlInfo = v{version} · zip {size_c} Mo · Steam Deck : [zip pour SteamOS](download_steamos)
+dlInfo = v{version} · zip {size_c} Mo
 dlGh = zip direct
 dlDrive = Google Drive
 dlDriveSub = dossier avec le zip
 close = Fermer
+
+# 02.12: раздел «Как установить» (Windows + Steam Deck) и плитка SteamOS в окне «Скачать» — gen.py (Claude)
+hInst = Installer Hot Pursuit Soundtrack — Windows et Steam Deck
+iErr = Si quelque chose ne va pas
+dlHowWin = Comment installer sous Windows →
+dlHowOs = Comment installer sur Steam Deck →
+wDl = **Télécharge Hot Pursuit Soundtrack** : le bouton **Télécharger** en haut de cette page → **GitHub** (le zip direct) ou **Google Drive** (dossier avec le zip).
+wUnzip = **Décompresse tout le zip** : clic droit sur le fichier → **Extraire tout…** → choisis un dossier normal (Bureau, Documents, D:\Mods…) → **Extraire**. Pas dans Program Files.
+wUnzipS = Ne lance pas le programme directement depuis le zip — il a besoin de ses fichiers à côté.
+wRun = Ouvre le dossier décompressé et double-clique sur **Hot Pursuit Soundtrack.exe**.
+wRunS = Fenêtre bleue « Windows a protégé votre ordinateur » ? Clique sur **Informations complémentaires** → **Exécuter quand même**. Le programme n'est pas signé avec un certificat payant — c'est la seule raison.
+oDesk = Passe le Deck en **mode Bureau** : bouton **Steam** → **Power** → **Switch to Desktop** (avec Steam en français, les mêmes entrées en français).
+oBrowser = Ouvre un navigateur — **Firefox** ou **Chrome**. Pas encore de navigateur ? **Discover** (le sac de courses dans la barre du bas) → cherche Firefox → **Install**.
+oBrowserS = La fenêtre du programme s'ouvre dans ce navigateur — c'est comme ça qu'il marche sous SteamOS, garde donc le navigateur.
+oDl = Télécharge le **zip pour SteamOS** : sur cette page **Télécharger** → **Steam Deck**. Le fichier arrive dans **Downloads**.
+oUnzip = Ouvre **Dolphin** (l'icône dossier dans la barre) → **Downloads** → clic droit sur le zip → **Extract** → **Extract archive here**. Le dossier **Hot Pursuit Soundtrack** apparaît.
+oFirst = Ouvre le dossier **Hot Pursuit Soundtrack** et double-clique sur **First Launch**. Si le système demande s'il faut l'exécuter — oui.
+oFirstS = **Hot Pursuit Soundtrack.exe** ne s'ouvre pas par double-clic sous SteamOS — c'est normal, utilise First Launch.
+oStart = Choisis la langue → **Démarrer**. Le premier démarrage prend jusqu'à une minute : le programme utilise le Proton de ton Steam (rien n'est téléchargé) et s'ajoute au menu des applications. Puis sa fenêtre s'ouvre.
+oGaming = Reviens en **mode Jeu** (l'icône **Return to Gaming Mode** sur le bureau) et lance le jeu depuis ta bibliothèque comme d'habitude.
+eExeOs = **Le double-clic sur Hot Pursuit Soundtrack.exe ne fait rien** — normal sous SteamOS : utilise **First Launch**, ensuite le menu des applications (**Jeux** → **Hot Pursuit Soundtrack**) ou **Launch** dans le dossier du programme.
+eLogW = **Autre chose** : le log est **data\log.txt** (bouton **Log** dans la fenêtre). Raconte ce que tu as fait et colle la fin du log dans le [rapport de bug](bug).
+eLogO = **Autre chose** : les logs sont **data/log.txt** et **data/steamos-start.log**. Raconte ce que tu as fait et colle la fin des logs dans le [rapport de bug](bug).
+pNothing = Rien d'autre n'est nécessaire : ni Frosty, ni clés, ni gestionnaire de mods.
+pFirst = Choisis la langue et accepte les conditions. Le programme trouve le jeu tout seul (Remastered d'abord). Mauvais jeu ? **Jeu et profils** → **Jeu** : 2010 / Remastered, ou **Réglages** → **Dossier du jeu**.
+pSongs = Ajoute des chansons : **+ Ajouter une chanson** → choisis un fichier → coche où elle passe → **Enregistrer**. Ou **▶ Depuis YT Music**, **♫ Depuis Spotify**, **♫ Depuis Deezer** → colle un lien.
+pSongsS = Chaque lieu (courses, contre-la-montre, Rapid Response, conduite libre, poursuite) a besoin d'au moins une chanson — le jeu doit avoir quelque chose à y jouer.
+pInstall = **Ferme le jeu**, puis appuie sur **Installer dans le jeu**. Le programme écrit les chansons directement dans le dossier du jeu ; la première fois, il garde une copie des fichiers d'origine (data\backup).
+pInstallO = **Ferme le jeu**, puis appuie sur **Installer dans le jeu**. Le programme écrit les chansons directement dans le dossier du jeu ; la première fois, il garde une copie des fichiers d'origine (data/backup).
+pPlay = Lance le jeu comme d'habitude (Steam ou EA app) — pas besoin de lanceur. Tes chansons passent, le jeu affiche leurs noms.
+pAgain = Après chaque changement (chansons, cases, autre profil) — ferme le jeu et appuie encore sur **Installer dans le jeu**. 2010 et Remastered s'installent séparément : change de jeu et appuie à nouveau.
+pNextO = La prochaine fois : menu des applications → **Jeux** → **Hot Pursuit Soundtrack** (ou **Launch** dans son dossier). Après chaque changement — ferme le jeu et encore **Installer dans le jeu**.
+pe1 = **« Pas d'accès au dossier du jeu »** — le jeu est dans Program Files (EA app) : ferme le programme, clic droit sur **Hot Pursuit Soundtrack.exe** → ** Exécuter en tant qu'administrateur **.
+pe2 = **« Le jeu est lancé et verrouille ses fichiers »** — ferme le jeu et réessaie.
+pe3 = **La musique n'a pas changé** — le jeu était-il fermé pendant l'installation ? Le bon jeu est-il choisi (2010 / Remastered) ?
+pe4 = **Steam → Propriétés → Fichiers installés → Vérifier l'intégrité des fichiers du jeu** remet la musique d'origine — appuie à nouveau sur **Installer dans le jeu**.
+pe5 = **Avant de jouer en ligne**, appuie sur **Restaurer l'original** — le programme modifie les fichiers de musique du jeu.
+dlSteamos = zip pour SteamOS

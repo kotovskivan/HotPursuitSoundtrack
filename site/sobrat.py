@@ -226,7 +226,8 @@ def main():
                     else f'<span class="dl-mini soon">{plain(T["soon"])}</span>')
 
         # 18.11: плитки под кнопками (только те, у кого есть ссылка в sajt.txt), ролик или скрин справа, раздел скринов
-        tiles = [("guide", T["guide"], "UA · EN"), ("nfsmods", "NFSMods", "nfsmods.xyz"),
+        # 02.12 выпуск: у HP два Steam-гайда (Remastered и 2010), в каждом UA + EN
+        tiles = [("guide", T["guide"], "Remastered · UA · EN"), ("guide_2010", T["guide"], "2010 · UA · EN"), ("nfsmods", "NFSMods", "nfsmods.xyz"),
                  ("nfsaddons", "NFSAddons", "nfsaddons.com"), ("nexus", "Nexus Mods", "nexusmods.com")]
         tiles = [f'<a class="btn" href="{esc(cfg[k])}" target="_blank" rel="noopener"><span>{n}</span><small>{s}</small></a>'
                  for k, n, s in tiles if cfg.get(k)]

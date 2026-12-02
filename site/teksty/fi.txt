@@ -60,8 +60,46 @@ hLog = Uutta
 log 1.0 = Ensimmäinen julkaisu: omat biisit uusina kappaleina viidessä paikassa, pehmeä aloitus takaa-ajoissa, YouTube / Spotify / Deezer, Palauta alkuperäinen, 14 kieltä, zip Steam Deckille.
 
 # --- 02.12 окно «Скачать» (GitHub / Google Диск), как у Heat ---
-dlInfo = v{version} · zip {size_c} Mt · Steam Deck: [zip SteamOSille](download_steamos)
+dlInfo = v{version} · zip {size_c} Mt
 dlGh = zip suoraan
 dlDrive = Google Drive
 dlDriveSub = kansio, jossa zip on
 close = Sulje
+
+# 02.12: раздел «Как установить» (Windows + Steam Deck) и плитка SteamOS в окне «Скачать» — gen.py (Claude)
+hInst = Näin asennat Hot Pursuit Soundtrackin — Windows ja Steam Deck
+iErr = Jos jokin menee pieleen
+dlHowWin = Näin asennat Windowsiin →
+dlHowOs = Näin asennat Steam Deckille →
+wDl = **Lataa Hot Pursuit Soundtrack**: tämän sivun yläreunan **Lataa**-painike → **GitHub** (zip suoraan) tai **Google Drive** (kansio, jossa zip on).
+wUnzip = **Pura koko zip**: oikea klikkaus tiedostoon → **Pura kaikki…** → valitse tavallinen kansio (Työpöytä, Tiedostot, D:\Mods…) → **Pura**. Ei Program Filesiin.
+wUnzipS = Älä käynnistä ohjelmaa suoraan zipin sisältä — se tarvitsee tiedostonsa vierelleen.
+wRun = Avaa purettu kansio ja kaksoisklikkaa **Hot Pursuit Soundtrack.exe**.
+wRunS = Sininen ikkuna ”Windows suojasi tietokonettasi”? Klikkaa **Lisätietoja** → **Suorita silti**. Ohjelmaa ei ole allekirjoitettu maksullisella varmenteella — siinä koko syy.
+oDesk = Vaihda Deck **työpöytätilaan**: **Steam**-painike → **Power** → **Switch to Desktop** (suomenkielisessä Steamissa samat kohdat suomeksi).
+oBrowser = Avaa selain — **Firefox** tai **Chrome**. Ei vielä selainta? **Discover** (ostoskassi alapaneelissa) → hae Firefox → **Install**.
+oBrowserS = Ohjelman ikkuna avautuu tässä selaimessa — SteamOS:ssä se toimii näin, joten pidä selain asennettuna.
+oDl = Lataa **SteamOS-zip**: tällä sivulla **Lataa** → **Steam Deck**. Tiedosto menee kansioon **Downloads**.
+oUnzip = Avaa **Dolphin** (kansiokuvake paneelissa) → **Downloads** → oikea klikkaus zipiin → **Extract** → **Extract archive here**. Kansio **Hot Pursuit Soundtrack** ilmestyy.
+oFirst = Avaa kansio **Hot Pursuit Soundtrack** ja kaksoisklikkaa **First Launch**. Jos järjestelmä kysyy, ajetaanko se — kyllä.
+oFirstS = **Hot Pursuit Soundtrack.exe** ei aukea SteamOS:ssä kaksoisklikkauksella — se on normaalia, käytä First Launchia.
+oStart = Valitse kieli → **Käynnistä**. Ensimmäinen käynnistys vie enintään minuutin: ohjelma käyttää Steamisi Protonia (ei lataa mitään) ja lisää itsensä sovellusvalikkoon. Sitten sen ikkuna aukeaa.
+oGaming = Palaa **pelitilaan** (työpöydän **Return to Gaming Mode** -kuvake) ja käynnistä peli kirjastosta tavalliseen tapaan.
+eExeOs = **Kaksoisklikkaus Hot Pursuit Soundtrack.exe:hen ei tee mitään** — SteamOS:ssä normaalia: käytä **First Launchia**, myöhemmin sovellusvalikkoa (**Pelit** → **Hot Pursuit Soundtrack**) tai ohjelman kansion **Launchia**.
+eLogW = **Jotain muuta**: loki on **data\log.txt** (ikkunan **Loki**-painike). Kerro, mitä teit, ja liitä lokin loppu [vikailmoitukseen](bug).
+eLogO = **Jotain muuta**: lokit ovat **data/log.txt** ja **data/steamos-start.log**. Kerro, mitä teit, ja liitä lokien loppu [vikailmoitukseen](bug).
+pNothing = Muuta ei tarvita: ei Frostya, ei avaimia, ei modienhallintaa.
+pFirst = Valitse kieli ja hyväksy ehdot. Ohjelma löytää pelin itse (ensin Remastered). Väärä peli? **Peli ja profiilit** → **Peli**: 2010 / Remastered, tai **Asetukset** → **Pelin kansio**.
+pSongs = Lisää biisejä: **+ Lisää biisi** → valitse tiedosto → ruksaa, missä se soi → **Tallenna**. Tai **▶ YT Musicista**, **♫ Spotifysta**, **♫ Deezeristä** → liitä linkki.
+pSongsS = Jokaisessa paikassa (kisat, aika-ajo, Rapid Response, vapaa ajo, takaa-ajo) pitää olla vähintään yksi biisi — pelillä pitää olla jotain soitettavaa siellä.
+pInstall = **Sulje peli** ja paina sitten **Asenna peliin**. Ohjelma kirjoittaa biisit suoraan pelin kansioon; ensimmäisellä kerralla se ottaa kopion alkuperäisistä tiedostoista (data\backup).
+pInstallO = **Sulje peli** ja paina sitten **Asenna peliin**. Ohjelma kirjoittaa biisit suoraan pelin kansioon; ensimmäisellä kerralla se ottaa kopion alkuperäisistä tiedostoista (data/backup).
+pPlay = Käynnistä peli tavalliseen tapaan (Steam tai EA app) — mitään käynnistintä ei tarvita. Sinun biisisi soivat, peli näyttää niiden nimet.
+pAgain = Jokaisen muutoksen jälkeen (biisit, ruksit, toinen profiili) — sulje peli ja paina taas **Asenna peliin**. 2010 ja Remastered asennetaan erikseen: vaihda peliä ja paina vielä kerran.
+pNextO = Seuraavalla kerralla: sovellusvalikko → **Pelit** → **Hot Pursuit Soundtrack** (tai **Launch** sen kansiossa). Jokaisen muutoksen jälkeen — sulje peli ja taas **Asenna peliin**.
+pe1 = **”Ei pääsyä pelikansioon”** — peli on Program Filesissa (EA app): sulje ohjelma, oikea klikkaus **Hot Pursuit Soundtrack.exe** → **Suorita järjestelmänvalvojana**.
+pe2 = **”Peli on käynnissä ja pitää tiedostojaan lukossa”** — sulje peli ja paina uudelleen.
+pe3 = **Musiikki ei muuttunut** — oliko peli suljettu asennuksen aikana? Onko oikea peli valittuna (2010 / Remastered)?
+pe4 = **Steam → Ominaisuudet → Tiedostot → Tarkista pelitiedostojen eheys** palauttaa alkuperäisen musiikin — paina taas **Asenna peliin**.
+pe5 = **Ennen verkkopelaamista** paina **Palauta alkuperäinen** — ohjelma muuttaa pelin musiikkitiedostoja.
+dlSteamos = zip SteamOSille
