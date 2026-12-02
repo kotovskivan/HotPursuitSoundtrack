@@ -178,6 +178,7 @@ h1 .bar{margin:18px 0 0 .3em;font-size:clamp(20px,2.4vw,30px)}
 .facts{margin:22px 0 0;color:var(--muted);font-size:14px}
 .cta-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px 16px;max-width:520px;margin:14px 0 0 8px}
 .cta-more .btn{text-align:center;align-items:center}
+.cta-more .btn:last-child:nth-child(odd){grid-column:1/-1} /* 02.12: у HP 5 плиток (два гайда) — последняя на всю ширину */
 
 /* бегущие строки: «мигалка» и оранжевая NFS Own Music, наклон в разные стороны */
 .ticker{display:block;width:110vw;margin-left:-5vw;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg);padding:9px 0;position:relative;z-index:1;
@@ -254,6 +255,18 @@ dialog#dl::backdrop{background:rgba(0,0,0,.78)}
 .dl-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:479px){.dl-pick{grid-template-columns:1fr}}
 .dl-pick .btn{min-height:78px;padding:14px 18px;font-size:18px;letter-spacing:.12em}
+/* 02.12: плитка Steam Deck и ссылки «как установить» в окне «Скачать»; раздел «Как установить» (Windows + Steam Deck) */
+.dl-pick .dl-os,.dl-pick .dl-how{grid-column:1/-1}
+.dl-how{justify-self:start;margin:-4px 0 2px;color:var(--cyan);font-size:14px;letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px}
+.inst{display:grid;gap:40px 40px}
+@media (min-width:980px){.inst{grid-template-columns:1fr 1fr}}
+.inst-col{scroll-margin-top:90px}
+.inst-h{margin:0 0 16px;font:italic 800 22px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--paper)}
+.inst-e{margin:22px 0 12px;font:italic 800 18px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--red2)}
+.inst .sub{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+ul.inst-err{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.inst-err li{background:var(--plate);border:1px solid var(--line);padding:12px 18px}
+.cjk .inst-h,.cjk .inst-e{font-style:normal}
 /* 02.12 выпуск: «Что нового» — как на сайте Heat */
 dl.log{margin:0 0 12px;display:grid;gap:8px}
 dl.log div{display:grid;grid-template-columns:120px 1fr;background:var(--plate);border:1px solid var(--line)}
@@ -337,7 +350,7 @@ footer p{margin:0 0 6px}
       <h1><b>Hot<br>Pursuit</b><span class="bar">Soundtrack</span></h1>
       <p class="lead">在 <b>Need for Speed Hot Pursuit</b> 和 <b>Hot Pursuit Remastered</b> 里播放你自己的歌——作为比赛和追逐中的新曲目，与游戏音乐并存。</p>
       <div class="cta"><a class="btn main" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener" data-dl>下载<small>v1.0 · 25.9 MB</small></a><a class="btn" href="https://github.com/kotovskivan/HotPursuitSoundtrack" target="_blank" rel="noopener">源代码</a></div>
-      
+      <div class="cta-more"><a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849740870" target="_blank" rel="noopener"><span>Steam 指南</span><small>Remastered · UA · EN</small></a><a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849741325" target="_blank" rel="noopener"><span>Steam 指南</span><small>2010 · UA · EN</small></a><a class="btn" href="https://nfsmods.xyz/mod/8254" target="_blank" rel="noopener"><span>NFSMods</span><small>nfsmods.xyz</small></a><a class="btn" href="https://www.nfsaddons.com/downloads/nfshp2010/tools/11730/hot-pursuit-soundtrack-add-your-own-music-2010-remastered.html" target="_blank" rel="noopener"><span>NFSAddons</span><small>nfsaddons.com</small></a><a class="btn" href="https://www.nexusmods.com/needforspeed3hotpursuitremastered/mods/51" target="_blank" rel="noopener"><span>Nexus Mods</span><small>nexusmods.com</small></a></div>
       <p class="facts">免费 · Windows 10/11 · Steam Deck · 粉丝制作，与 EA 无关</p>
     </div>
   </div>
@@ -391,6 +404,24 @@ footer p{margin:0 0 6px}
     <dl class="log"><div><dt>1.0<small>2026-12-02</small></dt><dd>首个版本：在五个位置把你的歌作为新曲目、追逐中平滑渐入、YouTube / Spotify / Deezer、恢复原版、14 种语言、Steam Deck 的 zip。</dd></div></dl><div class="alerts"><div class="alert"><h3>仅限离线</h3><p>程序会修改游戏的音乐文件。联机前请恢复原始文件——程序里一键完成。</p></div></div>
   </section>
 </div></div>
+
+<section class="sec" id="install"><div class="wrap">
+  <h2><span class="n">04</span>如何安装 Hot Pursuit Soundtrack — Windows 和 Steam Deck</h2>
+<div class="inst">
+  <div class="inst-col" id="install-windows">
+    <h3 class="inst-h" translate="no">Windows 10 / 11</h3>
+    <ol class="list"><li><b>下载 Hot Pursuit Soundtrack</b>：本页顶部的 <b>下载</b> 按钮 → <b>GitHub</b>（直接下载 zip）或 <b>Google 云端硬盘</b>（放 zip 的文件夹）。<span class="sub">别的都不需要：不用 Frosty、不用密钥、不用模组管理器。</span></li><li><b>解压整个 zip</b>：右键点击文件 → <b>全部解压缩…</b> → 选一个普通文件夹（桌面、文档、D:\Mods…）→ <b>解压缩</b>。不要放进 Program Files。<span class="sub">不要直接在 zip 里打开程序 —— 它需要旁边的文件。</span></li><li>打开解压出来的文件夹，双击 <b>Hot Pursuit Soundtrack.exe</b>。<span class="sub">弹出蓝色窗口 “Windows 已保护你的电脑”？点击 <b>更多信息</b> → <b>仍要运行</b>。程序没有用付费证书签名 —— 原因仅此而已。</span></li><li>选择语言并接受条款。程序会自己找到游戏（先找 Remastered）。游戏不对？<b>游戏与配置</b> → <b>游戏</b>：2010 / Remastered，或 <b>设置</b> → <b>游戏文件夹</b>。</li><li>添加歌曲：<b>+ 添加歌曲</b> → 选文件 → 勾选在哪里播放 → <b>保存</b>。或者 <b>▶︎ 从 YT Music 导入</b>、<b>♫ 从 Spotify 导入</b>、<b>♫ 从 Deezer 导入</b> → 粘贴链接。<span class="sub">每个场景（比赛、计时赛、Rapid Response、自由驾驶、追捕）至少要有一首歌 —— 游戏在那里得有东西可放。</span></li><li><b>关闭游戏</b>，然后点 <b>安装到游戏</b>。程序把歌直接写进游戏文件夹；第一次会保留原始文件的副本（data\backup）。</li><li>像平常一样启动游戏（Steam 或 EA app）—— 不需要启动器。放的是你的歌，游戏里会显示歌名。</li><li>任何改动之后（歌曲、勾选、换配置）—— 关闭游戏，再点 <b>安装到游戏</b>。2010 和 Remastered 分别安装：切换游戏后再点一次。</li></ol>
+    <h4 class="inst-e">遇到问题时</h4>
+    <ul class="inst-err"><li><b>“无法访问游戏文件夹”</b> —— 游戏在 Program Files 里（EA app）：关闭程序，右键点击 <b>Hot Pursuit Soundtrack.exe</b> → <b>以管理员身份运行</b>。</li><li><b>“游戏正在运行，占用着自己的文件”</b> —— 关闭游戏再点一次。</li><li><b>音乐没变</b> —— 安装时游戏关了吗？选对游戏了吗（2010 / Remastered）？</li><li><b>Steam → 属性 → 已安装文件 → 验证游戏文件的完整性</b> 会恢复原版音乐 —— 再点一次 <b>安装到游戏</b>。</li><li><b>在线游戏前</b> 点 <b>恢复原版</b> —— 程序会修改游戏的音乐文件。</li><li><b>其他问题</b>：日志是 <b>data\log.txt</b>（窗口里的 <b>日志</b> 按钮）。写下你做了什么，把日志末尾贴到 <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">错误报告</a> 里。</li></ul>
+  </div>
+  <div class="inst-col" id="install-steamos">
+    <h3 class="inst-h" translate="no">Steam Deck / SteamOS</h3>
+    <ol class="list"><li>把 Deck 切换到 <b>桌面模式</b>：<b>Steam</b> 键 → <b>Power</b> → <b>Switch to Desktop</b>（Steam 是中文时，就是对应的中文菜单项）。</li><li>打开浏览器 —— <b>Firefox</b> 或 <b>Chrome</b>。还没有？<b>Discover</b>（底部任务栏上的购物袋图标）→ 搜索 Firefox → <b>Install</b>。<span class="sub">程序的窗口就是在这个浏览器里打开的 —— 在 SteamOS 上就是这样运行的，所以别卸载浏览器。</span></li><li>下载 <b>SteamOS 版 zip</b>：在本页 <b>下载</b> → <b>Steam Deck</b>。文件会保存到 <b>Downloads</b>。<span class="sub">别的都不需要：不用 Frosty、不用密钥、不用模组管理器。</span></li><li>打开 <b>Dolphin</b>（任务栏上的文件夹图标）→ <b>Downloads</b> → 右键点击 zip → <b>Extract</b> → <b>Extract archive here</b>。会出现 <b>Hot Pursuit Soundtrack</b> 文件夹。</li><li>打开 <b>Hot Pursuit Soundtrack</b> 文件夹，双击 <b>First Launch</b>。如果系统问是否运行 —— 选是。<span class="sub">在 SteamOS 上双击 <b>Hot Pursuit Soundtrack.exe</b> 打不开 —— 这是正常的，请用 First Launch。</span></li><li>选择语言 → <b>启动</b>。第一次启动最多一分钟：程序使用你 Steam 里的 Proton（不下载任何东西），并把自己加入应用菜单。然后会打开它的窗口。</li><li>选择语言并接受条款。程序会自己找到游戏（先找 Remastered）。游戏不对？<b>游戏与配置</b> → <b>游戏</b>：2010 / Remastered，或 <b>设置</b> → <b>游戏文件夹</b>。</li><li>添加歌曲：<b>+ 添加歌曲</b> → 选文件 → 勾选在哪里播放 → <b>保存</b>。或者 <b>▶︎ 从 YT Music 导入</b>、<b>♫ 从 Spotify 导入</b>、<b>♫ 从 Deezer 导入</b> → 粘贴链接。<span class="sub">每个场景（比赛、计时赛、Rapid Response、自由驾驶、追捕）至少要有一首歌 —— 游戏在那里得有东西可放。</span></li><li><b>关闭游戏</b>，然后点 <b>安装到游戏</b>。程序把歌直接写进游戏文件夹；第一次会保留原始文件的副本（data/backup）。</li><li>回到 <b>游戏模式</b>（桌面上的 <b>Return to Gaming Mode</b> 图标），像平常一样从库里启动游戏。</li><li>下次：应用菜单 → <b>游戏</b> → <b>Hot Pursuit Soundtrack</b>（或它文件夹里的 <b>Launch</b>）。任何改动之后 —— 关闭游戏，再点 <b>安装到游戏</b>。</li></ol>
+    <h4 class="inst-e">遇到问题时</h4>
+    <ul class="inst-err"><li><b>双击 Hot Pursuit Soundtrack.exe 没反应</b> —— 在 SteamOS 上这是正常的：用 <b>First Launch</b>，之后用应用菜单（<b>游戏</b> → <b>Hot Pursuit Soundtrack</b>）或程序文件夹里的 <b>Launch</b>。</li><li><b>“游戏正在运行，占用着自己的文件”</b> —— 关闭游戏再点一次。</li><li><b>音乐没变</b> —— 安装时游戏关了吗？选对游戏了吗（2010 / Remastered）？</li><li><b>Steam → 属性 → 已安装文件 → 验证游戏文件的完整性</b> 会恢复原版音乐 —— 再点一次 <b>安装到游戏</b>。</li><li><b>在线游戏前</b> 点 <b>恢复原版</b> —— 程序会修改游戏的音乐文件。</li><li><b>其他问题</b>：日志是 <b>data/log.txt</b> 和 <b>data/steamos-start.log</b>。写下你做了什么，把日志末尾贴到 <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">错误报告</a> 里。</li></ul>
+  </div>
+</div>
+</div></section>
 </main>
 
 <footer><div class="wrap foot-grid">
@@ -480,11 +511,14 @@ footer p{margin:0 0 6px}
 })();
 </script>
 <dialog id="dl" aria-labelledby="dlT"><div class="dl-box">
-  <div class="dl-head"><h2 id="dlT">下载</h2><small>v1.0 · zip 25.9 MB · Steam Deck：<a href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/download/v1.0/HotPursuitSoundtrack-1.0-SteamOS.zip" target="_blank" rel="noopener">SteamOS 版 zip</a></small></div>
+  <div class="dl-head"><h2 id="dlT">下载</h2><small>v1.0 · zip 25.9 MB</small></div>
   <button type="button" class="dl-x" aria-label="关闭">✕</button>
   <div class="dl-pick">
     <a class="btn" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener"><span translate="no">GitHub</span><small>直接下载 zip</small></a>
     <a class="btn" href="https://drive.google.com/drive/folders/1s1v5vTKoa0yYAqg7Wx2BgcLDJpnSq7_H?usp=drive_link" target="_blank" rel="noopener"><span>Google 云端硬盘</span><small>zip 所在的文件夹</small></a>
+    <a class="dl-how" href="#install-windows">如何在 Windows 上安装 →</a>
+    <a class="btn dl-os" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/download/v1.0/HotPursuitSoundtrack-1.0-SteamOS.zip" target="_blank" rel="noopener"><span translate="no">Steam Deck</span><small>SteamOS 版 zip</small></a>
+    <a class="dl-how" href="#install-steamos">如何在 Steam Deck 上安装 →</a>
   </div>
 </div></dialog>
 <script>

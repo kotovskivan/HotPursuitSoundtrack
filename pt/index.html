@@ -178,6 +178,7 @@ h1 .bar{margin:18px 0 0 .3em;font-size:clamp(20px,2.4vw,30px)}
 .facts{margin:22px 0 0;color:var(--muted);font-size:14px}
 .cta-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px 16px;max-width:520px;margin:14px 0 0 8px}
 .cta-more .btn{text-align:center;align-items:center}
+.cta-more .btn:last-child:nth-child(odd){grid-column:1/-1} /* 02.12: у HP 5 плиток (два гайда) — последняя на всю ширину */
 
 /* бегущие строки: «мигалка» и оранжевая NFS Own Music, наклон в разные стороны */
 .ticker{display:block;width:110vw;margin-left:-5vw;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg);padding:9px 0;position:relative;z-index:1;
@@ -254,6 +255,18 @@ dialog#dl::backdrop{background:rgba(0,0,0,.78)}
 .dl-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:479px){.dl-pick{grid-template-columns:1fr}}
 .dl-pick .btn{min-height:78px;padding:14px 18px;font-size:18px;letter-spacing:.12em}
+/* 02.12: плитка Steam Deck и ссылки «как установить» в окне «Скачать»; раздел «Как установить» (Windows + Steam Deck) */
+.dl-pick .dl-os,.dl-pick .dl-how{grid-column:1/-1}
+.dl-how{justify-self:start;margin:-4px 0 2px;color:var(--cyan);font-size:14px;letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px}
+.inst{display:grid;gap:40px 40px}
+@media (min-width:980px){.inst{grid-template-columns:1fr 1fr}}
+.inst-col{scroll-margin-top:90px}
+.inst-h{margin:0 0 16px;font:italic 800 22px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--paper)}
+.inst-e{margin:22px 0 12px;font:italic 800 18px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--red2)}
+.inst .sub{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+ul.inst-err{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.inst-err li{background:var(--plate);border:1px solid var(--line);padding:12px 18px}
+.cjk .inst-h,.cjk .inst-e{font-style:normal}
 /* 02.12 выпуск: «Что нового» — как на сайте Heat */
 dl.log{margin:0 0 12px;display:grid;gap:8px}
 dl.log div{display:grid;grid-template-columns:120px 1fr;background:var(--plate);border:1px solid var(--line)}
@@ -337,7 +350,7 @@ footer p{margin:0 0 6px}
       <h1><b>Hot<br>Pursuit</b><span class="bar">Soundtrack</span></h1>
       <p class="lead">Suas músicas no <b>Need for Speed Hot Pursuit</b> e no <b>Hot Pursuit Remastered</b> — como faixas novas em corridas e perseguições, ao lado da música do jogo.</p>
       <div class="cta"><a class="btn main" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener" data-dl>Baixar<small>v1.0 · 25.9 MB</small></a><a class="btn" href="https://github.com/kotovskivan/HotPursuitSoundtrack" target="_blank" rel="noopener">Código-fonte</a></div>
-      
+      <div class="cta-more"><a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849740870" target="_blank" rel="noopener"><span>Guia na Steam</span><small>Remastered · UA · EN</small></a><a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849741325" target="_blank" rel="noopener"><span>Guia na Steam</span><small>2010 · UA · EN</small></a><a class="btn" href="https://nfsmods.xyz/mod/8254" target="_blank" rel="noopener"><span>NFSMods</span><small>nfsmods.xyz</small></a><a class="btn" href="https://www.nfsaddons.com/downloads/nfshp2010/tools/11730/hot-pursuit-soundtrack-add-your-own-music-2010-remastered.html" target="_blank" rel="noopener"><span>NFSAddons</span><small>nfsaddons.com</small></a><a class="btn" href="https://www.nexusmods.com/needforspeed3hotpursuitremastered/mods/51" target="_blank" rel="noopener"><span>Nexus Mods</span><small>nexusmods.com</small></a></div>
       <p class="facts">Grátis · Windows 10/11 · Steam Deck · Feito por fãs, sem ligação com a EA</p>
     </div>
   </div>
@@ -391,6 +404,24 @@ footer p{margin:0 0 6px}
     <dl class="log"><div><dt>1.0<small>2026-12-02</small></dt><dd>Primeira versão: suas músicas como faixas novas em cinco lugares, entrada suave nas perseguições, YouTube / Spotify / Deezer, Restaurar original, 14 idiomas, zip para Steam Deck.</dd></div></dl><div class="alerts"><div class="alert"><h3>Só offline</h3><p>O programa altera os arquivos de música do jogo. Antes de jogar online, restaure os arquivos originais — um botão no programa.</p></div></div>
   </section>
 </div></div>
+
+<section class="sec" id="install"><div class="wrap">
+  <h2><span class="n">04</span>Como instalar o Hot Pursuit Soundtrack — Windows e Steam Deck</h2>
+<div class="inst">
+  <div class="inst-col" id="install-windows">
+    <h3 class="inst-h" translate="no">Windows 10 / 11</h3>
+    <ol class="list"><li><b>Baixe o Hot Pursuit Soundtrack</b>: o botão <b>Baixar</b> no topo desta página → <b>GitHub</b> (o zip direto) ou <b>Google Drive</b> (pasta com o zip).<span class="sub">Não precisa de mais nada: nem Frosty, nem chaves, nem gerenciador de mods.</span></li><li><b>Extraia o zip inteiro</b>: clique direito no arquivo → <b>Extrair Tudo…</b> → escolha uma pasta comum (Área de Trabalho, Documentos, D:\Mods…) → <b>Extrair</b>. Não em Program Files.<span class="sub">Não abra o programa direto de dentro do zip — ele precisa dos arquivos ao lado.</span></li><li>Abra a pasta extraída e dê dois cliques em <b>Hot Pursuit Soundtrack.exe</b>.<span class="sub">Janela azul “O Windows protegeu o seu computador”? Clique em <b>Mais informações</b> → <b>Executar assim mesmo</b>. O programa não é assinado com um certificado pago — é só por isso.</span></li><li>Escolha o idioma e aceite os termos. O programa acha o jogo sozinho (primeiro o Remastered). Jogo errado? <b>Jogo e perfis</b> → <b>Jogo</b>: 2010 / Remastered, ou <b>Configurações</b> → <b>Pasta do jogo</b>.</li><li>Adicione músicas: <b>+ Adicionar música</b> → escolha um arquivo → marque onde ela toca → <b>Salvar</b>. Ou <b>▶︎ Do YT Music</b>, <b>♫ Do Spotify</b>, <b>♫ Do Deezer</b> → cole um link.<span class="sub">Cada lugar (corridas, contra o relógio, Rapid Response, direção livre, perseguição) precisa de pelo menos uma música — o jogo tem que ter algo para tocar ali.</span></li><li><b>Feche o jogo</b>, depois aperte <b>Instalar no jogo</b>. O programa grava as músicas direto na pasta do jogo; na primeira vez guarda uma cópia dos arquivos originais (data\backup).</li><li>Abra o jogo como sempre (Steam ou EA app) — sem launcher. Tocam as suas músicas, o jogo mostra os nomes delas.</li><li>Depois de qualquer mudança (músicas, marcações, outro perfil) — feche o jogo e aperte <b>Instalar no jogo</b> de novo. 2010 e Remastered são instalados separados: troque o jogo e aperte mais uma vez.</li></ol>
+    <h4 class="inst-e">Se algo der errado</h4>
+    <ul class="inst-err"><li><b>“Sem acesso à pasta do jogo”</b> — o jogo está em Program Files (EA app): feche o programa, clique direito em <b>Hot Pursuit Soundtrack.exe</b> → <b>Executar como administrador</b>.</li><li><b>“O jogo está aberto e bloqueia os próprios arquivos”</b> — feche o jogo e aperte de novo.</li><li><b>A música não mudou</b> — o jogo estava fechado durante a instalação? O jogo certo está escolhido (2010 / Remastered)?</li><li><b>Steam → Propriedades → Arquivos instalados → Verificar integridade dos arquivos</b> traz a música original de volta — aperte <b>Instalar no jogo</b> de novo.</li><li><b>Antes de jogar online</b> aperte <b>Restaurar original</b> — o programa muda os arquivos de música do jogo.</li><li><b>Outra coisa</b>: o log é <b>data\log.txt</b> (botão <b>Log</b> na janela). Conte o que fez e cole o fim do log no <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">relatório de bug</a>.</li></ul>
+  </div>
+  <div class="inst-col" id="install-steamos">
+    <h3 class="inst-h" translate="no">Steam Deck / SteamOS</h3>
+    <ol class="list"><li>Mude o Deck para o <b>modo Área de Trabalho</b>: botão <b>Steam</b> → <b>Power</b> → <b>Switch to Desktop</b> (com a Steam em português, os mesmos itens em português).</li><li>Abra um navegador — <b>Firefox</b> ou <b>Chrome</b>. Ainda não tem? <b>Discover</b> (a sacola de compras na barra de baixo) → procure Firefox → <b>Install</b>.<span class="sub">A janela do programa abre nesse navegador — é assim que funciona no SteamOS, então mantenha o navegador instalado.</span></li><li>Baixe o <b>zip para SteamOS</b>: nesta página <b>Baixar</b> → <b>Steam Deck</b>. O arquivo vai para <b>Downloads</b>.<span class="sub">Não precisa de mais nada: nem Frosty, nem chaves, nem gerenciador de mods.</span></li><li>Abra o <b>Dolphin</b> (ícone de pasta na barra) → <b>Downloads</b> → clique direito no zip → <b>Extract</b> → <b>Extract archive here</b>. Aparece a pasta <b>Hot Pursuit Soundtrack</b>.</li><li>Abra a pasta <b>Hot Pursuit Soundtrack</b> e dê dois cliques em <b>First Launch</b>. Se o sistema perguntar se deve executar — sim.<span class="sub"><b>Hot Pursuit Soundtrack.exe</b> não abre com dois cliques no SteamOS — é normal, use o First Launch.</span></li><li>Escolha o idioma → <b>Iniciar</b>. A primeira abertura leva até um minuto: o programa usa o Proton da sua Steam (não baixa nada) e se adiciona ao menu de aplicativos. Depois a janela dele abre.</li><li>Escolha o idioma e aceite os termos. O programa acha o jogo sozinho (primeiro o Remastered). Jogo errado? <b>Jogo e perfis</b> → <b>Jogo</b>: 2010 / Remastered, ou <b>Configurações</b> → <b>Pasta do jogo</b>.</li><li>Adicione músicas: <b>+ Adicionar música</b> → escolha um arquivo → marque onde ela toca → <b>Salvar</b>. Ou <b>▶︎ Do YT Music</b>, <b>♫ Do Spotify</b>, <b>♫ Do Deezer</b> → cole um link.<span class="sub">Cada lugar (corridas, contra o relógio, Rapid Response, direção livre, perseguição) precisa de pelo menos uma música — o jogo tem que ter algo para tocar ali.</span></li><li><b>Feche o jogo</b>, depois aperte <b>Instalar no jogo</b>. O programa grava as músicas direto na pasta do jogo; na primeira vez guarda uma cópia dos arquivos originais (data/backup).</li><li>Volte ao <b>modo de jogo</b> (o ícone <b>Return to Gaming Mode</b> na área de trabalho) e abra o jogo pela biblioteca como sempre.</li><li>Da próxima vez: menu de aplicativos → <b>Jogos</b> → <b>Hot Pursuit Soundtrack</b> (ou <b>Launch</b> na pasta dele). Depois de qualquer mudança — feche o jogo e de novo <b>Instalar no jogo</b>.</li></ol>
+    <h4 class="inst-e">Se algo der errado</h4>
+    <ul class="inst-err"><li><b>Dois cliques em Hot Pursuit Soundtrack.exe não fazem nada</b> — normal no SteamOS: use o <b>First Launch</b>, depois o menu de aplicativos (<b>Jogos</b> → <b>Hot Pursuit Soundtrack</b>) ou <b>Launch</b> na pasta do programa.</li><li><b>“O jogo está aberto e bloqueia os próprios arquivos”</b> — feche o jogo e aperte de novo.</li><li><b>A música não mudou</b> — o jogo estava fechado durante a instalação? O jogo certo está escolhido (2010 / Remastered)?</li><li><b>Steam → Propriedades → Arquivos instalados → Verificar integridade dos arquivos</b> traz a música original de volta — aperte <b>Instalar no jogo</b> de novo.</li><li><b>Antes de jogar online</b> aperte <b>Restaurar original</b> — o programa muda os arquivos de música do jogo.</li><li><b>Outra coisa</b>: os logs são <b>data/log.txt</b> e <b>data/steamos-start.log</b>. Conte o que fez e cole o fim dos logs no <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">relatório de bug</a>.</li></ul>
+  </div>
+</div>
+</div></section>
 </main>
 
 <footer><div class="wrap foot-grid">
@@ -480,11 +511,14 @@ footer p{margin:0 0 6px}
 })();
 </script>
 <dialog id="dl" aria-labelledby="dlT"><div class="dl-box">
-  <div class="dl-head"><h2 id="dlT">Baixar</h2><small>v1.0 · zip 25,9 MB · Steam Deck: <a href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/download/v1.0/HotPursuitSoundtrack-1.0-SteamOS.zip" target="_blank" rel="noopener">zip para SteamOS</a></small></div>
+  <div class="dl-head"><h2 id="dlT">Baixar</h2><small>v1.0 · zip 25,9 MB</small></div>
   <button type="button" class="dl-x" aria-label="Fechar">✕</button>
   <div class="dl-pick">
     <a class="btn" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener"><span translate="no">GitHub</span><small>zip direto</small></a>
     <a class="btn" href="https://drive.google.com/drive/folders/1s1v5vTKoa0yYAqg7Wx2BgcLDJpnSq7_H?usp=drive_link" target="_blank" rel="noopener"><span>Google Drive</span><small>pasta com o zip</small></a>
+    <a class="dl-how" href="#install-windows">Como instalar no Windows →</a>
+    <a class="btn dl-os" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/download/v1.0/HotPursuitSoundtrack-1.0-SteamOS.zip" target="_blank" rel="noopener"><span translate="no">Steam Deck</span><small>zip para SteamOS</small></a>
+    <a class="dl-how" href="#install-steamos">Como instalar no Steam Deck →</a>
   </div>
 </div></dialog>
 <script>
