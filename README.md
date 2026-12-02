@@ -53,4 +53,4 @@ Need for Speed and Hot Pursuit are trademarks of Electronic Arts Inc.
 
 ## Changelog
 
-- **1.0** — first release (version number not final until the release).
+- **1.0** (2026-12-02) — first release.
