@@ -171,10 +171,12 @@ a.dl-mini:hover::before{background:var(--cyan)}
 .tag{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;font:italic 700 13px/1.2 Bahnschrift,"Arial Narrow",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--paper)}
 .tag::before{content:"";flex:none;width:34px;height:12px;transform:skewX(var(--sk));background:linear-gradient(90deg,var(--red) 0 50%,var(--blue) 50%)}
 h1{margin:0;line-height:.86}
-h1 b{display:block;font:italic 800 clamp(66px,9.6vw,128px)/.86 Bahnschrift,"Arial Narrow",sans-serif;letter-spacing:-.005em;text-transform:uppercase;
-  background:linear-gradient(180deg,#ff6a78 0%,var(--red) 46%,#a3000f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 4px 18px rgba(0,0,0,.55))}
-h1 .bar{margin:18px 0 0 .3em;font-size:clamp(20px,2.4vw,30px)}
+/* 03.12 Ваня: «лого как в приложении, HOT PURSUIT в одну линию» — 1 в 1 шапка программы (soundtrack-app/web: img/logo-hp.svg + .hlogo .plate в hp.css):
+   там лого 66px высотой (= 679px шириной), плашка top 58px, шрифт 14px, отступы 3/8/3/14px, right 26%, наклон -26°; здесь те же доли ширины (cqw) */
+.hlogo{width:680px;max-width:calc(100vw - 44px);position:relative;container-type:inline-size}
+.hlogo img{display:block;width:100%;height:auto;margin-bottom:2.6cqw;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.hlogo .plate{position:absolute;right:26%;top:8.541cqw;background:#fff;color:#000;font:normal 2.062cqw/normal Bahnschrift,"DIN Alternate","Arial Narrow",sans-serif;
+  font-variation-settings:"wdth" 100,"wght" 350;letter-spacing:.42em;padding:.442cqw 1.178cqw .442cqw 2.062cqw;transform:skewX(-26deg);white-space:nowrap}
 .lead{margin:30px 0 28px;font-size:clamp(18px,2.1vw,22px);max-width:540px}
 .lead b{color:#fff}
 .cta{display:flex;gap:16px;flex-wrap:wrap;align-items:stretch;padding-left:8px}
@@ -310,12 +312,12 @@ footer p{margin:0 0 6px}
 .suggest a{color:#111;font-weight:700}
 .suggest button{border:0;background:transparent;font-size:18px;cursor:pointer;padding:0 8px;color:inherit}
 
-.cjk .din,.cjk h1 b,.cjk h2,.cjk .feats h3,.cjk .btn,.cjk .dl-mini,.cjk .tag,.cjk .ticker,.cjk .alert h3{font-style:normal}
+.cjk .din,.cjk h2,.cjk .feats h3,.cjk .btn,.cjk .dl-mini,.cjk .tag,.cjk .ticker,.cjk .alert h3{font-style:normal}
 @media (max-width:900px){
   .hero-in{min-height:0;padding-top:56px;padding-bottom:64px;justify-content:center}
   .hero-txt,.hubx-txt{text-align:center;margin:0 auto}
   .tag{justify-content:center}
-  h1 .bar{margin-left:0}
+  .hlogo{margin:0 auto}
   .lead,.hubx-lead,.hubx-sub{margin-left:auto;margin-right:auto}
   .cta{justify-content:center;padding-left:0}.btn{text-align:center}.cta-more{margin-left:auto;margin-right:auto}
   .hero .bg::after{background:linear-gradient(0deg,var(--bg) 0%,transparent 18%),rgba(7,8,11,.6)}
@@ -324,7 +326,6 @@ footer p{margin:0 0 6px}
   .hubx-in{grid-template-columns:1fr;gap:30px}.hubx-tag{justify-content:center}.btn.hubx-go{margin-left:0}
   .foot-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.feats{grid-template-columns:1fr}
-  h1 b{font-size:clamp(56px,18vw,96px)}
   .cta>.btn{flex:1 1 auto}
   .cta-more .btn{padding:12px 8px;font-size:13px;letter-spacing:.04em}
   .hubx-card.wide{aspect-ratio:2/1}
@@ -350,7 +351,7 @@ footer p{margin:0 0 6px}
   <div class="wrap hero-in">
     <div class="hero-txt">
       <p class="tag">Mod de música propia · NFS Hot Pursuit · 2010 + Remastered · PC</p>
-      <h1><b>Hot<br>Pursuit</b><span class="bar">Soundtrack</span></h1>
+      <h1 class="hlogo" translate="no"><img src="../img/logo-hp.svg" alt="Hot Pursuit" width="1173" height="114"><span class="plate">SOUNDTRACK</span></h1>
       <p class="lead">Tus canciones en <b>Need for Speed Hot Pursuit</b> y <b>Hot Pursuit Remastered</b>: como pistas nuevas en carreras y persecuciones, junto a la música del juego.</p>
       <div class="cta"><a class="btn main" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener" data-dl>Descargar<small>v1.0 · 26.2 MB</small></a><a class="btn" href="https://github.com/kotovskivan/HotPursuitSoundtrack" target="_blank" rel="noopener">Código fuente</a></div>
       <div class="cta-more"><a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849740870" target="_blank" rel="noopener"><span>Guía en Steam</span><small>Remastered · UA · EN</small></a><a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849741325" target="_blank" rel="noopener"><span>Guía en Steam</span><small>2010 · UA · EN</small></a><a class="btn" href="https://www.nfsaddons.com/downloads/nfshp2010/tools/11730/hot-pursuit-soundtrack-add-your-own-music-2010-remastered.html" target="_blank" rel="noopener"><span>NFSAddons</span><small>nfsaddons.com</small></a><a class="btn" href="https://www.nexusmods.com/needforspeed3hotpursuitremastered/mods/51" target="_blank" rel="noopener"><span>Nexus Mods</span><small>nexusmods.com</small></a></div>
