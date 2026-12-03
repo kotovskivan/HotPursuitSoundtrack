@@ -104,7 +104,60 @@ pe4 = **Steam → Ominaisuudet → Tiedostot → Tarkista pelitiedostojen eheys*
 pe5 = **Ennen verkkopelaamista** paina **Palauta alkuperäinen** — ohjelma muuttaa pelin musiikkitiedostoja.
 dlSteamos = zip SteamOSille
 
+# 02.12: раздел «Как пользоваться» (кадры с метками) — polzovanie/use-gen.py (Claude)
+iwc1 = Frosty Mod Manager: uusin julkaisu → **Assets** → **Frosty.Mod.Manager…zip** (ei Editor). Pura tavalliseen kansioon.
+iwc2 = Salausavain: paina Nexus Modsissa **Manual**.
+iwc3 = Files-välilehti → **Manual download**. Ilmainen tili riittää.
+iwc4 = Käynnistä **FrostyModManager.exe**: **Scan** löytää pelin itse (tai **Add** → pelin exe) → **Select**.
+iwc4b = Frosty kysyy avainta: avaa Nexuksen avaintiedosto, kopioi rivi, liitä → **Done**. Odota latausta ja sulje Frosty.
+iwc5 = Täällä sivulla: **Lataa**.
+iwc6 = **GitHub** — zip suoraan, tai **Google Drive**.
+iwc7 = Pura **koko** zip tavalliseen kansioon (ei Program Files) ja käynnistä **Hot Pursuit Soundtrack.exe**. Sininen ikkuna — ”Lisätietoja” → ”Suorita silti”.
+iwc8 = Valitse kieli.
+iwc9 = Hyväksy ehdot.
+iwc10 = Ohjelma löysi pelin ja Frostyn itse — tarkista ja paina **Oikein**.
+iwc11 = Lisää biisit ja paina **Asenna peliin**.
+iwc13 = Frostyssa: ruksaa **Hot Pursuit Soundtrack** → **Launch**. Käynnistä peli aina Frostyn Launchilla.
+ioc1 = Työpöytätila: **Steam**-painike → **Power** → **Switch to Desktop**. Tältä se näyttää.
+ioc2 = Tarvitaan selain: **Discover** → Firefox → Install. Firefox on jo — avaa se.
+ioc3 = Tällä sivulla: **Lataa** → **Steam Deck**.
+ioc4 = Salausavain Nexus Modsista: **Manual** → Files → **Manual download**.
+ioc5 = **Dolphin** → Downloads → oikea klikkaus zipiin → **Extract** → **Extract archive here**.
+ioc6 = Avaa kansio **Hot Pursuit Soundtrack**, kaksoisklikkaa **First Launch** ja valitse kieli.
+ioc7 = Paina ”Käynnistä”: enintään minuutti — sitten ohjelman ikkuna aukeaa.
+ioc8 = Hyväksy ehdot ja liitä avain (tai valitse tiedosto **nfsunbound.key**).
+ioc9 = Lisää biisit ja paina **Asenna peliin**.
+ioc11 = **Return to Gaming Mode** → käynnistä peli tavalliseen tapaan.
+hUse = Näin käytät Hot Pursuit Soundtrackia
+uMainH = Pääikkuna: lisää biisit ja asenna peliin
+uPanelH = Biisin paneeli: missä soi ja mistä alkaa
+uBuiltH = Asennettu — käynnistä peli
+uM1 = **+ Lisää biisi** — biisi tiedostosta (mp3, flac, wav, ogg, m4a).
+uM2 = **▶ YT Musicista** — linkki biisiin, albumiin tai soittolistaan.
+uM3 = **♫ Spotifysta** ja **♫ Deezeristä** — lista Spotifysta tai Deezeristä, biisit tulevat YT Musicista.
+uM4 = **✎** — biisin paneeli: missä soi, äänenvoimakkuus (kuva alla).
+uM5 = **Peli ja profiilit** — valitse peli: 2010 tai Remastered, profiilit.
+uM6 = **Asenna peliin** — kirjoita biisit peliin. Sulje peli ensin.
+uM7 = **Palauta alkuperäinen** — palauta pelin musiikki (ennen verkkopelaamista).
+uP1 = **Esittäjä** ja **Nimi** — biisin nimi pelissä.
+uP2 = **Missä soi** — kisat, aika-ajo, Rapid Response, vapaa ajo, takaa-ajot.
+uP3 = Takaa-ajo: pehmeä alku — biisi nousee hiljaisuudesta eikä räjähdä kerralla.
+uP4 = **Äänenvoimakkuus** — biisin äänenvoimakkuus, **Auto** säätää itse.
+uP5 = **Tallenna** — tallenna.
+uB1 = Ikkuna ”Asennettu”: biisisi ovat pelissä.
+uB2 = **Sulje** — ja käynnistä peli tavalliseen tapaan.
+phw6 = Ohjelma löysi pelin itse (ensin Remastered) — tarkista ja paina **Oikein**. Eri peli — **Vaihda**.
+phw7 = Lisää biisit ja ruksaa, missä ne soivat. Jokaisessa paikassa pitää olla vähintään yksi biisi.
+phw8 = Sulje peli ja paina **Asenna peliin**.
+phw9 = Valmis — käynnistä peli tavalliseen tapaan. Ennen verkkopelaamista — **Palauta alkuperäinen**.
+pho5 = Avaa kansio **Hot Pursuit Soundtrack**, kaksoisklikkaa **First Launch** ja valitse kieli → ”Käynnistä” (enintään minuutti).
+pho7 = Hyväksy ehdot — ohjelma löytää pelin itse. Tarkista ja paina **Oikein**.
+pho8 = Lisää biisit, sulje peli ja paina **Asenna peliin**.
+
 # 03.12: ссылки GitHub в шапке (nfs-own-music/github-shapka, Claude)
 ghCode = Koodi
 ghCodeT = Projektin koodi GitHubissa
 ghMeT = Tekijä GitHubissa — kotovskivan
+
+# 03.12: кадр окна в верхе (nfs-hp/sajt-dizajn/verh-kartinka, Claude)
+heroShotAlt = Hot Pursuit Soundtrack -ikkuna: omat kappaleesi ja pelin kappaleet

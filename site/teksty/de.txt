@@ -104,7 +104,60 @@ pe4 = **Steam → Eigenschaften → Installierte Dateien → Dateien auf Fehler 
 pe5 = **Vor dem Online-Spielen** drück **Original wiederherstellen** — das Programm ändert die Musikdateien des Spiels.
 dlSteamos = Zip für SteamOS
 
+# 02.12: раздел «Как пользоваться» (кадры с метками) — polzovanie/use-gen.py (Claude)
+iwc1 = Frosty Mod Manager: neuestes Release → **Assets** → **Frosty.Mod.Manager…zip** (nicht Editor). In einen normalen Ordner entpacken.
+iwc2 = Verschlüsselungsschlüssel: auf Nexus Mods **Manual** drücken.
+iwc3 = Reiter Files → **Manual download**. Ein kostenloses Konto reicht.
+iwc4 = **FrostyModManager.exe** starten: **Scan** findet das Spiel selbst (oder **Add** → exe des Spiels) → **Select**.
+iwc4b = Frosty fragt nach dem Schlüssel: Schlüsseldatei von Nexus öffnen, Zeile kopieren, einfügen → **Done**. Laden abwarten und Frosty schließen.
+iwc5 = Hier auf der Seite: **Herunterladen**.
+iwc6 = **GitHub** — direkt das Zip, oder **Google Drive**.
+iwc7 = Das **ganze** Zip in einen normalen Ordner entpacken (nicht Program Files) und **Hot Pursuit Soundtrack.exe** starten. Blaues Fenster — „Weitere Informationen“ → „Trotzdem ausführen“.
+iwc8 = Sprache wählen.
+iwc9 = Bedingungen annehmen.
+iwc10 = Das Programm hat Spiel und Frosty selbst gefunden — prüfen und **Stimmt** drücken.
+iwc11 = Songs hinzufügen und **Ins Spiel installieren** drücken.
+iwc13 = In Frosty: Haken bei **Hot Pursuit Soundtrack** → **Launch**. Starte das Spiel immer mit Launch in Frosty.
+ioc1 = Desktop-Modus: **Steam**-Taste → **Power** → **Switch to Desktop**. So sieht er aus.
+ioc2 = Ein Browser muss her: **Discover** → Firefox → Install. Firefox ist schon da — öffnen.
+ioc3 = Auf dieser Seite: **Herunterladen** → **Steam Deck**.
+ioc4 = Verschlüsselungsschlüssel von Nexus Mods: **Manual** → Files → **Manual download**.
+ioc5 = **Dolphin** → Downloads → Rechtsklick auf das Zip → **Extract** → **Extract archive here**.
+ioc6 = Ordner **Hot Pursuit Soundtrack** öffnen, **First Launch** doppelklicken und die Sprache wählen.
+ioc7 = „Starten“ drücken: bis zu einer Minute — dann öffnet sich das Programmfenster.
+ioc8 = Bedingungen annehmen und den Schlüssel einfügen (oder die Datei **nfsunbound.key** wählen).
+ioc9 = Songs hinzufügen und **Ins Spiel installieren** drücken.
+ioc11 = **Return to Gaming Mode** → Spiel wie gewohnt starten.
+hUse = So benutzt du Hot Pursuit Soundtrack
+uMainH = Hauptfenster: Songs hinzufügen und ins Spiel installieren
+uPanelH = Song-Panel: wo er läuft und wo er startet
+uBuiltH = Installiert — Spiel starten
+uM1 = **+ Song hinzufügen** — ein Song aus einer Datei (mp3, flac, wav, ogg, m4a).
+uM2 = **▶ Aus YT Music** — Link zu Song, Album oder Playlist.
+uM3 = **♫ Aus Spotify** und **♫ Aus Deezer** — Liste aus Spotify oder Deezer, die Songs kommen von YT Music.
+uM4 = **✎** — das Song-Panel: wo er läuft, Lautstärke (Bild unten).
+uM5 = **Spiel & Profile** — Spiel wählen: 2010 oder Remastered, Profile.
+uM6 = **Ins Spiel installieren** — die Songs ins Spiel schreiben. Vorher das Spiel schließen.
+uM7 = **Original wiederherstellen** — die Musik des Spiels zurückholen (vor dem Online-Spielen).
+uP1 = **Künstler** und **Titel** — so heißt der Song im Spiel.
+uP2 = **Läuft in** — Rennen, Zeitfahren, Rapid Response, freie Fahrt, Verfolgungen.
+uP3 = Verfolgung: sanfter Start — der Song blendet aus der Stille ein, statt hereinzuplatzen.
+uP4 = **Lautstärke** — Lautstärke des Songs, **Auto** gleicht selbst aus.
+uP5 = **Speichern** — speichern.
+uB1 = Fenster „Installiert“: Deine Songs sind im Spiel.
+uB2 = **Schließen** — und das Spiel wie gewohnt starten.
+phw6 = Das Programm hat das Spiel selbst gefunden (zuerst Remastered) — prüfen und **Stimmt** drücken. Anderes Spiel — **Ändern**.
+phw7 = Songs hinzufügen und ankreuzen, wo sie laufen. Jeder Ort braucht mindestens einen Song.
+phw8 = Spiel schließen und **Ins Spiel installieren** drücken.
+phw9 = Fertig — Spiel wie gewohnt starten. Vor dem Online-Spielen — **Original wiederherstellen**.
+pho5 = Ordner **Hot Pursuit Soundtrack** öffnen, **First Launch** doppelklicken und Sprache wählen → „Starten“ (bis zu einer Minute).
+pho7 = Bedingungen annehmen — das Programm findet das Spiel selbst. Prüfen und **Stimmt** drücken.
+pho8 = Songs hinzufügen, Spiel schließen und **Ins Spiel installieren** drücken.
+
 # 03.12: ссылки GitHub в шапке (nfs-own-music/github-shapka, Claude)
 ghCode = Code
 ghCodeT = Projektcode auf GitHub
 ghMeT = Autor auf GitHub — kotovskivan
+
+# 03.12: кадр окна в верхе (nfs-hp/sajt-dizajn/verh-kartinka, Claude)
+heroShotAlt = Fenster von Hot Pursuit Soundtrack: deine Songs und die Tracks des Spiels

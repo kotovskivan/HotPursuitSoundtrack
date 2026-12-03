@@ -104,7 +104,60 @@ pe4 = **Steam → 속성 → 설치된 파일 → 게임 파일 무결성 검사
 pe5 = **온라인으로 하기 전에** **원본 복원**를 누르세요 — 프로그램이 게임의 음악 파일을 바꿉니다.
 dlSteamos = SteamOS용 zip
 
+# 02.12: раздел «Как пользоваться» (кадры с метками) — polzovanie/use-gen.py (Claude)
+iwc1 = Frosty Mod Manager: 최신 릴리스 → **Assets** → **Frosty.Mod.Manager…zip**(Editor 아님). 일반 폴더에 압축 풀기.
+iwc2 = 암호화 키: Nexus Mods에서 **Manual** 클릭.
+iwc3 = Files 탭 → **Manual download**. 무료 계정이면 충분합니다.
+iwc4 = **FrostyModManager.exe** 실행: **Scan**이 게임을 알아서 찾음(또는 **Add** → 게임 exe) → **Select**.
+iwc4b = Frosty가 키를 요청: Nexus 키 파일을 열어 한 줄을 복사해 붙여 넣기 → **Done**. 로딩이 끝나면 Frosty 닫기.
+iwc5 = 이 사이트에서: **다운로드**.
+iwc6 = **GitHub** — 바로 zip, 또는 **Google 드라이브**.
+iwc7 = zip **전체**를 일반 폴더에 풀고(Program Files 아님) **Hot Pursuit Soundtrack.exe** 실행. 파란 창 — “추가 정보” → “실행”.
+iwc8 = 언어 선택.
+iwc9 = 약관 동의.
+iwc10 = 프로그램이 게임과 Frosty를 스스로 찾았어요 — 확인하고 **맞아요**.
+iwc11 = 노래를 추가하고 **게임에 설치**.
+iwc13 = Frosty에서: **Hot Pursuit Soundtrack** 체크 → **Launch**. 게임은 항상 Frosty의 Launch로 실행하세요.
+ioc1 = 데스크톱 모드: **Steam** 버튼 → **Power** → **Switch to Desktop**. 이렇게 생겼어요.
+ioc2 = 브라우저가 필요: **Discover** → Firefox → Install. Firefox가 이미 있으면 열기.
+ioc3 = 이 사이트에서: **다운로드** → **Steam Deck**.
+ioc4 = Nexus Mods에서 암호화 키: **Manual** → Files → **Manual download**.
+ioc5 = **Dolphin** → Downloads → zip 마우스 오른쪽 클릭 → **Extract** → **Extract archive here**.
+ioc6 = **Hot Pursuit Soundtrack** 폴더를 열고 **First Launch**를 더블 클릭해 언어 선택.
+ioc7 = “시작” 클릭: 최대 1분 — 프로그램 창이 열립니다.
+ioc8 = 약관에 동의하고 키 붙여 넣기(또는 **nfsunbound.key** 파일 선택).
+ioc9 = 노래를 추가하고 **게임에 설치**.
+ioc11 = **Return to Gaming Mode** → 평소처럼 게임 실행.
+hUse = Hot Pursuit Soundtrack 사용법
+uMainH = 메인 창: 노래를 추가하고 게임에 설치
+uPanelH = 노래 패널: 어디서 나오고 어디서 시작하는지
+uBuiltH = 설치 완료 — 게임 실행
+uM1 = **+ 노래 추가** — 파일에서 노래 추가(mp3, flac, wav, ogg, m4a).
+uM2 = **▶ YT Music에서** — 노래, 앨범, 플레이리스트 링크.
+uM3 = **♫ Spotify에서**와 **♫ Deezer에서** — Spotify나 Deezer 목록, 노래는 YT Music에서 받습니다.
+uM4 = **✎** — 노래 패널: 나오는 곳, 볼륨(아래 그림).
+uM5 = **게임 및 프로필** — 게임 선택: 2010 또는 Remastered, 프로필.
+uM6 = **게임에 설치** — 노래를 게임에 쓰기. 먼저 게임을 닫으세요.
+uM7 = **원본 복원** — 게임 원래 음악으로 되돌리기(온라인 전에).
+uP1 = **아티스트**와 **제목** — 게임에 표시될 노래 이름.
+uP2 = **재생 위치** — 레이스, 타임 트라이얼, Rapid Response, 자유 주행, 추격.
+uP3 = 추격: 부드러운 시작 — 노래가 갑자기가 아니라 무음에서 서서히 커집니다.
+uP4 = **볼륨** — 노래 볼륨, **자동**가 알아서 맞춥니다.
+uP5 = **저장** — 저장.
+uB1 = “설치 완료” 창: 내 노래가 이미 게임에 있습니다.
+uB2 = **닫기** — 그리고 평소처럼 게임 실행.
+phw6 = 프로그램이 게임을 스스로 찾았어요(Remastered 먼저) — 확인하고 **맞아요**. 다른 게임이면 — **변경**.
+phw7 = 노래를 추가하고 나올 곳을 체크하세요. 모든 장소에 최소 한 곡이 필요합니다.
+phw8 = 게임을 닫고 **게임에 설치** 클릭.
+phw9 = 완료 — 평소처럼 게임 실행. 온라인으로 하기 전에 — **원본 복원**.
+pho5 = **Hot Pursuit Soundtrack** 폴더를 열고 **First Launch**를 더블 클릭해 언어 선택 → “시작”(최대 1분).
+pho7 = 약관에 동의 — 프로그램이 게임을 스스로 찾습니다. 확인하고 **맞아요**.
+pho8 = 노래를 추가하고 게임을 닫은 뒤 **게임에 설치** 클릭.
+
 # 03.12: ссылки GitHub в шапке (nfs-own-music/github-shapka, Claude)
 ghCode = 코드
 ghCodeT = GitHub의 프로젝트 코드
 ghMeT = GitHub의 제작자 — kotovskivan
+
+# 03.12: кадр окна в верхе (nfs-hp/sajt-dizajn/verh-kartinka, Claude)
+heroShotAlt = Hot Pursuit Soundtrack 창: 내 노래와 게임 트랙

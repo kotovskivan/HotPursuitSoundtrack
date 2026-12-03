@@ -104,7 +104,60 @@ pe4 = **Steam → Özellikler → Yüklü Dosyalar → Oyun dosyalarının büt�
 pe5 = **Çevrim içi oynamadan önce** **Orijinali geri yükle**'a bas — program oyunun müzik dosyalarını değiştirir.
 dlSteamos = SteamOS için zip
 
+# 02.12: раздел «Как пользоваться» (кадры с метками) — polzovanie/use-gen.py (Claude)
+iwc1 = Frosty Mod Manager: en yeni sürüm → **Assets** → **Frosty.Mod.Manager…zip** (Editor değil). Normal bir klasöre çıkar.
+iwc2 = Şifreleme anahtarı: Nexus Mods'ta **Manual**'a bas.
+iwc3 = Files sekmesi → **Manual download**. Ücretsiz hesap yeter.
+iwc4 = **FrostyModManager.exe**'yi başlat: **Scan** oyunu kendisi bulur (ya da **Add** → oyunun exe'si) → **Select**.
+iwc4b = Frosty anahtar ister: Nexus'taki anahtar dosyasını aç, satırı kopyala, yapıştır → **Done**. Yüklenmesini bekle ve Frosty'yi kapat.
+iwc5 = Burada, sitede: **İndir**.
+iwc6 = **GitHub** — doğrudan zip, ya da **Google Drive**.
+iwc7 = Zip'in **tamamını** normal bir klasöre çıkar (Program Files değil) ve **Hot Pursuit Soundtrack.exe**'yi başlat. Mavi pencere — “Ek bilgi” → “Yine de çalıştır”.
+iwc8 = Dili seç.
+iwc9 = Koşulları kabul et.
+iwc10 = Program oyunu ve Frosty'yi kendisi buldu — kontrol et ve **Doğru**'a bas.
+iwc11 = Şarkı ekle ve **Oyuna kur**'a bas.
+iwc13 = Frosty'de: **Hot Pursuit Soundtrack**'i işaretle → **Launch**. Oyunu hep Frosty'deki Launch ile başlat.
+ioc1 = Masaüstü modu: **Steam** düğmesi → **Power** → **Switch to Desktop**. Böyle görünür.
+ioc2 = Tarayıcı gerekli: **Discover** → Firefox → Install. Firefox zaten var — aç.
+ioc3 = Bu sitede: **İndir** → **Steam Deck**.
+ioc4 = Nexus Mods'tan şifreleme anahtarı: **Manual** → Files → **Manual download**.
+ioc5 = **Dolphin** → Downloads → zip'e sağ tık → **Extract** → **Extract archive here**.
+ioc6 = **Hot Pursuit Soundtrack** klasörünü aç, **First Launch**'a çift tıkla ve dili seç.
+ioc7 = “Başlat”a bas: bir dakikaya kadar — sonra program penceresi açılır.
+ioc8 = Koşulları kabul et ve anahtarı yapıştır (ya da **nfsunbound.key** dosyasını seç).
+ioc9 = Şarkı ekle ve **Oyuna kur**'a bas.
+ioc11 = **Return to Gaming Mode** → oyunu her zamanki gibi başlat.
+hUse = Hot Pursuit Soundtrack nasıl kullanılır
+uMainH = Ana pencere: şarkı ekle ve oyuna kur
+uPanelH = Şarkı paneli: nerede çalar ve nereden başlar
+uBuiltH = Kuruldu — oyunu başlat
+uM1 = **+ Şarkı ekle** — dosyadan şarkı (mp3, flac, wav, ogg, m4a).
+uM2 = **▶ YT MUSIC'ten** — şarkı, albüm ya da çalma listesi bağlantısı.
+uM3 = **♫ SPOTIFY'dan** ve **♫ DEEZER'dan** — Spotify ya da Deezer listesi, şarkılar YT Music'ten gelir.
+uM4 = **✎** — şarkı paneli: nerede çalar, ses düzeyi (aşağıdaki kare).
+uM5 = **Oyun ve profiller** — oyunu seç: 2010 ya da Remastered, profiller.
+uM6 = **Oyuna kur** — şarkıları oyuna yaz. Önce oyunu kapat.
+uM7 = **Orijinali geri yükle** — oyunun müziğini geri getir (çevrim içi oynamadan önce).
+uP1 = **Sanatçı** ve **Başlık** — şarkının oyundaki adı.
+uP2 = **Çaldığı yer** — yarışlar, zamana karşı, Rapid Response, serbest sürüş, takipler.
+uP3 = Takip: yumuşak başlangıç — şarkı birden patlamaz, sessizlikten yükselir.
+uP4 = **Ses** — şarkının ses düzeyi, **Otomatik** kendisi ayarlar.
+uP5 = **Kaydet** — kaydet.
+uB1 = “Kuruldu” penceresi: şarkıların artık oyunda.
+uB2 = **Kapat** — ve oyunu her zamanki gibi başlat.
+phw6 = Program oyunu kendisi buldu (önce Remastered) — kontrol et ve **Doğru**'a bas. Başka oyun — **Değiştir**.
+phw7 = Şarkı ekle ve nerede çalacaklarını işaretle. Her yerde en az bir şarkı olmalı.
+phw8 = Oyunu kapat ve **Oyuna kur**'a bas.
+phw9 = Hazır — oyunu her zamanki gibi başlat. Çevrim içi oynamadan önce — **Orijinali geri yükle**.
+pho5 = **Hot Pursuit Soundtrack** klasörünü aç, **First Launch**'a çift tıkla ve dili seç → “Başlat” (bir dakikaya kadar).
+pho7 = Koşulları kabul et — program oyunu kendisi bulur. Kontrol et ve **Doğru**'a bas.
+pho8 = Şarkı ekle, oyunu kapat ve **Oyuna kur**'a bas.
+
 # 03.12: ссылки GitHub в шапке (nfs-own-music/github-shapka, Claude)
 ghCode = Kod
 ghCodeT = Projenin GitHub'daki kodu
 ghMeT = GitHub'da yazar — kotovskivan
+
+# 03.12: кадр окна в верхе (nfs-hp/sajt-dizajn/verh-kartinka, Claude)
+heroShotAlt = Hot Pursuit Soundtrack penceresi: senin şarkıların ve oyunun parçaları

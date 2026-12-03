@@ -63,6 +63,14 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+# 02.12: общий подвал NFS Own Music (как у хаба) — redizajn/zhivoj/podval, адреса — sajt.txt хаба
+sys.path.insert(0, r"E:/mod-stanciya/outputs/nfs-own-music/redizajn/zhivoj/podval")
+from podval import podval as _podval
+_HUB = Path(r"E:/mod-stanciya/outputs/nfs-own-music/redizajn/zhivoj")
+# 02.12 (Ваня): только страницы, открытые гостем — эти адреса в подвал не ставим, пока не откроются (8254 — NFSMods HP на модерации)
+_DEAD = {"https://nfsmods.xyz/mod/8254"}
+_PODVAL_NOTE = '{{foot}}'
+
 def main():
     if not (ROOT / "sajt.txt").exists():
         fail("нет sajt.txt рядом со скриптом")
@@ -229,9 +237,23 @@ def main():
         # 02.12 выпуск: у HP два Steam-гайда (Remastered и 2010), в каждом UA + EN
         tiles = [("guide", T["guide"], "Remastered · UA · EN"), ("guide_2010", T["guide"], "2010 · UA · EN"), ("nfsmods", "NFSMods", "nfsmods.xyz"),
                  ("nfsaddons", "NFSAddons", "nfsaddons.com"), ("nexus", "Nexus Mods", "nexusmods.com")]
+        tiles_src = tiles
         tiles = [f'<a class="btn" href="{esc(cfg[k])}" target="_blank" rel="noopener"><span>{n}</span><small>{s}</small></a>'
                  for k, n, s in tiles if cfg.get(k)]
         more = f'<div class="cta-more">{"".join(tiles)}</div>' if tiles else ""
+        # 02.12 (Ваня: «поправить кнопки»): все кнопки шапки — одна сетка 2 колонки, порядок как на хабе:
+        # Скачать (главная), Steam Deck, Код, NFSMods, Nexus Mods, NFSAddons, Steam-гайд(ы); одинокая последняя — на всю ширину
+        if released:
+            cta = cta.split('<a class="btn" href=')[0]   # главная без старой «Код» (она ниже, в сетке)
+            grid = [cta.replace('data-dl>' + T["download"], 'data-dl><span>' + T["download"] + '</span>', 1)]
+            if cfg.get("download_steamos"):
+                grid.append(f'<a class="btn" href="{esc(cfg["download_steamos"])}" target="_blank" rel="noopener"><span translate="no">Steam Deck</span><small>{T["dlSteamos"]}</small></a>')
+            grid.append(f'<a class="btn" href="{esc(cfg["github"])}" target="_blank" rel="noopener"><span>{T["source"]}</span><small>GitHub · GPL v3</small></a>')
+            order = ["nfsmods", "nexus", "nfsaddons", "guide", "guide_2010"]
+            byk = dict(zip([k for k, n, s in tiles_src if cfg.get(k)], tiles))
+            grid += [byk[k] for k in order if k in byk]
+            more = f'<div class="cta-more cta-grid">{"".join(grid)}</div>'
+            cta = ""
 
         # 02.12 выпуск: раздел 03 — до выпуска «Как дела» (в работе + офлайн), после — «Что нового» (версии сверху вниз) + офлайн
         off_alert = f'<div class="alert"><h3>{T["hOff"]}</h3><p>{T["off"]}</p></div>'
@@ -247,7 +269,7 @@ def main():
             "more": more, "cta_mini": cta_mini, "status_h": status_h, "status": status,
             "hp_st": "ready" if released else "soon", "hp_st_txt": T["hubReady"] if released else T["hubSoon"],
             "ticker": esc(TICKER * 12), "hubTicker": esc(f"NFS OWN MUSIC → {plain(T['hubStrip'])} / " * 12),
-            "lang": HTML_LANG.get(L, L), "code": L, "cls": "cjk" if L in CJK else "", "rel": rel, "home": href_to(L),
+            "lang": HTML_LANG.get(L, L), "code": L, "cls": "cjk" if L in CJK else "", "podval": _podval(L, {k: v for k, v in read_kv(_HUB / "sajt.txt").items() if v not in _DEAD}, series_href=read_kv(_HUB / "sajt.txt")["base_url"] + ("" if L == "uk" else L + "/") + "#games", series_label=re.sub(r"\*\*|\[|\]\([^)]*\)", "", read_kv(_HUB / "teksty" / f"{L}.txt").get("series_h", "")), note=html.escape(re.sub(r"[*][*]", "", read_kv(Path(__file__).resolve().parent / "teksty" / f"{L}.txt").get("foot", ""))), ai_note=re.sub(r"\*\*|\[|\]\([^)]*\)", "", read_kv(_HUB / "teksty" / f"{L}.txt").get("ai_note", ""))), "rel": rel, "home": href_to(L),
             "head": "\n".join(head), "langs": langs_nav, "cur_label": cur_label, "cta": cta,
             "hub_href": esc(cfg["hub"].rstrip("/") + "/" + path_of(L)),
             "unbound_href": esc(cfg["unbound"].rstrip("/") + "/" + path_of(L)),
