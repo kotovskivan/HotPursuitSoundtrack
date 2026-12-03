@@ -118,9 +118,11 @@ a{color:var(--cyan)}
 /* шапка */
 .top{position:sticky;top:0;z-index:5;background:rgba(7,8,11,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:26px;height:58px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--paper)}
-.logo b{font:italic 800 22px/1 Bahnschrift,"Arial Narrow",sans-serif;letter-spacing:.01em;color:var(--red2);text-transform:uppercase}
-.logo .bar{font-size:11px;letter-spacing:.26em}
+/* 03.12 (Ваня: «и тут обнови тоже») — лого шапки = лого hero / хаба: logo-hp.svg + косая плашка SOUNDTRACK; доли ширины (cqw), как .hlogo */
+.logo{position:relative;display:block;flex:none;width:210px;container-type:inline-size;padding-bottom:12px;text-decoration:none;color:var(--paper);line-height:0}
+.logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.logo .plate{position:absolute;right:24%;top:8.5cqw;background:#fff;color:#000;font:normal 4.2cqw/1 Bahnschrift,"DIN Alternate","Arial Narrow",sans-serif;
+  font-variation-settings:"wdth" 100,"wght" 350;letter-spacing:.42em;padding:.9cqw 1.4cqw .9cqw 3cqw;transform:skewX(-26deg);white-space:nowrap}
 .langs{position:relative;margin-left:auto}
 .langs summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--paper);letter-spacing:.06em;user-select:none;white-space:nowrap}
 .langs summary:hover,.langs[open] summary{border-color:var(--blue)}
@@ -337,7 +339,7 @@ footer p{margin:0 0 6px}
 .ghl svg{width:16px;height:16px;flex:none}
 @media (max-width:760px){.ghl{gap:4px}.ghl a{width:32px;height:32px;padding:0}.ghl a span{display:none}}
 .top .ghl{margin-left:auto}.top .ghl+.langs{margin-left:0}
-@media (max-width:480px){.top .wrap{gap:8px}.top .logo{zoom:.72}}
+@media (max-width:480px){.top .wrap{gap:8px}.top .logo{width:170px;padding-bottom:10px}}
 @media (max-width:400px){.top .wrap{padding-left:14px;padding-right:14px}}
 </style>
 </head>
@@ -345,7 +347,7 @@ footer p{margin:0 0 6px}
 <div class="suggest" id="suggest" hidden><a id="suggest-a" href="./"></a><button type="button" id="suggest-x" aria-label="×">×</button></div>
 
 <header class="top"><div class="wrap">
-  <a class="logo" href="../de/" aria-label="Hot Pursuit Soundtrack"><b>Hot Pursuit</b><span class="bar">Soundtrack</span></a>
+  <a class="logo" href="../de/" aria-label="Hot Pursuit Soundtrack" translate="no"><img src="../img/logo-hp.svg" alt="Hot Pursuit" width="1173" height="114"><span class="plate">SOUNDTRACK</span></a>
   <div class="ghl"><a href="https://github.com/kotovskivan/HotPursuitSoundtrack" target="_blank" rel="noopener" title="Projektcode auf GitHub" aria-label="Projektcode auf GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 005.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.13 0 0 .67-.21 2.2.82a7.6 7.6 0 014 0c1.53-1.04 2.2-.82 2.2-.82.44 1.11.16 1.93.08 2.13.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>Code</span></a><a href="https://github.com/kotovskivan" target="_blank" rel="noopener" title="Autor auf GitHub — kotovskivan" aria-label="Autor auf GitHub — kotovskivan"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 15.2c.6-3.3 3.1-5.3 6.2-5.3s5.6 2 6.2 5.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span translate="no">kotovskivan</span></a></div>
   <details class="langs" id="langs">
     <summary aria-label="Sprache"><span>DE<span class="ln"> · Deutsch</span></span><span class="ar" aria-hidden="true">▼</span></summary>
