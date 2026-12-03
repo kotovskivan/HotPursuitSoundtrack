@@ -185,7 +185,9 @@ h1{margin:0;line-height:.86}
 .facts{margin:22px 0 0;color:var(--muted);font-size:14px}
 .cta-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px 16px;max-width:520px;margin:14px 0 0 8px}
 .cta-more .btn{text-align:center;align-items:center}
-.cta-more .btn:last-child:nth-child(odd){grid-column:1/-1} /* 02.12: у HP 5 плиток (два гайда) — последняя на всю ширину */
+.cta-more .btn:last-child:nth-child(odd){grid-column:1/-1}
+/* 02.12 (Ваня: «поправить кнопки»): одна сетка 2 колонки, главная — цветом, без сдвинутой тени */
+.cta-grid{margin-top:22px}.cta-grid .btn.main::before{box-shadow:none}.cta-grid .btn.main:hover::before{box-shadow:none} /* 02.12: у HP 5 плиток (два гайда) — последняя на всю ширину */
 
 /* бегущие строки: «мигалка» и оранжевая NFS Own Music, наклон в разные стороны */
 .ticker{display:block;width:110vw;margin-left:-5vw;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg);padding:9px 0;position:relative;z-index:1;
@@ -274,6 +276,36 @@ dialog#dl::backdrop{background:rgba(0,0,0,.78)}
 ul.inst-err{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 ul.inst-err li{background:var(--plate);border:1px solid var(--line);padding:12px 18px}
 .cjk .inst-h,.cjk .inst-e{font-style:normal}
+/* 02.12: «Як користуватись» и «Як встановити» карточками; окно крупного скрина */
+.use{display:grid;gap:52px}
+.use-h{margin:0 0 14px;font:italic 800 22px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--paper)}
+.use-fig{position:relative;margin:0 0 18px;max-width:1100px}
+.shot-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.use-fig img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.use-fig .shot-btn:hover img{border-color:var(--cyan)}
+.use-fig .mk{position:absolute;z-index:2;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--cyan);color:#06101f;
+  font:normal 800 15px/30px Bahnschrift,"Segoe UI",sans-serif;text-align:center;box-shadow:0 0 0 3px #06101f,0 3px 12px rgba(0,0,0,.7);pointer-events:none}
+.use-fig .mk:empty{width:26px;height:26px;border:3px solid #06101f;box-shadow:0 0 0 3px var(--cyan),0 3px 12px rgba(0,0,0,.7);background:transparent}
+@media (max-width:600px){.use-fig .mk{width:16px;height:16px;font-size:10px;line-height:16px;box-shadow:0 0 0 2px #06101f,0 2px 6px rgba(0,0,0,.7)}}
+.use-list{list-style:none;margin:0;padding:0;counter-reset:u;max-width:1100px;columns:2 380px;column-gap:40px}
+.use-list li{counter-increment:u;position:relative;padding:0 0 14px 42px;color:#d5dae4;break-inside:avoid}
+.use-list li::before{content:counter(u);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--cyan);color:#06101f;font:normal 800 15px/28px Bahnschrift,sans-serif;text-align:center}
+.itabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.itab{padding:12px 20px;border:1px solid var(--line);background:var(--plate);color:var(--paper);font:italic 800 16px/1 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;cursor:pointer}
+.itab:hover{border-color:var(--cyan)}.itab.on{background:var(--cyan);border-color:var(--cyan);color:#06101f}
+.js .ipane:not(.on){display:none}.ipane{scroll-margin-top:90px}
+.icards{list-style:none;margin:0;padding:0;counter-reset:ic;display:grid;gap:20px}
+@media (min-width:900px){.icards{grid-template-columns:1fr 1fr}}
+.ic{counter-increment:ic;position:relative;border:1px solid var(--line);background:var(--plate);padding:16px 16px 14px;border-radius:4px;box-shadow:0 10px 28px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px}
+.ic-t{margin:0;padding-left:44px;min-height:28px;color:var(--paper);font-size:16px;line-height:1.45}
+.ic-t::before{content:counter(ic,decimal-leading-zero);position:absolute;left:16px;top:15px;min-width:32px;height:26px;padding:0 4px;background:var(--red);color:#fff;font:italic 800 15px/26px Bahnschrift,sans-serif;text-align:center;transform:skewX(-8deg)}
+.ic .use-fig{width:fit-content;max-width:100%;margin:auto auto 0}
+.ic .use-fig img{border-radius:3px;width:auto;max-width:100%;height:auto}
+dialog#lb{padding:0;border:1px solid var(--cyan);background:#000;max-width:min(96vw,1600px);max-height:94vh}
+dialog#lb::backdrop{background:rgba(0,0,0,.86)}
+dialog#lb img{display:block;max-width:100%;max-height:92vh;width:auto}
+dialog#lb button{position:absolute;top:8px;right:8px;width:40px;height:40px;cursor:pointer;background:#06101f;color:var(--paper);border:1px solid var(--line);font-size:20px;line-height:1}
+.cjk .use-h,.cjk .itab{font-style:normal}
 /* 02.12 выпуск: «Что нового» — как на сайте Heat */
 dl.log{margin:0 0 12px;display:grid;gap:8px}
 dl.log div{display:grid;grid-template-columns:120px 1fr;background:var(--plate);border:1px solid var(--line)}
@@ -288,7 +320,7 @@ dl.log dd{margin:0;padding:12px 16px;color:#d5dae4}
 .legal{margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:#7b8294}
 
 /* низ: плитки как на сайтах Unbound / Heat */
-footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);font-size:13px}
+
 footer p{margin:0 0 6px}
 .foot-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px 56px;align-items:start}
 .cr-h{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -341,7 +373,15 @@ footer p{margin:0 0 6px}
 .top .ghl{margin-left:auto}.top .ghl+.langs{margin-left:0}
 @media (max-width:480px){.top .wrap{gap:8px}.top .logo{width:170px;padding-bottom:10px}}
 @media (max-width:400px){.top .wrap{padding-left:14px;padding-right:14px}}
+/* 03.12 (Ваня: «а почему тут не поставил картинку приложения?») — верх в две колонки, справа кадр окна (как у Heat / Unbound) */
+.hero-in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:44px;align-items:center}
+.hero-txt{max-width:none;min-width:0}
+.hlogo{max-width:100%}
+.hshot{margin:0;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,34,66,.16),0 0 60px rgba(31,111,255,.16)}
+.hshot img{display:block;width:100%;height:auto}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr;gap:36px}.hero-txt{width:100%}.hshot{width:100%;max-width:640px;margin:0 auto}}
 </style>
+<link rel="stylesheet" href="../podval.css">
 </head>
 <body>
 <div class="suggest" id="suggest" hidden><a id="suggest-a" href="./"></a><button type="button" id="suggest-x" aria-label="×">×</button></div>
@@ -365,10 +405,10 @@ footer p{margin:0 0 6px}
       <p class="tag">自定义音乐模组 · NFS Hot Pursuit · 2010 + Remastered · PC</p>
       <h1 class="hlogo" translate="no"><img src="../img/logo-hp.svg" alt="Hot Pursuit" width="1173" height="114"><span class="plate">SOUNDTRACK</span></h1>
       <p class="lead">在 <b>Need for Speed Hot Pursuit</b> 和 <b>Hot Pursuit Remastered</b> 里播放你自己的歌——作为比赛和追逐中的新曲目，与游戏音乐并存。</p>
-      <div class="cta"><a class="btn main" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener" data-dl>下载<small>v1.0 · 26.2 MB</small></a><a class="btn" href="https://github.com/kotovskivan/HotPursuitSoundtrack" target="_blank" rel="noopener">源代码</a></div>
-      <div class="cta-more"><a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849740870" target="_blank" rel="noopener"><span>Steam 指南</span><small>Remastered · UA · EN</small></a><a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849741325" target="_blank" rel="noopener"><span>Steam 指南</span><small>2010 · UA · EN</small></a><a class="btn" href="https://www.nfsaddons.com/downloads/nfshp2010/tools/11730/hot-pursuit-soundtrack-add-your-own-music-2010-remastered.html" target="_blank" rel="noopener"><span>NFSAddons</span><small>nfsaddons.com</small></a><a class="btn" href="https://www.nexusmods.com/needforspeed3hotpursuitremastered/mods/51" target="_blank" rel="noopener"><span>Nexus Mods</span><small>nexusmods.com</small></a></div>
+      <div class="cta-more cta-grid"><a class="btn main" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener" data-dl><span>下载</span><small>v1.0 · 26.2 MB</small></a><a class="btn" href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/download/v1.0/HotPursuitSoundtrack-1.0-SteamOS.zip" target="_blank" rel="noopener"><span translate="no">Steam Deck</span><small>SteamOS 版 zip</small></a><a class="btn" href="https://github.com/kotovskivan/HotPursuitSoundtrack" target="_blank" rel="noopener"><span>源代码</span><small>GitHub · GPL v3</small></a><a class="btn" href="https://www.nexusmods.com/needforspeed3hotpursuitremastered/mods/51" target="_blank" rel="noopener"><span>Nexus Mods</span><small>nexusmods.com</small></a><a class="btn" href="https://www.nfsaddons.com/downloads/nfshp2010/tools/11730/hot-pursuit-soundtrack-add-your-own-music-2010-remastered.html" target="_blank" rel="noopener"><span>NFSAddons</span><small>nfsaddons.com</small></a><a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849740870" target="_blank" rel="noopener"><span>Steam 指南</span><small>Remastered · UA · EN</small></a><a class="btn" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849741325" target="_blank" rel="noopener"><span>Steam 指南</span><small>2010 · UA · EN</small></a></div>
       <p class="facts">免费 · Windows 10/11 · Steam Deck · 粉丝制作，与 EA 无关</p>
     </div>
+    <figure class="hshot"><img src="../img/use-main-zh-m.webp" srcset="../img/use-main-zh-m.webp 1440w, ../img/use-main-zh.webp 2880w" sizes="(min-width: 901px) 520px, 100vw" width="1440" height="900" alt="Hot Pursuit Soundtrack 窗口：你的歌曲和游戏曲目" fetchpriority="high"></figure>
   </div>
 </section>
 
@@ -410,81 +450,49 @@ footer p{margin:0 0 6px}
   </div>
 </div></section>
 
+<section class="sec" id="use" data-l="zh" data-marks="../img/use-marks.json"><div class="wrap">
+  <h2><span class="n">02</span>如何使用 Hot Pursuit Soundtrack</h2>
+<div class="use">
+  <div class="use-step"><h3 class="use-h">主窗口：添加歌曲并安装到游戏</h3><figure class="use-fig" data-use="main"><button class="shot-btn" type="button" data-full="../img/use-main-zh.webp"><img src="../img/use-main-zh-m.webp" srcset="../img/use-main-zh-m.webp 1440w, ../img/use-main-zh.webp 2880w" sizes="(min-width: 1180px) 1100px, 100vw" width="1440" height="900" loading="lazy" alt="主窗口：添加歌曲并安装到游戏"></button></figure><ol class="use-list"><li><b>+ 添加歌曲</b> —— 从文件添加歌曲（mp3、flac、wav、ogg、m4a）。</li><li><b>▶︎ 从 YT Music 导入</b> —— 歌曲、专辑或播放列表的链接。</li><li><b>♫ 从 Spotify 导入</b> 和 <b>♫ 从 Deezer 导入</b> —— 来自 Spotify 或 Deezer 的歌单，歌曲从 YT Music 下载。</li><li><b>✎</b> —— 歌曲面板：在哪里播放、音量（下图）。</li><li><b>游戏与配置</b> —— 选择游戏：2010 或 Remastered，配置。</li><li><b>安装到游戏</b> —— 把歌写进游戏。先关闭游戏。</li><li><b>恢复原版</b> —— 恢复游戏原版音乐（在线游戏前）。</li></ol></div>
+  <div class="use-step"><h3 class="use-h">歌曲面板：在哪里播放、从哪里开始</h3><figure class="use-fig" data-use="panel"><button class="shot-btn" type="button" data-full="../img/use-panel-zh.webp"><img src="../img/use-panel-zh-m.webp" srcset="../img/use-panel-zh-m.webp 1440w, ../img/use-panel-zh.webp 2880w" sizes="(min-width: 1180px) 1100px, 100vw" width="1440" height="900" loading="lazy" alt="歌曲面板：在哪里播放、从哪里开始"></button></figure><ol class="use-list"><li><b>歌手</b> 和 <b>歌名</b> —— 歌曲在游戏里显示的名字。</li><li><b>播放场景</b> —— 比赛、计时赛、Rapid Response、自由驾驶、追捕。</li><li>追捕：平滑开始 —— 歌曲从静音渐入，而不是突然响起。</li><li><b>音量</b> —— 歌曲音量，<b>自动</b> 会自动调整。</li><li><b>保存</b> —— 保存。</li></ol></div>
+  <div class="use-step"><h3 class="use-h">已安装 —— 启动游戏</h3><figure class="use-fig" data-use="built"><button class="shot-btn" type="button" data-full="../img/use-built-zh.webp"><img src="../img/use-built-zh-m.webp" srcset="../img/use-built-zh-m.webp 1440w, ../img/use-built-zh.webp 2880w" sizes="(min-width: 1180px) 1100px, 100vw" width="1440" height="900" loading="lazy" alt="已安装 —— 启动游戏"></button></figure><ol class="use-list"><li>“已安装”窗口：你的歌已经在游戏里了。</li><li><b>关闭</b> —— 然后像平常一样启动游戏。</li></ol></div>
+</div>
+</div></section>
+
 <div class="sec cop"><div class="wrap two">
   <section id="need">
-    <h2><span class="n">02</span>你需要</h2>
+    <h2><span class="n">03</span>你需要</h2>
     <ol class="list"><li><b>Windows 10 或 11</b> —— 或者 <b>Steam Deck</b>（单独的 SteamOS zip）。</li><li><b>Need for Speed Hot Pursuit</b>（2010）或 <b>Hot Pursuit Remastered</b>——Steam 或 EA app。</li><li>别的都不需要：无需 Frosty Mod Manager，无需加密密钥。</li></ol>
   </section>
   <section id="status">
-    <h2><span class="n">03</span>更新内容</h2>
+    <h2><span class="n">04</span>更新内容</h2>
     <dl class="log"><div><dt>1.0<small>2026-12-02</small></dt><dd>首个版本：在五个位置把你的歌作为新曲目、追逐中平滑渐入、YouTube / Spotify / Deezer、恢复原版、14 种语言、Steam Deck 的 zip。</dd></div></dl><div class="alerts"><div class="alert"><h3>仅限离线</h3><p>程序会修改游戏的音乐文件。联机前请恢复原始文件——程序里一键完成。</p></div></div>
   </section>
 </div></div>
 
 <section class="sec" id="install"><div class="wrap">
-  <h2><span class="n">04</span>如何安装 Hot Pursuit Soundtrack — Windows 和 Steam Deck</h2>
-<div class="inst">
-  <div class="inst-col" id="install-windows">
-    <h3 class="inst-h" translate="no">Windows 10 / 11</h3>
-    <ol class="list"><li><b>下载 Hot Pursuit Soundtrack</b>：本页顶部的 <b>下载</b> 按钮 → <b>GitHub</b>（直接下载 zip）或 <b>Google 云端硬盘</b>（放 zip 的文件夹）。<span class="sub">别的都不需要：不用 Frosty、不用密钥、不用模组管理器。</span></li><li><b>解压整个 zip</b>：右键点击文件 → <b>全部解压缩…</b> → 选一个普通文件夹（桌面、文档、D:\Mods…）→ <b>解压缩</b>。不要放进 Program Files。<span class="sub">不要直接在 zip 里打开程序 —— 它需要旁边的文件。</span></li><li>打开解压出来的文件夹，双击 <b>Hot Pursuit Soundtrack.exe</b>。<span class="sub">弹出蓝色窗口 “Windows 已保护你的电脑”？点击 <b>更多信息</b> → <b>仍要运行</b>。程序没有用付费证书签名 —— 原因仅此而已。</span></li><li>选择语言并接受条款。程序会自己找到游戏（先找 Remastered）。游戏不对？<b>游戏与配置</b> → <b>游戏</b>：2010 / Remastered，或 <b>设置</b> → <b>游戏文件夹</b>。</li><li>添加歌曲：<b>+ 添加歌曲</b> → 选文件 → 勾选在哪里播放 → <b>保存</b>。或者 <b>▶︎ 从 YT Music 导入</b>、<b>♫ 从 Spotify 导入</b>、<b>♫ 从 Deezer 导入</b> → 粘贴链接。<span class="sub">每个场景（比赛、计时赛、Rapid Response、自由驾驶、追捕）至少要有一首歌 —— 游戏在那里得有东西可放。</span></li><li><b>关闭游戏</b>，然后点 <b>安装到游戏</b>。程序把歌直接写进游戏文件夹；第一次会保留原始文件的副本（data\backup）。</li><li>像平常一样启动游戏（Steam 或 EA app）—— 不需要启动器。放的是你的歌，游戏里会显示歌名。</li><li>任何改动之后（歌曲、勾选、换配置）—— 关闭游戏，再点 <b>安装到游戏</b>。2010 和 Remastered 分别安装：切换游戏后再点一次。</li></ol>
-    <h4 class="inst-e">遇到问题时</h4>
-    <ul class="inst-err"><li><b>“无法访问游戏文件夹”</b> —— 游戏在 Program Files 里（EA app）：关闭程序，右键点击 <b>Hot Pursuit Soundtrack.exe</b> → <b>以管理员身份运行</b>。</li><li><b>“游戏正在运行，占用着自己的文件”</b> —— 关闭游戏再点一次。</li><li><b>音乐没变</b> —— 安装时游戏关了吗？选对游戏了吗（2010 / Remastered）？</li><li><b>Steam → 属性 → 已安装文件 → 验证游戏文件的完整性</b> 会恢复原版音乐 —— 再点一次 <b>安装到游戏</b>。</li><li><b>在线游戏前</b> 点 <b>恢复原版</b> —— 程序会修改游戏的音乐文件。</li><li><b>其他问题</b>：日志是 <b>data\log.txt</b>（窗口里的 <b>日志</b> 按钮）。写下你做了什么，把日志末尾贴到 <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">错误报告</a> 里。</li></ul>
-  </div>
-  <div class="inst-col" id="install-steamos">
-    <h3 class="inst-h" translate="no">Steam Deck / SteamOS</h3>
-    <ol class="list"><li>把 Deck 切换到 <b>桌面模式</b>：<b>Steam</b> 键 → <b>Power</b> → <b>Switch to Desktop</b>（Steam 是中文时，就是对应的中文菜单项）。</li><li>打开浏览器 —— <b>Firefox</b> 或 <b>Chrome</b>。还没有？<b>Discover</b>（底部任务栏上的购物袋图标）→ 搜索 Firefox → <b>Install</b>。<span class="sub">程序的窗口就是在这个浏览器里打开的 —— 在 SteamOS 上就是这样运行的，所以别卸载浏览器。</span></li><li>下载 <b>SteamOS 版 zip</b>：在本页 <b>下载</b> → <b>Steam Deck</b>。文件会保存到 <b>Downloads</b>。<span class="sub">别的都不需要：不用 Frosty、不用密钥、不用模组管理器。</span></li><li>打开 <b>Dolphin</b>（任务栏上的文件夹图标）→ <b>Downloads</b> → 右键点击 zip → <b>Extract</b> → <b>Extract archive here</b>。会出现 <b>Hot Pursuit Soundtrack</b> 文件夹。</li><li>打开 <b>Hot Pursuit Soundtrack</b> 文件夹，双击 <b>First Launch</b>。如果系统问是否运行 —— 选是。<span class="sub">在 SteamOS 上双击 <b>Hot Pursuit Soundtrack.exe</b> 打不开 —— 这是正常的，请用 First Launch。</span></li><li>选择语言 → <b>启动</b>。第一次启动最多一分钟：程序使用你 Steam 里的 Proton（不下载任何东西），并把自己加入应用菜单。然后会打开它的窗口。</li><li>选择语言并接受条款。程序会自己找到游戏（先找 Remastered）。游戏不对？<b>游戏与配置</b> → <b>游戏</b>：2010 / Remastered，或 <b>设置</b> → <b>游戏文件夹</b>。</li><li>添加歌曲：<b>+ 添加歌曲</b> → 选文件 → 勾选在哪里播放 → <b>保存</b>。或者 <b>▶︎ 从 YT Music 导入</b>、<b>♫ 从 Spotify 导入</b>、<b>♫ 从 Deezer 导入</b> → 粘贴链接。<span class="sub">每个场景（比赛、计时赛、Rapid Response、自由驾驶、追捕）至少要有一首歌 —— 游戏在那里得有东西可放。</span></li><li><b>关闭游戏</b>，然后点 <b>安装到游戏</b>。程序把歌直接写进游戏文件夹；第一次会保留原始文件的副本（data/backup）。</li><li>回到 <b>游戏模式</b>（桌面上的 <b>Return to Gaming Mode</b> 图标），像平常一样从库里启动游戏。</li><li>下次：应用菜单 → <b>游戏</b> → <b>Hot Pursuit Soundtrack</b>（或它文件夹里的 <b>Launch</b>）。任何改动之后 —— 关闭游戏，再点 <b>安装到游戏</b>。</li></ol>
-    <h4 class="inst-e">遇到问题时</h4>
-    <ul class="inst-err"><li><b>双击 Hot Pursuit Soundtrack.exe 没反应</b> —— 在 SteamOS 上这是正常的：用 <b>First Launch</b>，之后用应用菜单（<b>游戏</b> → <b>Hot Pursuit Soundtrack</b>）或程序文件夹里的 <b>Launch</b>。</li><li><b>“游戏正在运行，占用着自己的文件”</b> —— 关闭游戏再点一次。</li><li><b>音乐没变</b> —— 安装时游戏关了吗？选对游戏了吗（2010 / Remastered）？</li><li><b>Steam → 属性 → 已安装文件 → 验证游戏文件的完整性</b> 会恢复原版音乐 —— 再点一次 <b>安装到游戏</b>。</li><li><b>在线游戏前</b> 点 <b>恢复原版</b> —— 程序会修改游戏的音乐文件。</li><li><b>其他问题</b>：日志是 <b>data/log.txt</b> 和 <b>data/steamos-start.log</b>。写下你做了什么，把日志末尾贴到 <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">错误报告</a> 里。</li></ul>
-  </div>
-</div>
+  <h2><span class="n">05</span>如何安装 Hot Pursuit Soundtrack — Windows 和 Steam Deck</h2>
+  <div class="itabs" role="tablist"><button type="button" class="itab on" data-t="install-windows" translate="no">Windows 10 / 11</button><button type="button" class="itab" data-t="install-steamos" translate="no">Steam Deck / SteamOS</button></div>
+  <div class="ipane" id="install-windows"><ol class="icards"><li class="ic"><p class="ic-t">就在本站：<b>下载</b>。</p><figure class="use-fig" data-use="ust-site-dl" data-only="1"><button class="shot-btn" type="button" data-full="../img/ust-site-dl-zh.webp"><img src="../img/ust-site-dl-zh-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t"><b>GitHub</b> —— 直接下载 zip，或 <b>Google 云端硬盘</b>。</p><figure class="use-fig" data-use="ust-site-dlg" data-only="1,2"><button class="shot-btn" type="button" data-full="../img/ust-site-dlg-zh.webp"><img src="../img/ust-site-dlg-zh-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">把 zip <b>全部</b>解压到普通文件夹（不要 Program Files），运行 <b>Hot Pursuit Soundtrack.exe</b>。蓝色窗口 —— “更多信息” → “仍要运行”。</p><figure class="use-fig" data-use="ust-ss" data-only="1"><button class="shot-btn" type="button" data-full="../img/ust-ss.webp"><img src="../img/ust-ss-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">选择语言。</p><figure class="use-fig" data-use="ust-i-lang" data-only="1"><button class="shot-btn" type="button" data-full="../img/ust-i-lang-zh.webp"><img src="../img/ust-i-lang-zh-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">接受条款。</p><figure class="use-fig" data-use="ust-i-agree" data-only="1"><button class="shot-btn" type="button" data-full="../img/ust-i-agree-zh.webp"><img src="../img/ust-i-agree-zh-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">程序自己找到了游戏（先找 Remastered）—— 检查后点 <b>正确</b>。别的游戏 —— <b>更改</b>。</p><figure class="use-fig" data-use="ust-i-where" data-only="1,2"><button class="shot-btn" type="button" data-full="../img/ust-i-where-zh.webp"><img src="../img/ust-i-where-zh-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">添加歌曲，勾选在哪里播放。每个场景至少要有一首歌。</p><figure class="use-fig" data-use="main" data-only="1,2,3"><button class="shot-btn" type="button" data-full="../img/use-main-zh.webp"><img src="../img/use-main-zh-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">关闭游戏，点 <b>安装到游戏</b>。</p><figure class="use-fig" data-use="main" data-only="6"><button class="shot-btn" type="button" data-full="../img/use-main-zh.webp"><img src="../img/use-main-zh-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">完成 —— 像平常一样启动游戏。在线游戏前 —— <b>恢复原版</b>。</p><figure class="use-fig" data-use="built" data-only="2"><button class="shot-btn" type="button" data-full="../img/use-built-zh.webp"><img src="../img/use-built-zh-m.webp" loading="lazy" alt=""></button></figure></li></ol>
+    <h4 class="inst-e">遇到问题时</h4><ul class="inst-err"><li><b>“无法访问游戏文件夹”</b> —— 游戏在 Program Files 里（EA app）：关闭程序，右键点击 <b>Hot Pursuit Soundtrack.exe</b> → <b>以管理员身份运行</b>。</li><li><b>“游戏正在运行，占用着自己的文件”</b> —— 关闭游戏再点一次。</li><li><b>音乐没变</b> —— 安装时游戏关了吗？选对游戏了吗（2010 / Remastered）？</li><li><b>Steam → 属性 → 已安装文件 → 验证游戏文件的完整性</b> 会恢复原版音乐 —— 再点一次 <b>安装到游戏</b>。</li><li><b>在线游戏前</b> 点 <b>恢复原版</b> —— 程序会修改游戏的音乐文件。</li><li><b>其他问题</b>：日志是 <b>data\log.txt</b>（窗口里的 <b>日志</b> 按钮）。写下你做了什么，把日志末尾贴到 <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">错误报告</a> 里。</li></ul></div>
+  <div class="ipane" id="install-steamos"><ol class="icards"><li class="ic"><p class="ic-t">桌面模式：<b>Steam</b> 键 → <b>Power</b> → <b>Switch to Desktop</b>。桌面模式就是这样。</p><figure class="use-fig" data-use="ust-deck-desk" data-only="0"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img src="../img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">需要浏览器：<b>Discover</b> → Firefox → Install。已经有 Firefox —— 直接打开。</p><figure class="use-fig" data-use="ust-deck-desk" data-only="1,2"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img src="../img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">在本站：<b>下载</b> → <b>Steam Deck</b>。</p><figure class="use-fig" data-use="ust-site-dlg" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-site-dlg-zh.webp"><img src="../img/ust-site-dlg-zh-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t"><b>Dolphin</b> → Downloads → 右键点 zip → <b>Extract</b> → <b>Extract archive here</b>。</p><figure class="use-fig" data-use="ust-deck-desk" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img src="../img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">打开 <b>Hot Pursuit Soundtrack</b> 文件夹，双击 <b>First Launch</b>，选择语言 → “启动”（最多一分钟）。</p></li><li class="ic"><p class="ic-t">接受条款 —— 程序会自己找到游戏。检查后点 <b>正确</b>。</p><figure class="use-fig" data-use="ust-i-where" data-only="1"><button class="shot-btn" type="button" data-full="../img/ust-i-where-zh.webp"><img src="../img/ust-i-where-zh-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">添加歌曲，关闭游戏，点 <b>安装到游戏</b>。</p><figure class="use-fig" data-use="main" data-only="1,2,3,6"><button class="shot-btn" type="button" data-full="../img/use-main-zh.webp"><img src="../img/use-main-zh-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t"><b>Return to Gaming Mode</b> → 像平常一样启动游戏。</p><figure class="use-fig" data-use="ust-deck-desk" data-only="4"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img src="../img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li></ol>
+    <h4 class="inst-e">遇到问题时</h4><ul class="inst-err"><li><b>双击 Hot Pursuit Soundtrack.exe 没反应</b> —— 在 SteamOS 上这是正常的：用 <b>First Launch</b>，之后用应用菜单（<b>游戏</b> → <b>Hot Pursuit Soundtrack</b>）或程序文件夹里的 <b>Launch</b>。</li><li><b>“游戏正在运行，占用着自己的文件”</b> —— 关闭游戏再点一次。</li><li><b>音乐没变</b> —— 安装时游戏关了吗？选对游戏了吗（2010 / Remastered）？</li><li><b>Steam → 属性 → 已安装文件 → 验证游戏文件的完整性</b> 会恢复原版音乐 —— 再点一次 <b>安装到游戏</b>。</li><li><b>在线游戏前</b> 点 <b>恢复原版</b> —— 程序会修改游戏的音乐文件。</li><li><b>其他问题</b>：日志是 <b>data/log.txt</b> 和 <b>data/steamos-start.log</b>。写下你做了什么，把日志末尾贴到 <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">错误报告</a> 里。</li></ul></div>
 </div></section>
 </main>
 
-<footer><div class="wrap foot-grid">
-  <div>
-    <p class="cr-h">我们的系列网站</p>
-    <div class="crs">
-      <a class="cr" href="https://kotovskivan.github.io/NFSOwnMusic/zh/" target="_blank" rel="noopener">
-        <span class="ic own"><svg viewBox="10 6 52 52" aria-hidden="true"><path fill="#0b0c10" d="M24 14v26.5a8 8 0 1 0 5 7.4V24l20-5v16.5a8 8 0 1 0 5 7.4V8z"/></svg></span>
-        <span class="mk"><strong translate="no">NFS <b>Own Music</b></strong><span>NFS 全系列 · 官网 ↗</span></span>
-      </a>
-    </div>
-    <p class="cr-h b2">制作</p>
-    <div class="crs">
-      <a class="cr" href="https://claude.ai" target="_blank" rel="noopener">
-        <span class="ic claude"><svg viewBox="-24 -24 48 48" aria-hidden="true"><g fill="#d97757">
-          <rect x="-1.9" y="-20" width="3.8" height="20" rx="1.9"/><rect x="-1.6" y="-15" width="3.2" height="15" rx="1.6" transform="rotate(29)"/>
-          <rect x="-1.9" y="-18.5" width="3.8" height="18.5" rx="1.9" transform="rotate(61)"/><rect x="-1.6" y="-14" width="3.2" height="14" rx="1.6" transform="rotate(90)"/>
-          <rect x="-1.9" y="-19.5" width="3.8" height="19.5" rx="1.9" transform="rotate(119)"/><rect x="-1.6" y="-15" width="3.2" height="15" rx="1.6" transform="rotate(151)"/>
-          <rect x="-1.9" y="-17.5" width="3.8" height="17.5" rx="1.9" transform="rotate(180)"/><rect x="-1.6" y="-14" width="3.2" height="14" rx="1.6" transform="rotate(209)"/>
-          <rect x="-1.9" y="-19.5" width="3.8" height="19.5" rx="1.9" transform="rotate(241)"/><rect x="-1.6" y="-15" width="3.2" height="15" rx="1.6" transform="rotate(270)"/>
-          <rect x="-1.9" y="-18.5" width="3.8" height="18.5" rx="1.9" transform="rotate(299)"/><rect x="-1.6" y="-14" width="3.2" height="14" rx="1.6" transform="rotate(331)"/>
-          <circle r="4.2"/></g></svg></span>
-        <span class="mk"><strong translate="no">Claude</strong><span>Anthropic 的 AI · claude.ai ↗</span></span>
-      </a>
-      <a class="cr" href="https://steamcommunity.com/id/kitivski/" target="_blank" rel="noopener">
-        <span class="ic cat"><svg viewBox="0 0 48 48" aria-hidden="true">
-          <path fill="#0a0a0a" d="M6 30C6 22 9 17 11 15L10 4l9 7c3-1 7-1 10 0l9-7-1 11c2 2 5 7 5 15 0 9-8 14-18 14S6 39 6 30z"/>
-          <path fill="#ff6fa8" d="M12.3 8.2l.8 5.6 3.6-2.6zM35.7 8.2l-.8 5.6-3.6-2.6z"/>
-          <ellipse cx="17" cy="25.5" rx="4.3" ry="3.4" fill="#ffe600"/><ellipse cx="31" cy="25.5" rx="4.3" ry="3.4" fill="#ffe600"/>
-          <ellipse cx="17" cy="25.5" rx="1.1" ry="3" fill="#0a0a0a"/><ellipse cx="31" cy="25.5" rx="1.1" ry="3" fill="#0a0a0a"/>
-          <circle cx="18.4" cy="24.3" r=".9" fill="#fff"/><circle cx="32.4" cy="24.3" r=".9" fill="#fff"/>
-          <path fill="#ff6fa8" d="M21.8 31.4h4.4L24 34z"/>
-          <path fill="none" stroke="#f4f4f0" stroke-opacity=".6" stroke-width=".9" stroke-linecap="round"
-            d="M24 34q-1.4 2.6-4 1.6M24 34q1.4 2.6 4 1.6M17 32.5l-8.5-1.6M17 34.3l-8.5 1M31 32.5l8.5-1.6M31 34.3l8.5 1"/>
-        </svg></span>
-        <span class="mk"><strong translate="no">Kitivski</strong><span>开发者 · Steam ↗</span></span>
-      </a>
-    </div>
-  </div>
-  <div class="foot-txt">
-    <p class="cr-h">我们参考了</p>
-    <p><a href="https://github.com/NationalSecurityAgency/ghidra" target="_blank" rel="noopener">Ghidra</a>——游戏如何读取音乐；<a href="https://github.com/vgmstream/vgmstream" target="_blank" rel="noopener">vgmstream</a>——EA 音频格式；EA 音频编码器来自 <a href="https://github.com/CadeEvs/FrostyToolsuite" target="_blank" rel="noopener">Frosty Toolsuite</a>。</p>
-    <p><a href="https://kotovskivan.github.io/UnboundSoundtrack/" target="_blank" rel="noopener">Unbound Soundtrack</a> 和 <a href="https://kotovskivan.github.io/HeatSoundtrack/" target="_blank" rel="noopener">Heat Soundtrack</a>——我们为 NFS Unbound 和 Heat 做的程序，Hot Pursuit Soundtrack 由此而来。</p>
-    <p>代码由 AI（Anthropic 的 Claude）协助编写。许可证 —— GNU GPL v3：可以使用、分享、修改 —— 请保留 “Kitivski + Claude” 署名并保持代码开源。</p>
-  </div>
+<footer class="nomf">
+<div class="nomf-in">
+<div class="nomf-cols">
+<div class="nomf-col nomf-unbound"><h3 translate="no">Unbound <span class="nomf-st">Soundtrack</span></h3><ul><li><a href="https://kotovskivan.github.io/UnboundSoundtrack/zh/" target="_blank" rel="noopener">网站</a></li><li><a href="https://github.com/kotovskivan/UnboundSoundtrack/releases/latest/download/UnboundSoundtrack.zip" target="_blank" rel="noopener">下载</a></li><li><a href="https://github.com/kotovskivan/UnboundSoundtrack/releases/download/v1.0.6/UnboundSoundtrack-1.0.6-SteamOS.zip" target="_blank" rel="noopener" translate="no">Steam Deck</a></li><li><a href="https://drive.google.com/drive/folders/1xj2YBqJ-sqB53Azt__dZNrsfP8iMbS_a?usp=sharing" target="_blank" rel="noopener" translate="no">Google Drive</a></li><li><a href="https://github.com/kotovskivan/UnboundSoundtrack" target="_blank" rel="noopener" translate="no">GitHub</a></li><li><a href="https://www.nexusmods.com/needforspeedunbound/mods/671" target="_blank" rel="noopener" translate="no">Nexus Mods</a></li><li><a href="https://nfsmods.xyz/mod/8161" target="_blank" rel="noopener" translate="no">NFSMods</a></li><li><a href="https://www.nfsaddons.com/downloads/unbound/tools/11657/unbound-soundtrack-add-your-own-music.html" target="_blank" rel="noopener" translate="no">NFSAddons</a></li><li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3841854387" target="_blank" rel="noopener">Steam 指南</a></li></ul></div>
+<div class="nomf-col nomf-hp"><h3 translate="no">Hot Pursuit <span class="nomf-st">Soundtrack</span></h3><ul><li><a href="https://kotovskivan.github.io/HotPursuitSoundtrack/zh/" target="_blank" rel="noopener">网站</a></li><li><a href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip" target="_blank" rel="noopener">下载</a></li><li><a href="https://github.com/kotovskivan/HotPursuitSoundtrack/releases/download/v1.0/HotPursuitSoundtrack-1.0-SteamOS.zip" target="_blank" rel="noopener" translate="no">Steam Deck</a></li><li><a href="https://drive.google.com/drive/folders/1s1v5vTKoa0yYAqg7Wx2BgcLDJpnSq7_H?usp=drive_link" target="_blank" rel="noopener" translate="no">Google Drive</a></li><li><a href="https://github.com/kotovskivan/HotPursuitSoundtrack" target="_blank" rel="noopener" translate="no">GitHub</a></li><li><a href="https://www.nexusmods.com/needforspeed3hotpursuitremastered/mods/51" target="_blank" rel="noopener" translate="no">Nexus Mods</a></li><li><a href="https://www.nfsaddons.com/downloads/nfshp2010/tools/11730/hot-pursuit-soundtrack-add-your-own-music-2010-remastered.html" target="_blank" rel="noopener" translate="no">NFSAddons</a></li><li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849740870" target="_blank" rel="noopener">Steam 指南 · Remastered</a></li><li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3849741325" target="_blank" rel="noopener">Steam 指南 · 2010</a></li></ul></div>
+<div class="nomf-col nomf-heat"><h3 translate="no">Heat <span class="nomf-st">Soundtrack</span></h3><ul><li><a href="https://kotovskivan.github.io/HeatSoundtrack/zh/" target="_blank" rel="noopener">网站</a></li><li><a href="https://github.com/kotovskivan/HeatSoundtrack/releases/latest/download/HeatSoundtrack.zip" target="_blank" rel="noopener">下载</a></li><li><a href="https://github.com/kotovskivan/HeatSoundtrack/releases/download/v1.0.1/HeatSoundtrack-1.0.1-SteamOS.zip" target="_blank" rel="noopener" translate="no">Steam Deck</a></li><li><a href="https://drive.google.com/drive/folders/1sasgAa-bdl1MwqELdWtK0XwmWAlZoQRO?usp=sharing" target="_blank" rel="noopener" translate="no">Google Drive</a></li><li><a href="https://github.com/kotovskivan/HeatSoundtrack" target="_blank" rel="noopener" translate="no">GitHub</a></li><li><a href="https://www.nexusmods.com/needforspeedheat/mods/821" target="_blank" rel="noopener" translate="no">Nexus Mods</a></li><li><a href="https://nfsmods.xyz/mod/8202" target="_blank" rel="noopener" translate="no">NFSMods</a></li><li><a href="https://www.nfsaddons.com/downloads/heat/tools/11683/heat-soundtrack-add-your-own-music.html" target="_blank" rel="noopener" translate="no">NFSAddons</a></li><li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3843303006" target="_blank" rel="noopener">Steam 指南</a></li></ul></div>
+<div class="nomf-col "><h3>关注我们</h3><ul><li><a href="https://www.youtube.com/@kitivski" target="_blank" rel="noopener" translate="no">YouTube</a></li><li><a href="https://www.twitch.tv/ivan_kotovski" target="_blank" rel="noopener" translate="no">Twitch</a></li><li><a href="https://steamcommunity.com/id/kitivski/" target="_blank" rel="noopener">Steam 个人资料</a></li><li><a href="https://github.com/kotovskivan" target="_blank" rel="noopener" translate="no">GitHub</a></li></ul></div>
+<div class="nomf-col "><h3>项目</h3><ul><li><a href="https://kotovskivan.github.io/NFSOwnMusic/zh/" translate="no">NFS Own Music</a></li><li><a href="https://kotovskivan.github.io/NFSOwnMusic/zh/#games">整个系列</a></li><li><a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">报告错误</a></li><li><a href="https://github.com/kotovskivan/NFSOwnMusic" target="_blank" rel="noopener" translate="no">GitHub · NFS Own Music</a></li><li><a href="https://claude.ai" target="_blank" rel="noopener" translate="no">Claude</a></li></ul></div>
 </div>
-<div class="wrap"><p class="legal">粉丝项目，与 Electronic Arts、Criterion Games 或 Stellar Entertainment 无关。Need for Speed 和 Hot Pursuit 是 Electronic Arts Inc. 的商标。首屏视频来自游戏片头。</p></div></footer>
+<div class="nomf-base"><p>粉丝项目，与 Electronic Arts、Criterion Games 或 Stellar Entertainment 无关。Need for Speed 和 Hot Pursuit 是 Electronic Arts Inc. 的商标。首屏视频来自游戏片头。</p><p><span translate="no">Kitivski + Claude</span> · 翻译由 AI（Claude）完成</p></div>
+<p class="nomf-mark" aria-hidden="true" translate="no">NFS Own Music</p>
+</div>
+</footer>
 
 <script>
 (function () {
@@ -551,6 +559,34 @@ footer p{margin:0 0 6px}
   dl.querySelector(".dl-x").addEventListener("click", function () { dl.close(); });
   dl.addEventListener("click", function (e) { if (e.target === dl) dl.close(); });
   dl.querySelectorAll(".dl-pick a").forEach(function (a) { a.addEventListener("click", function () { dl.close(); }); });
+})();
+</script>
+<dialog id="lb"><button type="button" aria-label="✕">✕</button><img alt=""></dialog>
+<script>
+(function () {
+  var lb = document.getElementById("lb"), im = lb.querySelector("img");
+  document.querySelectorAll(".shot-btn").forEach(function (b) { b.addEventListener("click", function () {
+    if (!lb.showModal) { window.open(b.getAttribute("data-full"), "_blank"); return; } im.src = b.getAttribute("data-full"); lb.showModal(); }); });
+  lb.querySelector("button").addEventListener("click", function () { lb.close(); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+  var sec = document.getElementById("use");
+  if (sec && window.fetch) fetch(sec.getAttribute("data-marks")).then(function (r) { return r.json(); }).then(function (M) {
+    var L = sec.getAttribute("data-l");
+    document.querySelectorAll(".use-fig").forEach(function (fig) {
+      var f = M[fig.getAttribute("data-use")] || {}, list = f[L] || f["*"] || [];
+      var only = (fig.getAttribute("data-only") || "").split(",").filter(Boolean);
+      list.forEach(function (m) { if (only.length && only.indexOf(String(m[0])) < 0) return;
+        var s = document.createElement("span"); s.className = "mk"; s.textContent = only.length === 1 ? "" : (only.length ? only.indexOf(String(m[0])) + 1 : m[0]);
+        s.style.left = m[1] + "%"; s.style.top = m[2] + "%"; s.setAttribute("aria-hidden", "true"); fig.appendChild(s); });
+    });
+  }).catch(function () {});
+  var tabs = document.querySelectorAll(".itab"); if (!tabs.length) return;
+  document.documentElement.classList.add("js");
+  function show(id) { tabs.forEach(function (t) { t.classList.toggle("on", t.getAttribute("data-t") === id); });
+    document.querySelectorAll(".ipane").forEach(function (p) { p.classList.toggle("on", p.id === id); }); }
+  tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.getAttribute("data-t")); }); });
+  function fromHash() { var h = location.hash.slice(1); if (h === "install-windows" || h === "install-steamos") show(h); }
+  show("install-windows"); fromHash(); window.addEventListener("hashchange", fromHash);
 })();
 </script>
 </body>
