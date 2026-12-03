@@ -103,3 +103,8 @@ pe3 = **Musiikki ei muuttunut** — oliko peli suljettu asennuksen aikana? Onko 
 pe4 = **Steam → Ominaisuudet → Tiedostot → Tarkista pelitiedostojen eheys** palauttaa alkuperäisen musiikin — paina taas **Asenna peliin**.
 pe5 = **Ennen verkkopelaamista** paina **Palauta alkuperäinen** — ohjelma muuttaa pelin musiikkitiedostoja.
 dlSteamos = zip SteamOSille
+
+# 03.12: ссылки GitHub в шапке (nfs-own-music/github-shapka, Claude)
+ghCode = Koodi
+ghCodeT = Projektin koodi GitHubissa
+ghMeT = Tekijä GitHubissa — kotovskivan

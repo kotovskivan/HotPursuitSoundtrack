@@ -103,3 +103,8 @@ pe3 = **音乐没变** —— 安装时游戏关了吗？选对游戏了吗（20
 pe4 = **Steam → 属性 → 已安装文件 → 验证游戏文件的完整性** 会恢复原版音乐 —— 再点一次 **安装到游戏**。
 pe5 = **在线游戏前** 点 **恢复原版** —— 程序会修改游戏的音乐文件。
 dlSteamos = SteamOS 版 zip
+
+# 03.12: ссылки GitHub в шапке (nfs-own-music/github-shapka, Claude)
+ghCode = 源码
+ghCodeT = GitHub 上的项目源码
+ghMeT = GitHub 上的作者 — kotovskivan

@@ -103,3 +103,8 @@ pe3 = **音楽が変わらない** — インストール中にゲームは閉�
 pe4 = **Steam → プロパティ → インストール済みファイル → ゲームファイルの整合性を確認** で元の音楽に戻ります — もう一度 **ゲームにインストール** を押す。
 pe5 = **オンラインで遊ぶ前に** **オリジナルに戻す** を押す — プログラムはゲームの音楽ファイルを書き換えます。
 dlSteamos = SteamOS 版 zip
+
+# 03.12: ссылки GitHub в шапке (nfs-own-music/github-shapka, Claude)
+ghCode = コード
+ghCodeT = GitHub のプロジェクトコード
+ghMeT = GitHub の作者 — kotovskivan

@@ -103,3 +103,8 @@ pe3 = **음악이 안 바뀜** — 설치하는 동안 게임이 꺼져 있었�
 pe4 = **Steam → 속성 → 설치된 파일 → 게임 파일 무결성 검사**는 원래 음악을 되돌립니다 — 다시 **게임에 설치**을 누르세요.
 pe5 = **온라인으로 하기 전에** **원본 복원**를 누르세요 — 프로그램이 게임의 음악 파일을 바꿉니다.
 dlSteamos = SteamOS용 zip
+
+# 03.12: ссылки GitHub в шапке (nfs-own-music/github-shapka, Claude)
+ghCode = 코드
+ghCodeT = GitHub의 프로젝트 코드
+ghMeT = GitHub의 제작자 — kotovskivan

@@ -103,3 +103,8 @@ pe3 = **Müzik değişmedi** — kurulum sırasında oyun kapalı mıydı? Doğr
 pe4 = **Steam → Özellikler → Yüklü Dosyalar → Oyun dosyalarının bütünlüğünü doğrula** orijinal müziği geri getirir — tekrar **Oyuna kur**'a bas.
 pe5 = **Çevrim içi oynamadan önce** **Orijinali geri yükle**'a bas — program oyunun müzik dosyalarını değiştirir.
 dlSteamos = SteamOS için zip
+
+# 03.12: ссылки GitHub в шапке (nfs-own-music/github-shapka, Claude)
+ghCode = Kod
+ghCodeT = Projenin GitHub'daki kodu
+ghMeT = GitHub'da yazar — kotovskivan

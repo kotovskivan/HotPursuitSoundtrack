@@ -103,3 +103,8 @@ pe3 = **A música não mudou** — o jogo estava fechado durante a instalação?
 pe4 = **Steam → Propriedades → Arquivos instalados → Verificar integridade dos arquivos** traz a música original de volta — aperte **Instalar no jogo** de novo.
 pe5 = **Antes de jogar online** aperte **Restaurar original** — o programa muda os arquivos de música do jogo.
 dlSteamos = zip para SteamOS
+
+# 03.12: ссылки GitHub в шапке (nfs-own-music/github-shapka, Claude)
+ghCode = Código
+ghCodeT = Código do projeto no GitHub
+ghMeT = Autor no GitHub — kotovskivan
