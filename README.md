@@ -14,7 +14,7 @@ Free fan-made tool by **Kitivski + Claude** (Claude — AI by Anthropic). Not af
 - No Frosty, no mod manager. **Online — at your own risk:** press Restore original before playing online.
 
 **Download:** [**HotPursuitSoundtrack.zip** (latest)](https://github.com/kotovskivan/HotPursuitSoundtrack/releases/latest/download/HotPursuitSoundtrack.zip) ·
-**Website:** https://kotovskivan.github.io/HotPursuitSoundtrack/ (14 languages) ·
+**Website:** [UA](https://kotovskivan.github.io/HotPursuitSoundtrack/) · [EN](https://kotovskivan.github.io/HotPursuitSoundtrack/en/) · [DE](https://kotovskivan.github.io/HotPursuitSoundtrack/de/) · [ES](https://kotovskivan.github.io/HotPursuitSoundtrack/es/) · [FR](https://kotovskivan.github.io/HotPursuitSoundtrack/fr/) · [IT](https://kotovskivan.github.io/HotPursuitSoundtrack/it/) · [PL](https://kotovskivan.github.io/HotPursuitSoundtrack/pl/) · [PT](https://kotovskivan.github.io/HotPursuitSoundtrack/pt/) · [TR](https://kotovskivan.github.io/HotPursuitSoundtrack/tr/) · [RU](https://kotovskivan.github.io/HotPursuitSoundtrack/ru/) · [ZH](https://kotovskivan.github.io/HotPursuitSoundtrack/zh/) · [JA](https://kotovskivan.github.io/HotPursuitSoundtrack/ja/) · [KO](https://kotovskivan.github.io/HotPursuitSoundtrack/ko/) · [FI](https://kotovskivan.github.io/HotPursuitSoundtrack/fi/) ·
 **All Need for Speed games:** [NFS Own Music](https://kotovskivan.github.io/NFSOwnMusic/) ·
 **Also:** [Unbound Soundtrack](https://github.com/kotovskivan/UnboundSoundtrack) · [Heat Soundtrack](https://github.com/kotovskivan/HeatSoundtrack)
 
