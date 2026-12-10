@@ -40,8 +40,13 @@ engine (not Frostbite), so the program reads and writes the game files itself (`
 ```
 build.cmd "<folder with the EA encoder files>"
 ```
-The encoder (`Tool.exe`, `eaxmaenc.dll`, `libatrac9.dll`, `libmp3lame.dll`, `msvcr120.dll`) comes from the Sound Editor plugin of Frosty Editor
-([HarGabt's Frosty Toolsuite](https://github.com/HarGabt/FrostyToolsuite)). yt-dlp: put the official `yt-dlp.exe` into `out\Hot Pursuit Soundtrack\app\`.
+The encoder (`Tool.exe`, `libmp3lame.dll`) comes from the Sound Editor plugin of Frosty Editor
+([HarGabt's Frosty Toolsuite](https://github.com/HarGabt/FrostyToolsuite)). 
+- `libatrac9.dll` is our own empty stub (`stub\`, GPL v3, no Sony code): `Tool.exe` does not start without a file of this name,
+  but does not use it for EALayer3. `build.cmd` builds it if `gcc` is on PATH (for example
+  [w64devkit](https://github.com/skeeto/w64devkit)), otherwise copy it from the release zip.
+
+yt-dlp: put the official `yt-dlp.exe` into `out\Hot Pursuit Soundtrack\app\`.
 
 ## Credits
 

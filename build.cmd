@@ -6,7 +6,7 @@ rem Result: out\Hot Pursuit Soundtrack\  (same layout as the release zip)
 
 set "ENC=%~1"
 if "%ENC%"=="" (
-  echo Usage: build.cmd "path\to\encoder files"   ^(Tool.exe, eaxmaenc.dll, libatrac9.dll, libmp3lame.dll, msvcr120.dll^)
+  echo Usage: build.cmd "path\to\encoder files"   ^(Tool.exe, libmp3lame.dll^)
   exit /b 1
 )
 if not exist "%ENC%\Tool.exe" (
@@ -29,8 +29,19 @@ rem (BitDefender family) flag the exe as a false positive. The file is renamed a
 if errorlevel 1 exit /b 1
 move /y "%OUT%\HotPursuitSoundtrack.exe" "%OUT%\Hot Pursuit Soundtrack.exe" >nul
 
-for %%f in (Tool.exe eaxmaenc.dll libatrac9.dll libmp3lame.dll msvcr120.dll) do copy /y "%ENC%\%%f" "%OUT%\app\encoder\" >nul
-copy /y "%WINDIR%\System32\vcruntime140.dll" "%OUT%\app\encoder\" >nul
+for %%f in (Tool.exe libmp3lame.dll) do copy /y "%ENC%\%%f" "%OUT%\app\encoder\" >nul
+rem libatrac9.dll: our own empty stub (stub\, no Sony code). Do not take the file of this name from the Frosty plugin.
+where gcc >nul 2>nul
+if errorlevel 1 goto nogcc
+pushd "%HERE%stub"
+windres libatrac9.rc -O coff -o version.o
+gcc -shared -Os -s -nostdlib -e DllMain -Wl,--no-insert-timestamp -o "%OUT%\app\encoder\libatrac9.dll" libatrac9.c libatrac9.def version.o
+del version.o
+popd
+goto stubdone
+:nogcc
+echo libatrac9.dll: gcc is not on PATH - copy app\encoder\libatrac9.dll from the release zip
+:stubdone
 xcopy /e /i /y /q "%HERE%web" "%OUT%\app\web" >nul
 xcopy /e /i /y /q "%HERE%docs" "%OUT%" >nul
 echo Built: %OUT%
