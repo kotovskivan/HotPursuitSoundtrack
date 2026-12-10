@@ -33,7 +33,7 @@ guide_2010 = https://steamcommunity.com/sharedfiles/filedetails/?id=3849741325
 #   nfsmods = https://nfsmods.xyz/mod/8254
 nfsmods =
 nfsaddons = https://www.nfsaddons.com/downloads/nfshp2010/tools/11730/hot-pursuit-soundtrack-add-your-own-music-2010-remastered.html
-nexus = BUSTED
+nexus = https://www.nexusmods.com/needforspeed3hotpursuitremastered/mods/51
 
 # --- адрес сайта (SEO: canonical, hreflang, sitemap, картинка в превью ссылки) ---
 base_url = https://kotovskivan.github.io/HotPursuitSoundtrack/

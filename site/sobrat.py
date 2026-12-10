@@ -239,7 +239,7 @@ def main():
                  ("nfsaddons", "NFSAddons", "nfsaddons.com"), ("nexus", "Nexus Mods", "nexusmods.com")]
         tiles_src = tiles
         busted_card = '<div class="btn busted" role="img" aria-label="BUSTED: Nexus Mods link seized"><i class="busted-staple left" aria-hidden="true"></i><span class="busted-top" translate="no">BUSTED</span><span class="busted-mid" translate="no">NEXUS MODS</span><span class="busted-bottom" translate="no">LINK SEIZED</span><i class="busted-staple right" aria-hidden="true"></i></div>'
-        tiles = [busted_card if k == "nexus" else f'<a class="btn" href="{esc(cfg[k])}" target="_blank" rel="noopener"><span>{n}</span><small>{s}</small></a>'
+        tiles = [busted_card if k == "nexus" and cfg[k] == "BUSTED" else f'<a class="btn" href="{esc(cfg[k])}" target="_blank" rel="noopener"><span>{n}</span><small>{s}</small></a>'
                  for k, n, s in tiles if cfg.get(k)]
         more = f'<div class="cta-more">{"".join(tiles)}</div>' if tiles else ""
         # 02.12 (Ваня: «поправить кнопки»): все кнопки шапки — одна сетка 2 колонки, порядок как на хабе:
