@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {{!head}}
-<link rel="icon" href="{{!rel}}favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="{{!rel}}favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="{{!rel}}favicon-192.png">
-<link rel="apple-touch-icon" href="{{!rel}}apple-touch-icon.png">
+<link rel="icon" href="{{!rel}}favicon.ico?v=2" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="{{!rel}}favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="64x64" href="{{!rel}}favicon-64.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="{{!rel}}favicon-192.png?v=2">
+<link rel="icon" type="image/png" sizes="512x512" href="{{!rel}}favicon-512.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="{{!rel}}apple-touch-icon.png?v=2">
+<link rel="manifest" href="{{!rel}}site.webmanifest">
 <meta name="theme-color" content="#07080b">
 <style>
-/* 21.11.2026 — сайт Hot Pursuit Soundtrack (NFS Hot Pursuit 2010 + Remastered), до выпуска — «Скоро».
+/* 21.11.2026 — сайт Hot Pursuit Soundtrack (NFS Hot Pursuit 2010 + Remastered), выпущен 02.12.2026.
    Стиль — из файлов игры (UI\MOVIES 2010, UI\FONTS Remastered): черный фон, косые плашки и тонкие белые линии (экраны загрузки),
    красный — гонщики, синий — полиция (мигалка), жирный курсив капсом. Шрифт игры — DIN; Bahnschrift в Windows — тоже DIN.
    Фон первого экрана — куски заставки 2010 (UI\MOVIES\735005.VP6), без логотипов и надписей. */
@@ -35,7 +38,7 @@ a{color:var(--cyan)}
 .top{position:sticky;top:0;z-index:5;background:rgba(7,8,11,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:26px;height:58px}
 /* 03.12 (Ваня: «и тут обнови тоже») — лого шапки = лого hero / хаба: logo-hp.svg + косая плашка SOUNDTRACK; доли ширины (cqw), как .hlogo */
-.logo{position:relative;display:block;flex:none;width:210px;container-type:inline-size;padding-bottom:12px;text-decoration:none;color:var(--paper);line-height:0}
+.logo{position:relative;top:1.5px;display:block;flex:none;width:210px;container-type:inline-size;padding-bottom:12px;text-decoration:none;color:var(--paper);line-height:0}
 .logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
 .logo .plate{position:absolute;right:24%;top:8.5cqw;background:#fff;color:#000;font:normal 4.2cqw/1 Bahnschrift,"DIN Alternate","Arial Narrow",sans-serif;
   font-variation-settings:"wdth" 100,"wght" 350;letter-spacing:.42em;padding:.9cqw 1.4cqw .9cqw 3cqw;transform:skewX(-26deg);white-space:nowrap}
@@ -102,8 +105,14 @@ h1{margin:0;line-height:.86}
 .cta-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px 16px;max-width:520px;margin:14px 0 0 8px}
 .cta-more .btn{text-align:center;align-items:center}
 .cta-more .btn:last-child:nth-child(odd){grid-column:1/-1}
-/* 02.12 (Ваня: «поправить кнопки»): одна сетка 2 колонки, главная — цветом, без сдвинутой тени */
-.cta-grid{margin-top:22px}.cta-grid .btn.main::before{box-shadow:none}.cta-grid .btn.main:hover::before{box-shadow:none} /* 02.12: у HP 5 плиток (два гайда) — последняя на всю ширину */
+/* Главная кнопка сохраняет штатную красную тень HP; вторичные ссылки компактнее, последняя строка остается на всю ширину. */
+.cta-grid{margin-top:14px;grid-auto-rows:auto}
+.cta-grid .btn:not(.main){padding:8px 12px;font-size:12px;line-height:1.1}
+.cta-grid .btn:not(.main) small{font-size:11px}
+/* 10.12 (Ваня): «Завантажити» на всю ширину, Steam Deck - вниз, в клетку рядом с гайдом Steam */
+.cta-grid .btn[data-dl]{grid-column:1/-1}
+.cta-grid .btn[href$="SteamOS.zip"]{order:1}
+.cta-grid .btn:last-child:nth-child(odd){grid-column:auto}
 
 /* бегущие строки: «мигалка» и оранжевая NFS Own Music, наклон в разные стороны */
 .ticker{display:block;width:110vw;margin-left:-5vw;overflow:hidden;white-space:nowrap;transform:rotate(-1.2deg);padding:9px 0;position:relative;z-index:1;
@@ -201,11 +210,26 @@ ul.inst-err li{background:var(--plate);border:1px solid var(--line);padding:12px
 .use-fig .shot-btn:hover img{border-color:var(--cyan)}
 .use-fig .mk{position:absolute;z-index:2;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--cyan);color:#06101f;
   font:normal 800 15px/30px Bahnschrift,"Segoe UI",sans-serif;text-align:center;box-shadow:0 0 0 3px #06101f,0 3px 12px rgba(0,0,0,.7);pointer-events:none}
+.use-fig .mk-label{transform:translate(-50%,-165%)}
+.use-fig .mk-label.mk-below{transform:translate(-50%,125%)}
+.use-fig[data-use="ust-site-dlg"] .mk-label{transform:translate(-50%,-50%)}
+.use-fig .mk.mk-rect:empty{aspect-ratio:auto;border-width:0;border-radius:6px}   /* 10.12: рамка по кнопке, размер - из use-marks */
 .use-fig .mk:empty{width:26px;height:26px;border:3px solid #06101f;box-shadow:0 0 0 3px var(--cyan),0 3px 12px rgba(0,0,0,.7);background:transparent}
+.use-fig[data-use="ust-site-dlg"] .mk:empty{width:38%;height:auto;aspect-ratio:8;border-radius:4px}
+.use-fig[data-use="ust-ss"] .mk:empty, .use-fig[data-use="ust-ss-run"] .mk:empty{width:16%;height:auto;aspect-ratio:4.8;border-radius:999px}
+.use-fig[data-use="ust-i-where"] .mk:empty{width:27%;height:auto;aspect-ratio:10;border-radius:4px}
+.use-fig[data-use="built"] .mk:empty{width:12%;height:auto;aspect-ratio:2.75;border-radius:4px}
+@media (max-width:600px){
+  /* 10.12: на телефоне кружок клика меньше и тоньше - не перечеркивает текст кнопок */
+  .use-fig .mk:empty{width:18px;height:18px;border-width:1px;box-shadow:0 0 0 2px var(--cyan),0 1px 6px rgba(0,0,0,.7)}
+  .use-fig[data-use="ust-ss"] .mk:empty,.use-fig[data-use="ust-ss-run"] .mk:empty{width:21%;height:auto;aspect-ratio:3.8;border-width:0;box-shadow:0 0 0 1.5px var(--ss,var(--cyan))}
+}
 @media (max-width:600px){.use-fig .mk{width:16px;height:16px;font-size:10px;line-height:16px;box-shadow:0 0 0 2px #06101f,0 2px 6px rgba(0,0,0,.7)}}
-.use-list{list-style:none;margin:0;padding:0;counter-reset:u;max-width:1100px;columns:2 380px;column-gap:40px}
-.use-list li{counter-increment:u;position:relative;padding:0 0 14px 42px;color:#d5dae4;break-inside:avoid}
-.use-list li::before{content:counter(u);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--cyan);color:#06101f;font:normal 800 15px/28px Bahnschrift,sans-serif;text-align:center}
+.use-list { list-style:none; margin:0; padding:0; max-width:1100px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 22px; }
+.use-list li { display:flex; align-items:flex-start; gap:12px; min-width:0; padding:0; color:var(--soft, #d5dae4); }
+.use-num { flex:0 0 30px; width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; background:var(--acid, var(--day, var(--cyan))); color:var(--ink, #111); font:800 15px/1 var(--font, Bahnschrift, sans-serif); text-align:center; }
+.use-copy { min-width:0; }
+
 .itabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
 .itab{padding:12px 20px;border:1px solid var(--line);background:var(--plate);color:var(--paper);font:italic 800 16px/1 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;cursor:pointer}
 .itab:hover{border-color:var(--cyan)}.itab.on{background:var(--cyan);border-color:var(--cyan);color:#06101f}
@@ -215,8 +239,9 @@ ul.inst-err li{background:var(--plate);border:1px solid var(--line);padding:12px
 .ic{counter-increment:ic;position:relative;border:1px solid var(--line);background:var(--plate);padding:16px 16px 14px;border-radius:4px;box-shadow:0 10px 28px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:12px}
 .ic-t{margin:0;padding-left:44px;min-height:28px;color:var(--paper);font-size:16px;line-height:1.45}
 .ic-t::before{content:counter(ic,decimal-leading-zero);position:absolute;left:16px;top:15px;min-width:32px;height:26px;padding:0 4px;background:var(--red);color:#fff;font:italic 800 15px/26px Bahnschrift,sans-serif;text-align:center;transform:skewX(-8deg)}
-.ic .use-fig{width:fit-content;max-width:100%;margin:auto auto 0}
+.ic .use-fig{width:fit-content;max-width:100%;margin:0 auto}
 .ic .use-fig img{border-radius:3px;width:auto;max-width:100%;height:auto}
+@media (min-width:900px){.ic:has(> .use-fig[data-use="ust-ss"]){grid-row:span 2}} /* 10.12: два кадра SmartScreen - карточка на два ряда, соседние шаги без дыр */
 dialog#lb{padding:0;border:1px solid var(--cyan);background:#000;max-width:min(96vw,1600px);max-height:94vh}
 dialog#lb::backdrop{background:rgba(0,0,0,.86)}
 dialog#lb img{display:block;max-width:100%;max-height:92vh;width:auto}
@@ -296,8 +321,31 @@ footer p{margin:0 0 6px}
 .hshot{margin:0;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,34,66,.16),0 0 60px rgba(31,111,255,.16)}
 .hshot img{display:block;width:100%;height:auto}
 @media (max-width:900px){.hero-in{grid-template-columns:1fr;gap:36px}.hero-txt{width:100%}.hshot{width:100%;max-width:640px;margin:0 auto}}
+
+/* BUSTED card: paper texture and separate game-style labels; no external art or link. */
+.busted{position:relative;isolation:isolate;overflow:visible;display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:center;text-align:center;padding:3px 10px!important;gap:2px!important;min-height:54px;color:#111!important;font-style:normal!important;letter-spacing:0!important;line-height:1!important;transform:rotate(-1.2deg);cursor:default;user-select:none;}
+.busted::before{content:"";position:absolute;inset:4px 2px;z-index:-1;border:1px solid #555;background:radial-gradient(ellipse at 20% 24%,rgba(255,255,255,.85) 0 4%,transparent 26%),radial-gradient(ellipse at 84% 76%,rgba(70,68,62,.12),transparent 38%),repeating-linear-gradient(164deg,rgba(70,68,62,.08) 0 1px,transparent 1px 6px),linear-gradient(145deg,#f1efe8,#d8d6ce 62%,#eeeae1);box-shadow:4px 4px 0 rgba(0,0,0,.82);transform:skewX(-2deg) rotate(.4deg);}
+.busted-top,.busted-bottom{display:block;width:100%;padding:2px 4px;background:#101010;color:#f7f6f1;font:800 11px/1 Bahnschrift,"Arial Narrow",sans-serif;letter-spacing:.16em;text-transform:uppercase;}
+.busted-mid{display:block;color:#111;font:900 13px/1.05 Bahnschrift,"Arial Narrow",sans-serif;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;}
+.busted-staple{position:absolute;z-index:2;top:1px;width:8px;height:5px;border:1px solid #444;border-bottom:0;box-shadow:0 1px 1px rgba(0,0,0,.3);}
+.busted-staple.left{left:7px}.busted-staple.right{right:7px}
+@media(max-width:560px){.busted{padding:3px 7px!important;gap:2px!important;min-height:52px}.busted-mid{font-size:11px}.busted-top,.busted-bottom{font-size:11px}}
+
+
+/* Equal, prominent feature labels keep the HP red/blue identity and readable body copy. */
+.feats{align-items:stretch;counter-reset:hp-feature}
+.feats article{counter-increment:hp-feature;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-width:0;min-height:218px;padding:20px 20px 22px;border-left:3px solid var(--c);background:radial-gradient(ellipse at 88% 0,rgba(31,111,255,.11),transparent 48%),var(--plate)}
+.feats article::before{content:counter(hp-feature,decimal-leading-zero);position:absolute;z-index:-1;right:10px;bottom:-12px;color:rgba(255,255,255,.1);font:italic 900 clamp(66px,6vw,94px)/1 Bahnschrift,"Arial Narrow",sans-serif;letter-spacing:-.04em;pointer-events:none}
+.feats h3{display:flex;align-items:center;width:100%;height:48px;flex:none;margin:0 0 16px;padding:7px 12px;color:#fff;font:italic 800 clamp(20px,1.25vw,21px)/1.08 Bahnschrift,"Arial Narrow",sans-serif;letter-spacing:.07em;text-transform:uppercase;background:linear-gradient(100deg,var(--red),#a21bc9 52%,var(--blue));box-shadow:0 0 17px rgba(31,111,255,.2),3px 3px 0 rgba(0,0,0,.55)}
+.feats article:nth-child(even) h3{background:linear-gradient(100deg,var(--blue),#8a2fe0 52%,var(--red2))}
+.feats p{position:relative;margin:0;color:#eef0f7;font-size:16px;line-height:1.55}
+.use-h{margin:0 0 18px;font-size:clamp(23px,2vw,27px);font-weight:800;line-height:1.15}
+@media(max-width:900px){.feats article{min-height:0}}
+
+.use-fig .mk.mk-rect:empty{border-width:0;aspect-ratio:auto}
 </style>
 <link rel="stylesheet" href="{{!rel}}podval.css">
+<link rel="stylesheet" href="{{!rel}}komiks.css"><!-- 04.12 раздел 02 попапом-комиксом (komiks.js) -->
 </head>
 <body>
 <div class="suggest" id="suggest" hidden><a id="suggest-a" href="./"></a><button type="button" id="suggest-x" aria-label="×">×</button></div>
@@ -346,7 +394,7 @@ footer p{margin:0 0 6px}
       <img src="{{!rel}}img/hub-heat.jpg" alt="Need for Speed Heat" width="1200" height="600" loading="lazy">
       <span class="st">{{hubReady}}</span><span class="hubx-meta"><b translate="no">Heat</b><small>2019</small></span>
     </a>
-    <a class="hubx-card wide {{!hp_st}}" href="{{!home}}"><!-- своя карточка — наверх страницы; ПРИ ВЫПУСКЕ сама станет «Готово» (released = yes) -->
+    <a class="hubx-card wide {{!hp_st}}" href="{{!home}}"><!-- своя карточка — наверх страницы -->
       <img src="{{!rel}}img/hub-hp.jpg" alt="Need for Speed Hot Pursuit" width="1200" height="600" loading="lazy">
       <span class="st">{{!hp_st_txt}}</span><span class="hubx-meta"><b translate="no">Hot Pursuit</b><small>2010 · Remastered 2020</small></span>
     </a>
@@ -369,9 +417,9 @@ footer p{margin:0 0 6px}
 <section class="sec" id="use" data-l="{{!code}}" data-marks="{{!rel}}img/use-marks.json"><div class="wrap">
   <h2><span class="n">02</span>{{hUse}}</h2>
 <div class="use">
-  <div class="use-step"><h3 class="use-h">{{uMainH}}</h3><figure class="use-fig" data-use="main"><button class="shot-btn" type="button" data-full="{{!rel}}img/use-main-{{!code}}.webp"><img src="{{!rel}}img/use-main-{{!code}}-m.webp" srcset="{{!rel}}img/use-main-{{!code}}-m.webp 1440w, {{!rel}}img/use-main-{{!code}}.webp 2880w" sizes="(min-width: 1180px) 1100px, 100vw" width="1440" height="900" loading="lazy" alt="{{uMainH|attr}}"></button></figure><ol class="use-list"><li>{{uM1}}</li><li>{{uM2}}</li><li>{{uM3}}</li><li>{{uM4}}</li><li>{{uM5}}</li><li>{{uM6}}</li><li>{{uM7}}</li></ol></div>
-  <div class="use-step"><h3 class="use-h">{{uPanelH}}</h3><figure class="use-fig" data-use="panel"><button class="shot-btn" type="button" data-full="{{!rel}}img/use-panel-{{!code}}.webp"><img src="{{!rel}}img/use-panel-{{!code}}-m.webp" srcset="{{!rel}}img/use-panel-{{!code}}-m.webp 1440w, {{!rel}}img/use-panel-{{!code}}.webp 2880w" sizes="(min-width: 1180px) 1100px, 100vw" width="1440" height="900" loading="lazy" alt="{{uPanelH|attr}}"></button></figure><ol class="use-list"><li>{{uP1}}</li><li>{{uP2}}</li><li>{{uP3}}</li><li>{{uP4}}</li><li>{{uP5}}</li></ol></div>
-  <div class="use-step"><h3 class="use-h">{{uBuiltH}}</h3><figure class="use-fig" data-use="built"><button class="shot-btn" type="button" data-full="{{!rel}}img/use-built-{{!code}}.webp"><img src="{{!rel}}img/use-built-{{!code}}-m.webp" srcset="{{!rel}}img/use-built-{{!code}}-m.webp 1440w, {{!rel}}img/use-built-{{!code}}.webp 2880w" sizes="(min-width: 1180px) 1100px, 100vw" width="1440" height="900" loading="lazy" alt="{{uBuiltH|attr}}"></button></figure><ol class="use-list"><li>{{uB1}}</li><li>{{uB2}}</li></ol></div>
+  <div class="use-step"><h3 class="use-h">{{uMainH}}</h3><figure class="use-fig" data-use="main"><button class="shot-btn" type="button" data-full="{{!rel}}img/use-main-{{!code}}.webp"><img src="{{!rel}}img/use-main-{{!code}}-m.webp" srcset="{{!rel}}img/use-main-{{!code}}-m.webp 1440w, {{!rel}}img/use-main-{{!code}}.webp 2880w" sizes="(min-width: 1180px) 1100px, 100vw" width="1440" height="900" loading="lazy" alt="{{uMainH|attr}}"></button></figure><ol class="use-list"><li><span class="use-num">1</span><span class="use-copy">{{uM1}}</span></li><li><span class="use-num">2</span><span class="use-copy">{{uM2}}</span></li><li><span class="use-num">3</span><span class="use-copy">{{uM3}}</span></li><li><span class="use-num">4</span><span class="use-copy">{{uM4}}</span></li><li><span class="use-num">5</span><span class="use-copy">{{uM5}}</span></li><li><span class="use-num">6</span><span class="use-copy">{{uM6}}</span></li><li><span class="use-num">7</span><span class="use-copy">{{uM7}}</span></li></ol></div>
+  <div class="use-step"><h3 class="use-h">{{uPanelH}}</h3><figure class="use-fig" data-use="panel"><button class="shot-btn" type="button" data-full="{{!rel}}img/use-panel-{{!code}}.webp"><img src="{{!rel}}img/use-panel-{{!code}}-m.webp" srcset="{{!rel}}img/use-panel-{{!code}}-m.webp 1440w, {{!rel}}img/use-panel-{{!code}}.webp 2880w" sizes="(min-width: 1180px) 1100px, 100vw" width="1440" height="900" loading="lazy" alt="{{uPanelH|attr}}"></button></figure><ol class="use-list"><li><span class="use-num">1</span><span class="use-copy">{{uP1}}</span></li><li><span class="use-num">2</span><span class="use-copy">{{uP2}}</span></li><li><span class="use-num">3</span><span class="use-copy">{{uP3}}</span></li><li><span class="use-num">4</span><span class="use-copy">{{uP4}}</span></li><li><span class="use-num">5</span><span class="use-copy">{{uP5}}</span></li></ol></div>
+  <div class="use-step"><h3 class="use-h">{{uBuiltH}}</h3><figure class="use-fig" data-use="built"><button class="shot-btn" type="button" data-full="{{!rel}}img/use-built-{{!code}}.webp"><img src="{{!rel}}img/use-built-{{!code}}-m.webp" srcset="{{!rel}}img/use-built-{{!code}}-m.webp 1440w, {{!rel}}img/use-built-{{!code}}.webp 2880w" sizes="(min-width: 1180px) 1100px, 100vw" width="1440" height="900" loading="lazy" alt="{{uBuiltH|attr}}"></button></figure><ol class="use-list"><li><span class="use-num">1</span><span class="use-copy">{{uB1}}</span></li><li><span class="use-num">2</span><span class="use-copy">{{uB2}}</span></li></ol></div>
 </div>
 </div></section>
 
@@ -389,9 +437,9 @@ footer p{margin:0 0 6px}
 <section class="sec" id="install"><div class="wrap">
   <h2><span class="n">05</span>{{hInst}}</h2>
   <div class="itabs" role="tablist"><button type="button" class="itab on" data-t="install-windows" translate="no">Windows 10 / 11</button><button type="button" class="itab" data-t="install-steamos" translate="no">Steam Deck / SteamOS</button></div>
-  <div class="ipane" id="install-windows"><ol class="icards"><li class="ic"><p class="ic-t">{{iwc5}}</p><figure class="use-fig" data-use="ust-site-dl" data-only="1"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-site-dl-{{!code}}.webp"><img src="{{!rel}}img/ust-site-dl-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{iwc6}}</p><figure class="use-fig" data-use="ust-site-dlg" data-only="1,2"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-site-dlg-{{!code}}.webp"><img src="{{!rel}}img/ust-site-dlg-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{iwc7}}</p><figure class="use-fig" data-use="ust-ss" data-only="1"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-ss.webp"><img src="{{!rel}}img/ust-ss-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{iwc8}}</p><figure class="use-fig" data-use="ust-i-lang" data-only="1"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-i-lang-{{!code}}.webp"><img src="{{!rel}}img/ust-i-lang-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{iwc9}}</p><figure class="use-fig" data-use="ust-i-agree" data-only="1"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-i-agree-{{!code}}.webp"><img src="{{!rel}}img/ust-i-agree-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{phw6}}</p><figure class="use-fig" data-use="ust-i-where" data-only="1,2"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-i-where-{{!code}}.webp"><img src="{{!rel}}img/ust-i-where-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{phw7}}</p><figure class="use-fig" data-use="main" data-only="1,2,3"><button class="shot-btn" type="button" data-full="{{!rel}}img/use-main-{{!code}}.webp"><img src="{{!rel}}img/use-main-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{phw8}}</p><figure class="use-fig" data-use="main" data-only="6"><button class="shot-btn" type="button" data-full="{{!rel}}img/use-main-{{!code}}.webp"><img src="{{!rel}}img/use-main-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{phw9}}</p><figure class="use-fig" data-use="built" data-only="2"><button class="shot-btn" type="button" data-full="{{!rel}}img/use-built-{{!code}}.webp"><img src="{{!rel}}img/use-built-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li></ol>
+  <div class="ipane" id="install-windows"><ol class="icards"><li class="ic"><p class="ic-t">{{iwc5}}</p><figure class="use-fig" data-use="ust-site-dl" data-only="1"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-site-dl-{{!code}}.webp"><img src="{{!rel}}img/ust-site-dl-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{iwc6}}</p><figure class="use-fig" data-use="ust-site-dlg" data-only="1,2"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-site-dlg-{{!code}}.webp"><img src="{{!rel}}img/ust-site-dlg-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{iwc7}}</p><figure class="use-fig" data-use="ust-ss" data-only="1"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-ss.webp"><img src="{{!rel}}img/ust-ss-m.webp" loading="lazy" alt=""></button></figure><figure class="use-fig" data-use="ust-ss-run" data-only="1"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-ss-run.webp"><img src="{{!rel}}img/ust-ss-run-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{iwc8}}</p><figure class="use-fig" data-use="ust-i-lang" data-only="1"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-i-lang-{{!code}}.webp"><img src="{{!rel}}img/ust-i-lang-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{iwc9}}</p><figure class="use-fig" data-use="ust-i-agree" data-only="1"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-i-agree-{{!code}}.webp"><img src="{{!rel}}img/ust-i-agree-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{phw6}}</p><figure class="use-fig" data-use="ust-i-where" data-only="1,2"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-i-where-{{!code}}.webp"><img src="{{!rel}}img/ust-i-where-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{phw7}}</p><figure class="use-fig" data-use="ust-i-add"><button class="shot-btn" type="button" data-full="{{!rel}}img/use-main-{{!code}}.webp"><img src="{{!rel}}img/use-main-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{phw8}}</p><figure class="use-fig" data-use="ust-i-install"><button class="shot-btn" type="button" data-full="{{!rel}}img/use-main-{{!code}}.webp"><img src="{{!rel}}img/use-main-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{phw9}}</p><figure class="use-fig" data-use="ust-i-open"><button class="shot-btn" type="button" data-full="{{!rel}}img/use-built-{{!code}}.webp"><img src="{{!rel}}img/use-built-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li></ol>
     <h4 class="inst-e">{{iErr}}</h4><ul class="inst-err"><li>{{pe1}}</li><li>{{pe2}}</li><li>{{pe3}}</li><li>{{pe4}}</li><li>{{pe5}}</li><li>{{eLogW}}</li></ul></div>
-  <div class="ipane" id="install-steamos"><ol class="icards"><li class="ic"><p class="ic-t">{{ioc1}}</p><figure class="use-fig" data-use="ust-deck-desk" data-only="0"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-deck-desk.webp"><img src="{{!rel}}img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{ioc2}}</p><figure class="use-fig" data-use="ust-deck-desk" data-only="1,2"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-deck-desk.webp"><img src="{{!rel}}img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{ioc3}}</p><figure class="use-fig" data-use="ust-site-dlg" data-only="3"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-site-dlg-{{!code}}.webp"><img src="{{!rel}}img/ust-site-dlg-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{ioc5}}</p><figure class="use-fig" data-use="ust-deck-desk" data-only="3"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-deck-desk.webp"><img src="{{!rel}}img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{pho5}}</p></li><li class="ic"><p class="ic-t">{{pho7}}</p><figure class="use-fig" data-use="ust-i-where" data-only="1"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-i-where-{{!code}}.webp"><img src="{{!rel}}img/ust-i-where-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{pho8}}</p><figure class="use-fig" data-use="main" data-only="1,2,3,6"><button class="shot-btn" type="button" data-full="{{!rel}}img/use-main-{{!code}}.webp"><img src="{{!rel}}img/use-main-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{ioc11}}</p><figure class="use-fig" data-use="ust-deck-desk" data-only="4"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-deck-desk.webp"><img src="{{!rel}}img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li></ol>
+  <div class="ipane" id="install-steamos"><ol class="icards"><li class="ic"><p class="ic-t">{{ioc1}}</p><figure class="use-fig" data-use="ust-deck-desk" data-only="0"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-deck-desk.webp"><img src="{{!rel}}img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{ioc2}}</p><figure class="use-fig" data-use="ust-deck-desk" data-only="1,2"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-deck-desk.webp"><img src="{{!rel}}img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{ioc3}}</p><figure class="use-fig" data-use="ust-site-dlg" data-only="3"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-site-dlg-{{!code}}.webp"><img src="{{!rel}}img/ust-site-dlg-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{ioc5}}</p><figure class="use-fig" data-use="ust-deck-desk" data-only="3"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-deck-desk.webp"><img src="{{!rel}}img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{pho5}}</p></li><li class="ic"><p class="ic-t">{{pho7}}</p><figure class="use-fig" data-use="ust-i-where" data-only="1"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-i-where-{{!code}}.webp"><img src="{{!rel}}img/ust-i-where-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{pho8}}</p><figure class="use-fig" data-use="ust-i-addinst"><button class="shot-btn" type="button" data-full="{{!rel}}img/use-main-{{!code}}.webp"><img src="{{!rel}}img/use-main-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{ioc11}}</p><figure class="use-fig" data-use="ust-deck-desk" data-only="4"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-deck-desk.webp"><img src="{{!rel}}img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li></ol>
     <h4 class="inst-e">{{iErr}}</h4><ul class="inst-err"><li>{{eExeOs}}</li><li>{{pe2}}</li><li>{{pe3}}</li><li>{{pe4}}</li><li>{{pe5}}</li><li>{{eLogO}}</li></ul></div>
 </div></section>
 </main>
@@ -465,7 +513,7 @@ footer p{margin:0 0 6px}
   dl.querySelectorAll(".dl-pick a").forEach(function (a) { a.addEventListener("click", function () { dl.close(); }); });
 })();
 </script>
-<dialog id="lb"><button type="button" aria-label="✕">✕</button><img alt=""></dialog>
+<dialog id="lb"><button type="button" aria-label="✕">✕</button><img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt=""></dialog>
 <script>
 (function () {
   var lb = document.getElementById("lb"), im = lb.querySelector("img");
@@ -481,7 +529,10 @@ footer p{margin:0 0 6px}
       var only = (fig.getAttribute("data-only") || "").split(",").filter(Boolean);
       list.forEach(function (m) { if (only.length && only.indexOf(String(m[0])) < 0) return;
         var s = document.createElement("span"); s.className = "mk"; s.textContent = only.length === 1 ? "" : (only.length ? only.indexOf(String(m[0])) + 1 : m[0]);
-        s.style.left = m[1] + "%"; s.style.top = m[2] + "%"; s.setAttribute("aria-hidden", "true"); fig.appendChild(s); });
+          if (s.textContent) { s.classList.add("mk-label"); if (Number(m[2]) < 10) s.classList.add("mk-below"); }
+        s.style.left = m[1] + "%"; s.style.top = m[2] + "%";
+        if (m[3]) { s.className = "mk mk-rect"; s.textContent = ""; s.style.width = m[3] + "%"; s.style.height = m[4] + "%"; }   /* 10.12: рамка по кнопке вместо кружка */
+        s.setAttribute("aria-hidden", "true"); fig.appendChild(s); });
     });
   }).catch(function () {});
   var tabs = document.querySelectorAll(".itab"); if (!tabs.length) return;
@@ -493,5 +544,6 @@ footer p{margin:0 0 6px}
   show("install-windows"); fromHash(); window.addEventListener("hashchange", fromHash);
 })();
 </script>
+<script src="{{!rel}}komiks.js" data-tema="hp"></script>
 </body>
 </html>
