@@ -29,9 +29,8 @@ frosty = https://github.com/CadeEvs/FrostyToolsuite
 # плитки под кнопками (Steam-гайд, NFSMods, NFSAddons, Nexus) — пусто = плитки нет
 guide = https://steamcommunity.com/sharedfiles/filedetails/?id=3849740870
 guide_2010 = https://steamcommunity.com/sharedfiles/filedetails/?id=3849741325
-# 02.12 (Ваня): ставим только страницы, открытые гостем; 8254 на модерации (гостю 404) — вернуть, когда откроется
-#   nfsmods = https://nfsmods.xyz/mod/8254
-nfsmods =
+# 02.12 (Ваня): ставим только страницы, открытые гостем; 8254 открывается гостем с 11.12
+nfsmods = https://nfsmods.xyz/mod/8254
 nfsaddons = https://www.nfsaddons.com/downloads/nfshp2010/tools/11730/hot-pursuit-soundtrack-add-your-own-music-2010-remastered.html
 nexus = https://www.nexusmods.com/needforspeed3hotpursuitremastered/mods/51
 
