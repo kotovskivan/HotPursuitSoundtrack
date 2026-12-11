@@ -337,6 +337,17 @@ footer p{margin:0 0 6px}
 @media(max-width:900px){.feats article{min-height:0}}
 
 .use-fig .mk.mk-rect:empty{border-width:0;aspect-ratio:auto}
+/* 11.12 SEO: вопросы и ответы — плашки как «Только офлайн», кромка красная / синяя по очереди */
+#faq{padding-bottom:40px}
+.faq{display:grid;gap:12px}
+@media (min-width:760px){.faq{grid-template-columns:1fr 1fr}}
+.faq article{display:flex;flex-direction:column;min-width:0;padding:18px 22px 20px;background:var(--plate);border:1px solid var(--line);border-top:3px solid var(--red)}
+.faq article:nth-child(2),.faq article:nth-child(3){border-top-color:var(--blue)}
+.faq h3{margin:0 0 10px;font:italic 800 20px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--red2)}
+.faq article:nth-child(2) h3,.faq article:nth-child(3) h3{color:var(--cyan)}
+.faq p{margin:0;color:#d5dae4;overflow-wrap:break-word}
+.faq-go{align-self:flex-start;margin-top:12px;font-size:14px;letter-spacing:.04em;text-underline-offset:3px}
+.cjk .faq h3{font-style:normal}
 </style>
 <link rel="stylesheet" href="{{!rel}}podval.css">
 <link rel="stylesheet" href="{{!rel}}komiks.css"><!-- 04.12 раздел 02 попапом-комиксом (komiks.js) -->
@@ -434,6 +445,16 @@ footer p{margin:0 0 6px}
     <h3 class="inst-e">{{iErr}}</h3><ul class="inst-err"><li>{{pe1}}</li><li>{{pe2}}</li><li>{{pe3}}</li><li>{{pe4}}</li><li>{{pe5}}</li><li>{{eLogW}}</li></ul></div>
   <div class="ipane" id="install-steamos"><ol class="icards"><li class="ic"><p class="ic-t">{{ioc1}}</p><figure class="use-fig" data-use="ust-deck-desk" data-only="0"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-deck-desk.webp"><img src="{{!rel}}img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{ioc2}}</p><figure class="use-fig" data-use="ust-deck-desk" data-only="1,2"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-deck-desk.webp"><img src="{{!rel}}img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{ioc3}}</p><figure class="use-fig" data-use="ust-site-dlg" data-only="3"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-site-dlg-{{!code}}.webp"><img src="{{!rel}}img/ust-site-dlg-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{ioc5}}</p><figure class="use-fig" data-use="ust-deck-desk" data-only="3"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-deck-desk.webp"><img src="{{!rel}}img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{pho5}}</p></li><li class="ic"><p class="ic-t">{{pho7}}</p><figure class="use-fig" data-use="ust-i-where" data-only="1"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-i-where-{{!code}}.webp"><img src="{{!rel}}img/ust-i-where-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{pho8}}</p><figure class="use-fig" data-use="ust-i-addinst"><button class="shot-btn" type="button" data-full="{{!rel}}img/use-main-{{!code}}.webp"><img src="{{!rel}}img/use-main-{{!code}}-m.webp" loading="lazy" alt=""></button></figure></li><li class="ic"><p class="ic-t">{{ioc11}}</p><figure class="use-fig" data-use="ust-deck-desk" data-only="4"><button class="shot-btn" type="button" data-full="{{!rel}}img/ust-deck-desk.webp"><img src="{{!rel}}img/ust-deck-desk-m.webp" loading="lazy" alt=""></button></figure></li></ol>
     <h3 class="inst-e">{{iErr}}</h3><ul class="inst-err"><li>{{eExeOs}}</li><li>{{pe2}}</li><li>{{pe3}}</li><li>{{pe4}}</li><li>{{pe5}}</li><li>{{eLogO}}</li></ul></div>
+</div></section>
+
+<section class="sec cop" id="faq"><div class="wrap">
+  <h2><span class="n">06</span>{{hFaq}}</h2>
+  <div class="faq">
+    <article><h3>{{q1}}</h3><p>{{a1}}</p><a class="faq-go" href="#install-windows">{{dlHowWin}}</a></article>
+    <article><h3>{{q2}}</h3><p>{{a2}}</p></article>
+    <article><h3>{{q3}}</h3><p>{{a3}}</p></article>
+    <article><h3>{{q4}}</h3><p>{{a4}}</p></article>
+  </div>
 </div></section>
 </main>
 

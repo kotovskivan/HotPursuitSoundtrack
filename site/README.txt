@@ -37,3 +37,5 @@
   ffmpeg -i bg.jpg -c:v libwebp -quality 78 bg.webp
   ffmpeg -i hero.mp4 -an -vf "crop=960:544,scale=720:408:flags=lanczos,fps=24" -c:v libx264 -preset veryslow -crf 33 -pix_fmt yuv420p -movflags +faststart hero-m.mp4
   title до 60 знаков, описание 140-160 (под поисковые запросы); h1 = heroTag + лого.
+
+11.12: раздел 06 «Вопросы и ответы» (teksty: hFaq, q1-q4, a1-a4; .faq в shablon.html) + FAQPage в JSON-LD (sobrat.py).

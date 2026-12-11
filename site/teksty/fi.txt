@@ -161,3 +161,14 @@ ghMeT = Tekijä GitHubissa — kotovskivan
 
 # 03.12: кадр окна в верхе (nfs-hp/sajt-dizajn/verh-kartinka, Claude)
 heroShotAlt = Hot Pursuit Soundtrack -ikkuna: omat kappaleesi ja pelin kappaleet
+
+# 11.12: блок вопросов и ответов (FAQ + FAQPage) — SEO; факты — README программы
+hFaq = Kysymyksiä ja vastauksia
+q1 = Voiko NFS Hot Pursuitin musiikin vaihtaa omiin biiseihin?
+a1 = Kyllä, sekä Hot Pursuitissa (2010) että Remasteredissa. Lisää biisi (**+ Lisää biisi** tai **▶ YT Musicista**), merkitse missä se soi (kisat, aika-ajo, Rapid Response, vapaa ajo, takaa-ajot), sulje peli ja paina **Asenna peliin**. Biisisi lisätään uusina kappaleina, ja pelin omat kappaleet voi kytkeä pois. Jokaisessa paikassa pitää olla vähintään yksi biisi.
+q2 = Tarvitaanko Frosty Mod Manageria, avainta tai modienhallintaa?
+a2 = Ei. Hot Pursuit ei ole Frostbite-pohjainen: ei Frostya, ei salausavainta eikä modienhallintaa. Ohjelma kirjoittaa biisit suoraan pelin kansioon, ja peli käynnistetään tavalliseen tapaan ilman Steamin käynnistysasetuksia.
+q3 = Toimiiko Steamin, EA appin ja Steam Deckin kanssa?
+a3 = Windows 10 tai 11: Hot Pursuit Remastered Steamista tai EA appista, Hot Pursuit (2010) Steamista. Steam Deck (SteamOS): Steamin pelit ja erillinen SteamOS-zip. 2010 ja Remastered asennetaan erikseen: vaihda peli ohjelmassa ja paina **Asenna peliin** vielä kerran.
+q4 = Miten saan alkuperäisen musiikin takaisin?
+a4 = Paina **Palauta alkuperäinen**: ennen ensimmäistä asennusta ohjelma tallentaa kopion alkuperäisistä musiikkitiedostoista. Myös Steamin **Tarkista pelitiedostojen eheys** palauttaa ne. Ohjelma muuttaa pelin musiikkitiedostoja, joten palauta alkuperäinen ennen verkkopeliä: verkossa omalla vastuulla.

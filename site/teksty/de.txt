@@ -161,3 +161,14 @@ ghMeT = Autor auf GitHub — kotovskivan
 
 # 03.12: кадр окна в верхе (nfs-hp/sajt-dizajn/verh-kartinka, Claude)
 heroShotAlt = Fenster von Hot Pursuit Soundtrack: deine Songs und die Tracks des Spiels
+
+# 11.12: блок вопросов и ответов (FAQ + FAQPage) — SEO; факты — README программы
+hFaq = Fragen und Antworten
+q1 = Kann ich die Musik in NFS Hot Pursuit durch eigene Songs ersetzen?
+a1 = Ja, in Hot Pursuit (2010) und in Remastered. Song hinzufügen (**+ Song hinzufügen** oder **▶ Aus YT Music**), anhaken, wo er läuft — Rennen, Zeitfahren, Rapid Response, freie Fahrt, Verfolgungen —, Spiel schließen und **Ins Spiel installieren** drücken. Deine Songs kommen als neue Tracks dazu, die Tracks des Spiels kannst du ausschalten. Jeder Ort braucht mindestens einen Song.
+q2 = Brauche ich den Frosty Mod Manager, einen Schlüssel oder einen Mod-Manager?
+a2 = Nein. Hot Pursuit läuft nicht auf Frostbite: kein Frosty, kein Schlüssel, kein Mod-Manager. Das Programm schreibt die Songs direkt in den Spielordner, und du startest das Spiel wie gewohnt — ohne Startoptionen in Steam.
+q3 = Läuft es mit Steam, der EA app und Steam Deck?
+a3 = Windows 10 oder 11: Hot Pursuit Remastered aus Steam oder der EA app, Hot Pursuit (2010) aus Steam. Steam Deck (SteamOS): die Spiele in Steam, mit eigenem SteamOS-Zip. 2010 und Remastered werden getrennt installiert: Spiel im Programm umschalten und noch einmal **Ins Spiel installieren**.
+q4 = Wie bekomme ich die Originalmusik zurück?
+a4 = Drück **Original wiederherstellen** — vor der ersten Installation sichert das Programm die originalen Musikdateien. Auch **Dateien auf Fehler überprüfen** in Steam holt sie zurück. Das Programm ändert die Musikdateien des Spiels, also vor dem Online-Spielen das Original wiederherstellen: online auf eigenes Risiko.

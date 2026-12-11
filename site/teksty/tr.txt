@@ -161,3 +161,14 @@ ghMeT = GitHub'da yazar — kotovskivan
 
 # 03.12: кадр окна в верхе (nfs-hp/sajt-dizajn/verh-kartinka, Claude)
 heroShotAlt = Hot Pursuit Soundtrack penceresi: senin şarkıların ve oyunun parçaları
+
+# 11.12: блок вопросов и ответов (FAQ + FAQPage) — SEO; факты — README программы
+hFaq = Sorular ve cevaplar
+q1 = NFS Hot Pursuit'un müziğini kendi şarkılarımla değiştirebilir miyim?
+a1 = Evet, hem Hot Pursuit (2010) hem de Remastered'da. Şarkı ekle (**+ Şarkı ekle** ya da **▶ YT MUSIC'ten**), nerede çalacağını işaretle (yarışlar, zamana karşı, Rapid Response, serbest sürüş, takipler), oyunu kapat ve **Oyuna kur**'a bas. Şarkıların yeni parçalar olarak eklenir, oyunun parçaları kapatılabilir. Her yerde en az bir şarkı olmalı.
+q2 = Frosty Mod Manager, anahtar ya da mod yöneticisi gerekiyor mu?
+a2 = Hayır. Hot Pursuit Frostbite kullanmaz: Frosty, şifreleme anahtarı ve mod yöneticisi yok. Program şarkıları doğrudan oyun klasörüne yazar; oyunu her zamanki gibi başlatırsın, Steam'de başlatma seçeneği gerekmez.
+q3 = Steam, EA app ve Steam Deck ile çalışıyor mu?
+a3 = Windows 10 veya 11: Steam ya da EA app'teki Hot Pursuit Remastered, Steam'deki Hot Pursuit (2010). Steam Deck (SteamOS): Steam'deki oyunlar, ayrı bir SteamOS zip'iyle. 2010 ve Remastered ayrı kurulur: programda oyunu değiştir ve **Oyuna kur**'a bir kez daha bas.
+q4 = Orijinal müziği nasıl geri getiririm?
+a4 = **Orijinali geri yükle**'ye bas: ilk kurulumdan önce program orijinal müzik dosyalarının bir kopyasını saklar. Steam'deki **Oyun dosyalarının bütünlüğünü doğrula** da onları geri getirir. Program oyunun müzik dosyalarını değiştirir; çevrim içi oynamadan önce orijinali geri yükle: çevrim içi oynamak kendi sorumluluğunda.

@@ -161,3 +161,14 @@ ghMeT = GitHub 上的作者 — kotovskivan
 
 # 03.12: кадр окна в верхе (nfs-hp/sajt-dizajn/verh-kartinka, Claude)
 heroShotAlt = Hot Pursuit Soundtrack 窗口：你的歌曲和游戏曲目
+
+# 11.12: блок вопросов и ответов (FAQ + FAQPage) — SEO; факты — README программы
+hFaq = 常见问题
+q1 = 可以把 NFS Hot Pursuit（热力追踪）的音乐换成自己的歌吗？
+a1 = 可以，2010 版和重制版都行。添加歌曲（**+ 添加歌曲** 或 **▶ 从 YT Music 导入**），勾选播放场景（比赛、计时赛、Rapid Response、自由驾驶、追逐），关闭游戏后点 **安装到游戏**。你的歌作为新曲目加入，游戏原有曲目可以关闭。每个场景至少要有一首歌。
+q2 = 需要 Frosty Mod Manager、密钥或模组管理器吗？
+a2 = 不需要。Hot Pursuit 不是 Frostbite 引擎：不用 Frosty、不用密钥，也不用模组管理器。程序把歌直接写进游戏文件夹，游戏照常启动，不用设置 Steam 启动选项。
+q3 = 支持 Steam、EA app 和 Steam Deck 吗？
+a3 = Windows 10 或 11：Steam 或 EA app 版 Hot Pursuit Remastered，Steam 版 Hot Pursuit（2010）。Steam Deck（SteamOS）：Steam 中的游戏，使用单独的 SteamOS 压缩包。2010 版和重制版要分别安装：在程序里切换游戏，再点一次 **安装到游戏**。
+q4 = 怎样恢复原版音乐？
+a4 = 点 **恢复原版**：第一次安装前，程序会备份游戏原始音乐文件。Steam 的 **验证游戏文件的完整性** 也能恢复。程序会修改游戏的音乐文件，所以在线游戏前请先恢复原版；在线游戏风险自负。
