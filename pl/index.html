@@ -88,6 +88,48 @@
  "dateModified": "2026-12-02"
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://kotovskivan.github.io/HotPursuitSoundtrack/pl/",
+ "inLanguage": "pl",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Czy można podmienić muzykę w NFS Hot Pursuit na własne piosenki?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Tak, w Hot Pursuit (2010) i w Remastered. Dodaj piosenkę (+ Dodaj piosenkę albo ▶︎ Z YT Music), zaznacz, gdzie gra (wyścigi, jazda na czas, Rapid Response, swobodna jazda, pościgi), zamknij grę i naciśnij Zainstaluj w grze. Twoje piosenki wchodzą jako nowe utwory, a utwory gry można wyłączyć. Każde miejsce potrzebuje co najmniej jednej piosenki."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy potrzebny jest Frosty Mod Manager, klucz albo menedżer modów?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Nie. Hot Pursuit nie jest na Frostbite: bez Frosty, bez klucza szyfrowania i bez menedżera modów. Program zapisuje piosenki prosto do folderu gry, a grę uruchamiasz jak zwykle — bez opcji uruchamiania w Steam."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Czy działa ze Steam, EA app i Steam Deck?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Windows 10 lub 11: Hot Pursuit Remastered ze Steam albo EA app, Hot Pursuit (2010) ze Steam. Steam Deck (SteamOS): gry w Steam i osobny zip dla SteamOS. 2010 i Remastered instaluje się osobno: przełącz grę w programie i naciśnij Zainstaluj w grze jeszcze raz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Jak odzyskać oryginalną muzykę?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Naciśnij Przywróć oryginał — przed pierwszą instalacją program zapisuje kopię oryginalnych plików muzyki. Sprawdź spójność plików gry w Steam też je przywraca. Program zmienia pliki muzyki gry, więc przed grą online przywróć oryginał: online na własne ryzyko."
+   }
+  }
+ ]
+}
+</script>
 <link rel="preload" as="image" href="../img/bg.webp" fetchpriority="high">
 <link rel="icon" href="../favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=2">
@@ -421,6 +463,17 @@ footer p{margin:0 0 6px}
 @media(max-width:900px){.feats article{min-height:0}}
 
 .use-fig .mk.mk-rect:empty{border-width:0;aspect-ratio:auto}
+/* 11.12 SEO: вопросы и ответы — плашки как «Только офлайн», кромка красная / синяя по очереди */
+#faq{padding-bottom:40px}
+.faq{display:grid;gap:12px}
+@media (min-width:760px){.faq{grid-template-columns:1fr 1fr}}
+.faq article{display:flex;flex-direction:column;min-width:0;padding:18px 22px 20px;background:var(--plate);border:1px solid var(--line);border-top:3px solid var(--red)}
+.faq article:nth-child(2),.faq article:nth-child(3){border-top-color:var(--blue)}
+.faq h3{margin:0 0 10px;font:italic 800 20px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--red2)}
+.faq article:nth-child(2) h3,.faq article:nth-child(3) h3{color:var(--cyan)}
+.faq p{margin:0;color:#d5dae4;overflow-wrap:break-word}
+.faq-go{align-self:flex-start;margin-top:12px;font-size:14px;letter-spacing:.04em;text-underline-offset:3px}
+.cjk .faq h3{font-style:normal}
 </style>
 <link rel="stylesheet" href="../podval.css">
 <link rel="stylesheet" href="../komiks.css"><!-- 04.12 раздел 02 попапом-комиксом (komiks.js) -->
@@ -518,6 +571,16 @@ footer p{margin:0 0 6px}
     <h3 class="inst-e">Jeśli coś nie działa</h3><ul class="inst-err"><li><b>„Brak dostępu do folderu gry”</b> — gra leży w Program Files (EA app): zamknij program, prawy klik na <b>Hot Pursuit Soundtrack.exe</b> → <b>Uruchom jako administrator</b>.</li><li><b>„Gra jest uruchomiona i blokuje swoje pliki”</b> — zamknij grę i naciśnij jeszcze raz.</li><li><b>Muzyka się nie zmieniła</b> — czy gra była zamknięta podczas instalacji? Czy wybrana jest właściwa gra (2010 / Remastered)?</li><li><b>Steam → Właściwości → Zainstalowane pliki → Sprawdź spójność plików gry</b> przywraca oryginalną muzykę — naciśnij znowu <b>Zainstaluj w grze</b>.</li><li><b>Przed grą online</b> naciśnij <b>Przywróć oryginał</b> — program zmienia pliki muzyki gry.</li><li><b>Coś innego</b>: log to <b>data\log.txt</b> (przycisk <b>Log</b> w oknie). Napisz, co robiłeś, i wklej koniec logu do <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">zgłoszenia błędu</a>.</li></ul></div>
   <div class="ipane" id="install-steamos"><ol class="icards"><li class="ic"><p class="ic-t">Tryb pulpitu: przycisk <b>Steam</b> → <b>Power</b> → <b>Switch to Desktop</b>. Tak wygląda.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="0"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Tryb pulpitu: przycisk Steam → Power → Switch to Desktop. Tak wygląda."></button></figure></li><li class="ic"><p class="ic-t">Potrzebna przeglądarka: <b>Discover</b> → Firefox → Install. Firefox już jest — otwórz go.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="1,2"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Potrzebna przeglądarka: Discover → Firefox → Install. Firefox już jest — otwórz go."></button></figure></li><li class="ic"><p class="ic-t">Na tej stronie: <b>Pobierz</b> → <b>Steam Deck</b>.</p><figure class="use-fig" data-use="ust-site-dlg" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-site-dlg-pl.webp"><img width="1440" height="900" src="../img/ust-site-dlg-pl-m.webp" loading="lazy" alt="Na tej stronie: Pobierz → Steam Deck."></button></figure></li><li class="ic"><p class="ic-t"><b>Dolphin</b> → Downloads → prawy klik na zip → <b>Extract</b> → <b>Extract archive here</b>.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Dolphin → Downloads → prawy klik na zip → Extract → Extract archive here."></button></figure></li><li class="ic"><p class="ic-t">Otwórz folder <b>Hot Pursuit Soundtrack</b>, kliknij dwa razy <b>First Launch</b> i wybierz język → „Uruchom” (do minuty).</p></li><li class="ic"><p class="ic-t">Zaakceptuj warunki — program sam znajdzie grę. Sprawdź i naciśnij <b>Zgadza się</b>.</p><figure class="use-fig" data-use="ust-i-where" data-only="1"><button class="shot-btn" type="button" data-full="../img/ust-i-where-pl.webp"><img width="1440" height="900" src="../img/ust-i-where-pl-m.webp" loading="lazy" alt="Zaakceptuj warunki — program sam znajdzie grę. Sprawdź i naciśnij Zgadza się."></button></figure></li><li class="ic"><p class="ic-t">Dodaj piosenki, zamknij grę i naciśnij <b>Zainstaluj w grze</b>.</p><figure class="use-fig" data-use="ust-i-addinst"><button class="shot-btn" type="button" data-full="../img/use-main-pl.webp"><img width="1440" height="900" src="../img/use-main-pl-m.webp" loading="lazy" alt="Dodaj piosenki, zamknij grę i naciśnij Zainstaluj w grze."></button></figure></li><li class="ic"><p class="ic-t"><b>Return to Gaming Mode</b> → uruchom grę jak zwykle.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="4"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Return to Gaming Mode → uruchom grę jak zwykle."></button></figure></li></ol>
     <h3 class="inst-e">Jeśli coś nie działa</h3><ul class="inst-err"><li><b>Podwójne kliknięcie Hot Pursuit Soundtrack.exe nic nie robi</b> — na SteamOS tak ma być: uruchamiaj <b>First Launch</b>, potem menu aplikacji (<b>Gry</b> → <b>Hot Pursuit Soundtrack</b>) albo <b>Launch</b> w folderze programu.</li><li><b>„Gra jest uruchomiona i blokuje swoje pliki”</b> — zamknij grę i naciśnij jeszcze raz.</li><li><b>Muzyka się nie zmieniła</b> — czy gra była zamknięta podczas instalacji? Czy wybrana jest właściwa gra (2010 / Remastered)?</li><li><b>Steam → Właściwości → Zainstalowane pliki → Sprawdź spójność plików gry</b> przywraca oryginalną muzykę — naciśnij znowu <b>Zainstaluj w grze</b>.</li><li><b>Przed grą online</b> naciśnij <b>Przywróć oryginał</b> — program zmienia pliki muzyki gry.</li><li><b>Coś innego</b>: logi to <b>data/log.txt</b> i <b>data/steamos-start.log</b>. Napisz, co robiłeś, i wklej koniec logów do <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">zgłoszenia błędu</a>.</li></ul></div>
+</div></section>
+
+<section class="sec cop" id="faq"><div class="wrap">
+  <h2><span class="n">06</span>Pytania i odpowiedzi</h2>
+  <div class="faq">
+    <article><h3>Czy można podmienić muzykę w NFS Hot Pursuit na własne piosenki?</h3><p>Tak, w Hot Pursuit (2010) i w Remastered. Dodaj piosenkę (<b>+ Dodaj piosenkę</b> albo <b>▶︎ Z YT Music</b>), zaznacz, gdzie gra (wyścigi, jazda na czas, Rapid Response, swobodna jazda, pościgi), zamknij grę i naciśnij <b>Zainstaluj w grze</b>. Twoje piosenki wchodzą jako nowe utwory, a utwory gry można wyłączyć. Każde miejsce potrzebuje co najmniej jednej piosenki.</p><a class="faq-go" href="#install-windows">Jak zainstalować na Windows →</a></article>
+    <article><h3>Czy potrzebny jest Frosty Mod Manager, klucz albo menedżer modów?</h3><p>Nie. Hot Pursuit nie jest na Frostbite: bez Frosty, bez klucza szyfrowania i bez menedżera modów. Program zapisuje piosenki prosto do folderu gry, a grę uruchamiasz jak zwykle — bez opcji uruchamiania w Steam.</p></article>
+    <article><h3>Czy działa ze Steam, EA app i Steam Deck?</h3><p>Windows 10 lub 11: Hot Pursuit Remastered ze Steam albo EA app, Hot Pursuit (2010) ze Steam. Steam Deck (SteamOS): gry w Steam i osobny zip dla SteamOS. 2010 i Remastered instaluje się osobno: przełącz grę w programie i naciśnij <b>Zainstaluj w grze</b> jeszcze raz.</p></article>
+    <article><h3>Jak odzyskać oryginalną muzykę?</h3><p>Naciśnij <b>Przywróć oryginał</b> — przed pierwszą instalacją program zapisuje kopię oryginalnych plików muzyki. <b>Sprawdź spójność plików gry</b> w Steam też je przywraca. Program zmienia pliki muzyki gry, więc przed grą online przywróć oryginał: online na własne ryzyko.</p></article>
+  </div>
 </div></section>
 </main>
 

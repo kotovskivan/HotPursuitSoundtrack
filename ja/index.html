@@ -88,6 +88,48 @@
  "dateModified": "2026-12-02"
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://kotovskivan.github.io/HotPursuitSoundtrack/ja/",
+ "inLanguage": "ja",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "NFS ホット・パースートの音楽を自分の曲に差し替えられますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "できます。2010 版とリマスターの両方に対応しています。曲を追加（+ 曲を追加 または ▶︎ YT Music から）し、流す場所（レース、タイムトライアル、Rapid Response、フリードライブ、追跡）にチェック、ゲームを閉じて ゲームにインストール を押します。曲は新しいトラックとして追加され、ゲームの曲はオフにできます。どの場所にも最低 1 曲が必要です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Frosty Mod Manager、キー、MOD 管理ツールは必要ですか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "不要です。Hot Pursuit は Frostbite ではないので、Frosty も暗号化キーも MOD 管理ツールも要りません。プログラムが曲をゲームのフォルダーに直接書き込み、ゲームはいつもどおり起動します。Steam の起動オプションも不要です。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Steam、EA app、Steam Deck で動きますか？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Windows 10／11：Hot Pursuit Remastered は Steam か EA app、Hot Pursuit（2010）は Steam。Steam Deck（SteamOS）：Steam のゲームと専用の SteamOS 用 zip を使います。2010 とリマスターは別々にインストールします：プログラムでゲームを切り替え、もう一度 ゲームにインストール を押してください。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "元の音楽に戻すには？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "オリジナルに戻す を押します。最初のインストール前に、プログラムが元の音楽ファイルをバックアップしています。Steam の ゲームファイルの整合性を確認 でも戻ります。プログラムはゲームの音楽ファイルを書き換えるので、オンラインで遊ぶ前に元に戻してください。オンラインは自己責任です。"
+   }
+  }
+ ]
+}
+</script>
 <link rel="preload" as="image" href="../img/bg.webp" fetchpriority="high">
 <link rel="icon" href="../favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=2">
@@ -421,6 +463,17 @@ footer p{margin:0 0 6px}
 @media(max-width:900px){.feats article{min-height:0}}
 
 .use-fig .mk.mk-rect:empty{border-width:0;aspect-ratio:auto}
+/* 11.12 SEO: вопросы и ответы — плашки как «Только офлайн», кромка красная / синяя по очереди */
+#faq{padding-bottom:40px}
+.faq{display:grid;gap:12px}
+@media (min-width:760px){.faq{grid-template-columns:1fr 1fr}}
+.faq article{display:flex;flex-direction:column;min-width:0;padding:18px 22px 20px;background:var(--plate);border:1px solid var(--line);border-top:3px solid var(--red)}
+.faq article:nth-child(2),.faq article:nth-child(3){border-top-color:var(--blue)}
+.faq h3{margin:0 0 10px;font:italic 800 20px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--red2)}
+.faq article:nth-child(2) h3,.faq article:nth-child(3) h3{color:var(--cyan)}
+.faq p{margin:0;color:#d5dae4;overflow-wrap:break-word}
+.faq-go{align-self:flex-start;margin-top:12px;font-size:14px;letter-spacing:.04em;text-underline-offset:3px}
+.cjk .faq h3{font-style:normal}
 </style>
 <link rel="stylesheet" href="../podval.css">
 <link rel="stylesheet" href="../komiks.css"><!-- 04.12 раздел 02 попапом-комиксом (komiks.js) -->
@@ -518,6 +571,16 @@ footer p{margin:0 0 6px}
     <h3 class="inst-e">うまくいかないとき</h3><ul class="inst-err"><li><b>「ゲームフォルダーにアクセスできません」</b> — ゲームが Program Files にあります（EA app）：プログラムを閉じ、<b>Hot Pursuit Soundtrack.exe</b> を右クリック → <b>管理者として実行</b>。</li><li><b>「ゲームが起動していて、ファイルを使用中です」</b> — ゲームを閉じてもう一度押す。</li><li><b>音楽が変わらない</b> — インストール中にゲームは閉じていましたか？正しいゲーム（2010 / Remastered）を選んでいますか？</li><li><b>Steam → プロパティ → インストール済みファイル → ゲームファイルの整合性を確認</b> で元の音楽に戻ります — もう一度 <b>ゲームにインストール</b> を押す。</li><li><b>オンラインで遊ぶ前に</b> <b>オリジナルに戻す</b> を押す — プログラムはゲームの音楽ファイルを書き換えます。</li><li><b>その他</b>：ログは <b>data\log.txt</b>（ウィンドウの <b>ログ</b> ボタン）。やったことを書き、ログの最後を <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">バグ報告</a> に貼ってください。</li></ul></div>
   <div class="ipane" id="install-steamos"><ol class="icards"><li class="ic"><p class="ic-t">デスクトップモード：<b>Steam</b> ボタン → <b>Power</b> → <b>Switch to Desktop</b>。こんな画面です。</p><figure class="use-fig" data-use="ust-deck-desk" data-only="0"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="デスクトップモード：Steam ボタン → Power → Switch to Desktop。こんな画面です。"></button></figure></li><li class="ic"><p class="ic-t">ブラウザーが必要：<b>Discover</b> → Firefox → Install。Firefox がもうあれば開くだけ。</p><figure class="use-fig" data-use="ust-deck-desk" data-only="1,2"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="ブラウザーが必要：Discover → Firefox → Install。Firefox がもうあれば開くだけ。"></button></figure></li><li class="ic"><p class="ic-t">このサイトで：<b>ダウンロード</b> → <b>Steam Deck</b>。</p><figure class="use-fig" data-use="ust-site-dlg" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-site-dlg-ja.webp"><img width="1440" height="900" src="../img/ust-site-dlg-ja-m.webp" loading="lazy" alt="このサイトで：ダウンロード → Steam Deck。"></button></figure></li><li class="ic"><p class="ic-t"><b>Dolphin</b> → Downloads → zip を右クリック → <b>Extract</b> → <b>Extract archive here</b>。</p><figure class="use-fig" data-use="ust-deck-desk" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Dolphin → Downloads → zip を右クリック → Extract → Extract archive here。"></button></figure></li><li class="ic"><p class="ic-t"><b>Hot Pursuit Soundtrack</b> フォルダーを開き、<b>First Launch</b> をダブルクリックして言語を選ぶ → 「起動」（最大 1 分）。</p></li><li class="ic"><p class="ic-t">規約に同意 — プログラムがゲームを自動で見つけます。確認して <b>はい</b>。</p><figure class="use-fig" data-use="ust-i-where" data-only="1"><button class="shot-btn" type="button" data-full="../img/ust-i-where-ja.webp"><img width="1440" height="900" src="../img/ust-i-where-ja-m.webp" loading="lazy" alt="規約に同意 — プログラムがゲームを自動で見つけます。確認して はい。"></button></figure></li><li class="ic"><p class="ic-t">曲を追加し、ゲームを閉じて <b>ゲームにインストール</b> を押す。</p><figure class="use-fig" data-use="ust-i-addinst"><button class="shot-btn" type="button" data-full="../img/use-main-ja.webp"><img width="1440" height="900" src="../img/use-main-ja-m.webp" loading="lazy" alt="曲を追加し、ゲームを閉じて ゲームにインストール を押す。"></button></figure></li><li class="ic"><p class="ic-t"><b>Return to Gaming Mode</b> → いつもどおりゲームを起動。</p><figure class="use-fig" data-use="ust-deck-desk" data-only="4"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Return to Gaming Mode → いつもどおりゲームを起動。"></button></figure></li></ol>
     <h3 class="inst-e">うまくいかないとき</h3><ul class="inst-err"><li><b>Hot Pursuit Soundtrack.exe をダブルクリックしても何も起きない</b> — SteamOS では正常です：<b>First Launch</b>、次からはアプリメニュー（<b>ゲーム</b> → <b>Hot Pursuit Soundtrack</b>）かプログラムのフォルダーの <b>Launch</b> を使ってください。</li><li><b>「ゲームが起動していて、ファイルを使用中です」</b> — ゲームを閉じてもう一度押す。</li><li><b>音楽が変わらない</b> — インストール中にゲームは閉じていましたか？正しいゲーム（2010 / Remastered）を選んでいますか？</li><li><b>Steam → プロパティ → インストール済みファイル → ゲームファイルの整合性を確認</b> で元の音楽に戻ります — もう一度 <b>ゲームにインストール</b> を押す。</li><li><b>オンラインで遊ぶ前に</b> <b>オリジナルに戻す</b> を押す — プログラムはゲームの音楽ファイルを書き換えます。</li><li><b>その他</b>：ログは <b>data/log.txt</b> と <b>data/steamos-start.log</b>。やったことを書き、ログの最後を <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">バグ報告</a> に貼ってください。</li></ul></div>
+</div></section>
+
+<section class="sec cop" id="faq"><div class="wrap">
+  <h2><span class="n">06</span>よくある質問</h2>
+  <div class="faq">
+    <article><h3>NFS ホット・パースートの音楽を自分の曲に差し替えられますか？</h3><p>できます。2010 版とリマスターの両方に対応しています。曲を追加（<b>+ 曲を追加</b> または <b>▶︎ YT Music から</b>）し、流す場所（レース、タイムトライアル、Rapid Response、フリードライブ、追跡）にチェック、ゲームを閉じて <b>ゲームにインストール</b> を押します。曲は新しいトラックとして追加され、ゲームの曲はオフにできます。どの場所にも最低 1 曲が必要です。</p><a class="faq-go" href="#install-windows">Windows へのインストール方法 →</a></article>
+    <article><h3>Frosty Mod Manager、キー、MOD 管理ツールは必要ですか？</h3><p>不要です。Hot Pursuit は Frostbite ではないので、Frosty も暗号化キーも MOD 管理ツールも要りません。プログラムが曲をゲームのフォルダーに直接書き込み、ゲームはいつもどおり起動します。Steam の起動オプションも不要です。</p></article>
+    <article><h3>Steam、EA app、Steam Deck で動きますか？</h3><p>Windows 10／11：Hot Pursuit Remastered は Steam か EA app、Hot Pursuit（2010）は Steam。Steam Deck（SteamOS）：Steam のゲームと専用の SteamOS 用 zip を使います。2010 とリマスターは別々にインストールします：プログラムでゲームを切り替え、もう一度 <b>ゲームにインストール</b> を押してください。</p></article>
+    <article><h3>元の音楽に戻すには？</h3><p><b>オリジナルに戻す</b> を押します。最初のインストール前に、プログラムが元の音楽ファイルをバックアップしています。Steam の <b>ゲームファイルの整合性を確認</b> でも戻ります。プログラムはゲームの音楽ファイルを書き換えるので、オンラインで遊ぶ前に元に戻してください。オンラインは自己責任です。</p></article>
+  </div>
 </div></section>
 </main>
 

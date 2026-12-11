@@ -88,6 +88,48 @@
  "dateModified": "2026-12-02"
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://kotovskivan.github.io/HotPursuitSoundtrack/tr/",
+ "inLanguage": "tr",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "NFS Hot Pursuit'un müziğini kendi şarkılarımla değiştirebilir miyim?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Evet, hem Hot Pursuit (2010) hem de Remastered'da. Şarkı ekle (+ Şarkı ekle ya da ▶︎ YT MUSIC'ten), nerede çalacağını işaretle (yarışlar, zamana karşı, Rapid Response, serbest sürüş, takipler), oyunu kapat ve Oyuna kur'a bas. Şarkıların yeni parçalar olarak eklenir, oyunun parçaları kapatılabilir. Her yerde en az bir şarkı olmalı."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Frosty Mod Manager, anahtar ya da mod yöneticisi gerekiyor mu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hayır. Hot Pursuit Frostbite kullanmaz: Frosty, şifreleme anahtarı ve mod yöneticisi yok. Program şarkıları doğrudan oyun klasörüne yazar; oyunu her zamanki gibi başlatırsın, Steam'de başlatma seçeneği gerekmez."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Steam, EA app ve Steam Deck ile çalışıyor mu?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Windows 10 veya 11: Steam ya da EA app'teki Hot Pursuit Remastered, Steam'deki Hot Pursuit (2010). Steam Deck (SteamOS): Steam'deki oyunlar, ayrı bir SteamOS zip'iyle. 2010 ve Remastered ayrı kurulur: programda oyunu değiştir ve Oyuna kur'a bir kez daha bas."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Orijinal müziği nasıl geri getiririm?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Orijinali geri yükle'ye bas: ilk kurulumdan önce program orijinal müzik dosyalarının bir kopyasını saklar. Steam'deki Oyun dosyalarının bütünlüğünü doğrula da onları geri getirir. Program oyunun müzik dosyalarını değiştirir; çevrim içi oynamadan önce orijinali geri yükle: çevrim içi oynamak kendi sorumluluğunda."
+   }
+  }
+ ]
+}
+</script>
 <link rel="preload" as="image" href="../img/bg.webp" fetchpriority="high">
 <link rel="icon" href="../favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=2">
@@ -421,6 +463,17 @@ footer p{margin:0 0 6px}
 @media(max-width:900px){.feats article{min-height:0}}
 
 .use-fig .mk.mk-rect:empty{border-width:0;aspect-ratio:auto}
+/* 11.12 SEO: вопросы и ответы — плашки как «Только офлайн», кромка красная / синяя по очереди */
+#faq{padding-bottom:40px}
+.faq{display:grid;gap:12px}
+@media (min-width:760px){.faq{grid-template-columns:1fr 1fr}}
+.faq article{display:flex;flex-direction:column;min-width:0;padding:18px 22px 20px;background:var(--plate);border:1px solid var(--line);border-top:3px solid var(--red)}
+.faq article:nth-child(2),.faq article:nth-child(3){border-top-color:var(--blue)}
+.faq h3{margin:0 0 10px;font:italic 800 20px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--red2)}
+.faq article:nth-child(2) h3,.faq article:nth-child(3) h3{color:var(--cyan)}
+.faq p{margin:0;color:#d5dae4;overflow-wrap:break-word}
+.faq-go{align-self:flex-start;margin-top:12px;font-size:14px;letter-spacing:.04em;text-underline-offset:3px}
+.cjk .faq h3{font-style:normal}
 </style>
 <link rel="stylesheet" href="../podval.css">
 <link rel="stylesheet" href="../komiks.css"><!-- 04.12 раздел 02 попапом-комиксом (komiks.js) -->
@@ -518,6 +571,16 @@ footer p{margin:0 0 6px}
     <h3 class="inst-e">Bir şey ters giderse</h3><ul class="inst-err"><li><b>“Oyun klasörüne erişim yok”</b> — oyun Program Files'ta (EA app): programı kapat, <b>Hot Pursuit Soundtrack.exe</b>'ye sağ tık → <b>Yönetici olarak çalıştır</b>.</li><li><b>“Oyun açık ve dosyalarını kilitliyor”</b> — oyunu kapat ve tekrar bas.</li><li><b>Müzik değişmedi</b> — kurulum sırasında oyun kapalı mıydı? Doğru oyun seçili mi (2010 / Remastered)?</li><li><b>Steam → Özellikler → Yüklü Dosyalar → Oyun dosyalarının bütünlüğünü doğrula</b> orijinal müziği geri getirir — tekrar <b>Oyuna kur</b>'a bas.</li><li><b>Çevrim içi oynamadan önce</b> <b>Orijinali geri yükle</b>'a bas — program oyunun müzik dosyalarını değiştirir.</li><li><b>Başka bir şey</b>: log dosyası <b>data\log.txt</b> (penceredeki <b>Log</b> düğmesi). Ne yaptığını yaz ve logun sonunu <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">hata bildirimine</a> yapıştır.</li></ul></div>
   <div class="ipane" id="install-steamos"><ol class="icards"><li class="ic"><p class="ic-t">Masaüstü modu: <b>Steam</b> düğmesi → <b>Power</b> → <b>Switch to Desktop</b>. Böyle görünür.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="0"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Masaüstü modu: Steam düğmesi → Power → Switch to Desktop. Böyle görünür."></button></figure></li><li class="ic"><p class="ic-t">Tarayıcı gerekli: <b>Discover</b> → Firefox → Install. Firefox zaten var — aç.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="1,2"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Tarayıcı gerekli: Discover → Firefox → Install. Firefox zaten var — aç."></button></figure></li><li class="ic"><p class="ic-t">Bu sitede: <b>İndir</b> → <b>Steam Deck</b>.</p><figure class="use-fig" data-use="ust-site-dlg" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-site-dlg-tr.webp"><img width="1440" height="900" src="../img/ust-site-dlg-tr-m.webp" loading="lazy" alt="Bu sitede: İndir → Steam Deck."></button></figure></li><li class="ic"><p class="ic-t"><b>Dolphin</b> → Downloads → zip'e sağ tık → <b>Extract</b> → <b>Extract archive here</b>.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Dolphin → Downloads → zip&#x27;e sağ tık → Extract → Extract archive here."></button></figure></li><li class="ic"><p class="ic-t"><b>Hot Pursuit Soundtrack</b> klasörünü aç, <b>First Launch</b>'a çift tıkla ve dili seç → “Başlat” (bir dakikaya kadar).</p></li><li class="ic"><p class="ic-t">Koşulları kabul et — program oyunu kendisi bulur. Kontrol et ve <b>Doğru</b>'a bas.</p><figure class="use-fig" data-use="ust-i-where" data-only="1"><button class="shot-btn" type="button" data-full="../img/ust-i-where-tr.webp"><img width="1440" height="900" src="../img/ust-i-where-tr-m.webp" loading="lazy" alt="Koşulları kabul et — program oyunu kendisi bulur. Kontrol et ve Doğru&#x27;a bas."></button></figure></li><li class="ic"><p class="ic-t">Şarkı ekle, oyunu kapat ve <b>Oyuna kur</b>'a bas.</p><figure class="use-fig" data-use="ust-i-addinst"><button class="shot-btn" type="button" data-full="../img/use-main-tr.webp"><img width="1440" height="900" src="../img/use-main-tr-m.webp" loading="lazy" alt="Şarkı ekle, oyunu kapat ve Oyuna kur&#x27;a bas."></button></figure></li><li class="ic"><p class="ic-t"><b>Return to Gaming Mode</b> → oyunu her zamanki gibi başlat.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="4"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Return to Gaming Mode → oyunu her zamanki gibi başlat."></button></figure></li></ol>
     <h3 class="inst-e">Bir şey ters giderse</h3><ul class="inst-err"><li><b>Hot Pursuit Soundtrack.exe'ye çift tık bir şey yapmıyor</b> — SteamOS'ta normal: <b>First Launch</b>'u kullan, sonra uygulama menüsü (<b>Oyunlar</b> → <b>Hot Pursuit Soundtrack</b>) ya da program klasöründeki <b>Launch</b>.</li><li><b>“Oyun açık ve dosyalarını kilitliyor”</b> — oyunu kapat ve tekrar bas.</li><li><b>Müzik değişmedi</b> — kurulum sırasında oyun kapalı mıydı? Doğru oyun seçili mi (2010 / Remastered)?</li><li><b>Steam → Özellikler → Yüklü Dosyalar → Oyun dosyalarının bütünlüğünü doğrula</b> orijinal müziği geri getirir — tekrar <b>Oyuna kur</b>'a bas.</li><li><b>Çevrim içi oynamadan önce</b> <b>Orijinali geri yükle</b>'a bas — program oyunun müzik dosyalarını değiştirir.</li><li><b>Başka bir şey</b>: loglar <b>data/log.txt</b> ve <b>data/steamos-start.log</b>. Ne yaptığını yaz ve logların sonunu <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">hata bildirimine</a> yapıştır.</li></ul></div>
+</div></section>
+
+<section class="sec cop" id="faq"><div class="wrap">
+  <h2><span class="n">06</span>Sorular ve cevaplar</h2>
+  <div class="faq">
+    <article><h3>NFS Hot Pursuit'un müziğini kendi şarkılarımla değiştirebilir miyim?</h3><p>Evet, hem Hot Pursuit (2010) hem de Remastered'da. Şarkı ekle (<b>+ Şarkı ekle</b> ya da <b>▶︎ YT MUSIC'ten</b>), nerede çalacağını işaretle (yarışlar, zamana karşı, Rapid Response, serbest sürüş, takipler), oyunu kapat ve <b>Oyuna kur</b>'a bas. Şarkıların yeni parçalar olarak eklenir, oyunun parçaları kapatılabilir. Her yerde en az bir şarkı olmalı.</p><a class="faq-go" href="#install-windows">Windows'a nasıl kurulur →</a></article>
+    <article><h3>Frosty Mod Manager, anahtar ya da mod yöneticisi gerekiyor mu?</h3><p>Hayır. Hot Pursuit Frostbite kullanmaz: Frosty, şifreleme anahtarı ve mod yöneticisi yok. Program şarkıları doğrudan oyun klasörüne yazar; oyunu her zamanki gibi başlatırsın, Steam'de başlatma seçeneği gerekmez.</p></article>
+    <article><h3>Steam, EA app ve Steam Deck ile çalışıyor mu?</h3><p>Windows 10 veya 11: Steam ya da EA app'teki Hot Pursuit Remastered, Steam'deki Hot Pursuit (2010). Steam Deck (SteamOS): Steam'deki oyunlar, ayrı bir SteamOS zip'iyle. 2010 ve Remastered ayrı kurulur: programda oyunu değiştir ve <b>Oyuna kur</b>'a bir kez daha bas.</p></article>
+    <article><h3>Orijinal müziği nasıl geri getiririm?</h3><p><b>Orijinali geri yükle</b>'ye bas: ilk kurulumdan önce program orijinal müzik dosyalarının bir kopyasını saklar. Steam'deki <b>Oyun dosyalarının bütünlüğünü doğrula</b> da onları geri getirir. Program oyunun müzik dosyalarını değiştirir; çevrim içi oynamadan önce orijinali geri yükle: çevrim içi oynamak kendi sorumluluğunda.</p></article>
+  </div>
 </div></section>
 </main>
 

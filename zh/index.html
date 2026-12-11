@@ -88,6 +88,48 @@
  "dateModified": "2026-12-02"
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://kotovskivan.github.io/HotPursuitSoundtrack/zh/",
+ "inLanguage": "zh-Hans",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "可以把 NFS Hot Pursuit（热力追踪）的音乐换成自己的歌吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "可以，2010 版和重制版都行。添加歌曲（+ 添加歌曲 或 ▶︎ 从 YT Music 导入），勾选播放场景（比赛、计时赛、Rapid Response、自由驾驶、追逐），关闭游戏后点 安装到游戏。你的歌作为新曲目加入，游戏原有曲目可以关闭。每个场景至少要有一首歌。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "需要 Frosty Mod Manager、密钥或模组管理器吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "不需要。Hot Pursuit 不是 Frostbite 引擎：不用 Frosty、不用密钥，也不用模组管理器。程序把歌直接写进游戏文件夹，游戏照常启动，不用设置 Steam 启动选项。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "支持 Steam、EA app 和 Steam Deck 吗？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Windows 10 或 11：Steam 或 EA app 版 Hot Pursuit Remastered，Steam 版 Hot Pursuit（2010）。Steam Deck（SteamOS）：Steam 中的游戏，使用单独的 SteamOS 压缩包。2010 版和重制版要分别安装：在程序里切换游戏，再点一次 安装到游戏。"
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "怎样恢复原版音乐？",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "点 恢复原版：第一次安装前，程序会备份游戏原始音乐文件。Steam 的 验证游戏文件的完整性 也能恢复。程序会修改游戏的音乐文件，所以在线游戏前请先恢复原版；在线游戏风险自负。"
+   }
+  }
+ ]
+}
+</script>
 <link rel="preload" as="image" href="../img/bg.webp" fetchpriority="high">
 <link rel="icon" href="../favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=2">
@@ -421,6 +463,17 @@ footer p{margin:0 0 6px}
 @media(max-width:900px){.feats article{min-height:0}}
 
 .use-fig .mk.mk-rect:empty{border-width:0;aspect-ratio:auto}
+/* 11.12 SEO: вопросы и ответы — плашки как «Только офлайн», кромка красная / синяя по очереди */
+#faq{padding-bottom:40px}
+.faq{display:grid;gap:12px}
+@media (min-width:760px){.faq{grid-template-columns:1fr 1fr}}
+.faq article{display:flex;flex-direction:column;min-width:0;padding:18px 22px 20px;background:var(--plate);border:1px solid var(--line);border-top:3px solid var(--red)}
+.faq article:nth-child(2),.faq article:nth-child(3){border-top-color:var(--blue)}
+.faq h3{margin:0 0 10px;font:italic 800 20px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--red2)}
+.faq article:nth-child(2) h3,.faq article:nth-child(3) h3{color:var(--cyan)}
+.faq p{margin:0;color:#d5dae4;overflow-wrap:break-word}
+.faq-go{align-self:flex-start;margin-top:12px;font-size:14px;letter-spacing:.04em;text-underline-offset:3px}
+.cjk .faq h3{font-style:normal}
 </style>
 <link rel="stylesheet" href="../podval.css">
 <link rel="stylesheet" href="../komiks.css"><!-- 04.12 раздел 02 попапом-комиксом (komiks.js) -->
@@ -518,6 +571,16 @@ footer p{margin:0 0 6px}
     <h3 class="inst-e">遇到问题时</h3><ul class="inst-err"><li><b>“无法访问游戏文件夹”</b> —— 游戏在 Program Files 里（EA app）：关闭程序，右键点击 <b>Hot Pursuit Soundtrack.exe</b> → <b>以管理员身份运行</b>。</li><li><b>“游戏正在运行，占用着自己的文件”</b> —— 关闭游戏再点一次。</li><li><b>音乐没变</b> —— 安装时游戏关了吗？选对游戏了吗（2010 / Remastered）？</li><li><b>Steam → 属性 → 已安装文件 → 验证游戏文件的完整性</b> 会恢复原版音乐 —— 再点一次 <b>安装到游戏</b>。</li><li><b>在线游戏前</b> 点 <b>恢复原版</b> —— 程序会修改游戏的音乐文件。</li><li><b>其他问题</b>：日志是 <b>data\log.txt</b>（窗口里的 <b>日志</b> 按钮）。写下你做了什么，把日志末尾贴到 <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">错误报告</a> 里。</li></ul></div>
   <div class="ipane" id="install-steamos"><ol class="icards"><li class="ic"><p class="ic-t">桌面模式：<b>Steam</b> 键 → <b>Power</b> → <b>Switch to Desktop</b>。桌面模式就是这样。</p><figure class="use-fig" data-use="ust-deck-desk" data-only="0"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="桌面模式：Steam 键 → Power → Switch to Desktop。桌面模式就是这样。"></button></figure></li><li class="ic"><p class="ic-t">需要浏览器：<b>Discover</b> → Firefox → Install。已经有 Firefox —— 直接打开。</p><figure class="use-fig" data-use="ust-deck-desk" data-only="1,2"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="需要浏览器：Discover → Firefox → Install。已经有 Firefox —— 直接打开。"></button></figure></li><li class="ic"><p class="ic-t">在本站：<b>下载</b> → <b>Steam Deck</b>。</p><figure class="use-fig" data-use="ust-site-dlg" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-site-dlg-zh.webp"><img width="1440" height="900" src="../img/ust-site-dlg-zh-m.webp" loading="lazy" alt="在本站：下载 → Steam Deck。"></button></figure></li><li class="ic"><p class="ic-t"><b>Dolphin</b> → Downloads → 右键点 zip → <b>Extract</b> → <b>Extract archive here</b>。</p><figure class="use-fig" data-use="ust-deck-desk" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Dolphin → Downloads → 右键点 zip → Extract → Extract archive here。"></button></figure></li><li class="ic"><p class="ic-t">打开 <b>Hot Pursuit Soundtrack</b> 文件夹，双击 <b>First Launch</b>，选择语言 → “启动”（最多一分钟）。</p></li><li class="ic"><p class="ic-t">接受条款 —— 程序会自己找到游戏。检查后点 <b>正确</b>。</p><figure class="use-fig" data-use="ust-i-where" data-only="1"><button class="shot-btn" type="button" data-full="../img/ust-i-where-zh.webp"><img width="1440" height="900" src="../img/ust-i-where-zh-m.webp" loading="lazy" alt="接受条款 —— 程序会自己找到游戏。检查后点 正确。"></button></figure></li><li class="ic"><p class="ic-t">添加歌曲，关闭游戏，点 <b>安装到游戏</b>。</p><figure class="use-fig" data-use="ust-i-addinst"><button class="shot-btn" type="button" data-full="../img/use-main-zh.webp"><img width="1440" height="900" src="../img/use-main-zh-m.webp" loading="lazy" alt="添加歌曲，关闭游戏，点 安装到游戏。"></button></figure></li><li class="ic"><p class="ic-t"><b>Return to Gaming Mode</b> → 像平常一样启动游戏。</p><figure class="use-fig" data-use="ust-deck-desk" data-only="4"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Return to Gaming Mode → 像平常一样启动游戏。"></button></figure></li></ol>
     <h3 class="inst-e">遇到问题时</h3><ul class="inst-err"><li><b>双击 Hot Pursuit Soundtrack.exe 没反应</b> —— 在 SteamOS 上这是正常的：用 <b>First Launch</b>，之后用应用菜单（<b>游戏</b> → <b>Hot Pursuit Soundtrack</b>）或程序文件夹里的 <b>Launch</b>。</li><li><b>“游戏正在运行，占用着自己的文件”</b> —— 关闭游戏再点一次。</li><li><b>音乐没变</b> —— 安装时游戏关了吗？选对游戏了吗（2010 / Remastered）？</li><li><b>Steam → 属性 → 已安装文件 → 验证游戏文件的完整性</b> 会恢复原版音乐 —— 再点一次 <b>安装到游戏</b>。</li><li><b>在线游戏前</b> 点 <b>恢复原版</b> —— 程序会修改游戏的音乐文件。</li><li><b>其他问题</b>：日志是 <b>data/log.txt</b> 和 <b>data/steamos-start.log</b>。写下你做了什么，把日志末尾贴到 <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">错误报告</a> 里。</li></ul></div>
+</div></section>
+
+<section class="sec cop" id="faq"><div class="wrap">
+  <h2><span class="n">06</span>常见问题</h2>
+  <div class="faq">
+    <article><h3>可以把 NFS Hot Pursuit（热力追踪）的音乐换成自己的歌吗？</h3><p>可以，2010 版和重制版都行。添加歌曲（<b>+ 添加歌曲</b> 或 <b>▶︎ 从 YT Music 导入</b>），勾选播放场景（比赛、计时赛、Rapid Response、自由驾驶、追逐），关闭游戏后点 <b>安装到游戏</b>。你的歌作为新曲目加入，游戏原有曲目可以关闭。每个场景至少要有一首歌。</p><a class="faq-go" href="#install-windows">如何在 Windows 上安装 →</a></article>
+    <article><h3>需要 Frosty Mod Manager、密钥或模组管理器吗？</h3><p>不需要。Hot Pursuit 不是 Frostbite 引擎：不用 Frosty、不用密钥，也不用模组管理器。程序把歌直接写进游戏文件夹，游戏照常启动，不用设置 Steam 启动选项。</p></article>
+    <article><h3>支持 Steam、EA app 和 Steam Deck 吗？</h3><p>Windows 10 或 11：Steam 或 EA app 版 Hot Pursuit Remastered，Steam 版 Hot Pursuit（2010）。Steam Deck（SteamOS）：Steam 中的游戏，使用单独的 SteamOS 压缩包。2010 版和重制版要分别安装：在程序里切换游戏，再点一次 <b>安装到游戏</b>。</p></article>
+    <article><h3>怎样恢复原版音乐？</h3><p>点 <b>恢复原版</b>：第一次安装前，程序会备份游戏原始音乐文件。Steam 的 <b>验证游戏文件的完整性</b> 也能恢复。程序会修改游戏的音乐文件，所以在线游戏前请先恢复原版；在线游戏风险自负。</p></article>
+  </div>
 </div></section>
 </main>
 

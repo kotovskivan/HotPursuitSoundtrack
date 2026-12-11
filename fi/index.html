@@ -88,6 +88,48 @@
  "dateModified": "2026-12-02"
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://kotovskivan.github.io/HotPursuitSoundtrack/fi/",
+ "inLanguage": "fi",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Voiko NFS Hot Pursuitin musiikin vaihtaa omiin biiseihin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Kyllä, sekä Hot Pursuitissa (2010) että Remasteredissa. Lisää biisi (+ Lisää biisi tai ▶︎ YT Musicista), merkitse missä se soi (kisat, aika-ajo, Rapid Response, vapaa ajo, takaa-ajot), sulje peli ja paina Asenna peliin. Biisisi lisätään uusina kappaleina, ja pelin omat kappaleet voi kytkeä pois. Jokaisessa paikassa pitää olla vähintään yksi biisi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Tarvitaanko Frosty Mod Manageria, avainta tai modienhallintaa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ei. Hot Pursuit ei ole Frostbite-pohjainen: ei Frostya, ei salausavainta eikä modienhallintaa. Ohjelma kirjoittaa biisit suoraan pelin kansioon, ja peli käynnistetään tavalliseen tapaan ilman Steamin käynnistysasetuksia."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Toimiiko Steamin, EA appin ja Steam Deckin kanssa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Windows 10 tai 11: Hot Pursuit Remastered Steamista tai EA appista, Hot Pursuit (2010) Steamista. Steam Deck (SteamOS): Steamin pelit ja erillinen SteamOS-zip. 2010 ja Remastered asennetaan erikseen: vaihda peli ohjelmassa ja paina Asenna peliin vielä kerran."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Miten saan alkuperäisen musiikin takaisin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Paina Palauta alkuperäinen: ennen ensimmäistä asennusta ohjelma tallentaa kopion alkuperäisistä musiikkitiedostoista. Myös Steamin Tarkista pelitiedostojen eheys palauttaa ne. Ohjelma muuttaa pelin musiikkitiedostoja, joten palauta alkuperäinen ennen verkkopeliä: verkossa omalla vastuulla."
+   }
+  }
+ ]
+}
+</script>
 <link rel="preload" as="image" href="../img/bg.webp" fetchpriority="high">
 <link rel="icon" href="../favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=2">
@@ -421,6 +463,17 @@ footer p{margin:0 0 6px}
 @media(max-width:900px){.feats article{min-height:0}}
 
 .use-fig .mk.mk-rect:empty{border-width:0;aspect-ratio:auto}
+/* 11.12 SEO: вопросы и ответы — плашки как «Только офлайн», кромка красная / синяя по очереди */
+#faq{padding-bottom:40px}
+.faq{display:grid;gap:12px}
+@media (min-width:760px){.faq{grid-template-columns:1fr 1fr}}
+.faq article{display:flex;flex-direction:column;min-width:0;padding:18px 22px 20px;background:var(--plate);border:1px solid var(--line);border-top:3px solid var(--red)}
+.faq article:nth-child(2),.faq article:nth-child(3){border-top-color:var(--blue)}
+.faq h3{margin:0 0 10px;font:italic 800 20px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--red2)}
+.faq article:nth-child(2) h3,.faq article:nth-child(3) h3{color:var(--cyan)}
+.faq p{margin:0;color:#d5dae4;overflow-wrap:break-word}
+.faq-go{align-self:flex-start;margin-top:12px;font-size:14px;letter-spacing:.04em;text-underline-offset:3px}
+.cjk .faq h3{font-style:normal}
 </style>
 <link rel="stylesheet" href="../podval.css">
 <link rel="stylesheet" href="../komiks.css"><!-- 04.12 раздел 02 попапом-комиксом (komiks.js) -->
@@ -518,6 +571,16 @@ footer p{margin:0 0 6px}
     <h3 class="inst-e">Jos jokin menee pieleen</h3><ul class="inst-err"><li><b>”Ei pääsyä pelikansioon”</b> — peli on Program Filesissa (EA app): sulje ohjelma, oikea klikkaus <b>Hot Pursuit Soundtrack.exe</b> → <b>Suorita järjestelmänvalvojana</b>.</li><li><b>”Peli on käynnissä ja pitää tiedostojaan lukossa”</b> — sulje peli ja paina uudelleen.</li><li><b>Musiikki ei muuttunut</b> — oliko peli suljettu asennuksen aikana? Onko oikea peli valittuna (2010 / Remastered)?</li><li><b>Steam → Ominaisuudet → Tiedostot → Tarkista pelitiedostojen eheys</b> palauttaa alkuperäisen musiikin — paina taas <b>Asenna peliin</b>.</li><li><b>Ennen verkkopelaamista</b> paina <b>Palauta alkuperäinen</b> — ohjelma muuttaa pelin musiikkitiedostoja.</li><li><b>Jotain muuta</b>: loki on <b>data\log.txt</b> (ikkunan <b>Loki</b>-painike). Kerro, mitä teit, ja liitä lokin loppu <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">vikailmoitukseen</a>.</li></ul></div>
   <div class="ipane" id="install-steamos"><ol class="icards"><li class="ic"><p class="ic-t">Työpöytätila: <b>Steam</b>-painike → <b>Power</b> → <b>Switch to Desktop</b>. Tältä se näyttää.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="0"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Työpöytätila: Steam-painike → Power → Switch to Desktop. Tältä se näyttää."></button></figure></li><li class="ic"><p class="ic-t">Tarvitaan selain: <b>Discover</b> → Firefox → Install. Firefox on jo — avaa se.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="1,2"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Tarvitaan selain: Discover → Firefox → Install. Firefox on jo — avaa se."></button></figure></li><li class="ic"><p class="ic-t">Tällä sivulla: <b>Lataa</b> → <b>Steam Deck</b>.</p><figure class="use-fig" data-use="ust-site-dlg" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-site-dlg-fi.webp"><img width="1440" height="900" src="../img/ust-site-dlg-fi-m.webp" loading="lazy" alt="Tällä sivulla: Lataa → Steam Deck."></button></figure></li><li class="ic"><p class="ic-t"><b>Dolphin</b> → Downloads → oikea klikkaus zipiin → <b>Extract</b> → <b>Extract archive here</b>.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Dolphin → Downloads → oikea klikkaus zipiin → Extract → Extract archive here."></button></figure></li><li class="ic"><p class="ic-t">Avaa kansio <b>Hot Pursuit Soundtrack</b>, kaksoisklikkaa <b>First Launch</b> ja valitse kieli → ”Käynnistä” (enintään minuutti).</p></li><li class="ic"><p class="ic-t">Hyväksy ehdot — ohjelma löytää pelin itse. Tarkista ja paina <b>Oikein</b>.</p><figure class="use-fig" data-use="ust-i-where" data-only="1"><button class="shot-btn" type="button" data-full="../img/ust-i-where-fi.webp"><img width="1440" height="900" src="../img/ust-i-where-fi-m.webp" loading="lazy" alt="Hyväksy ehdot — ohjelma löytää pelin itse. Tarkista ja paina Oikein."></button></figure></li><li class="ic"><p class="ic-t">Lisää biisit, sulje peli ja paina <b>Asenna peliin</b>.</p><figure class="use-fig" data-use="ust-i-addinst"><button class="shot-btn" type="button" data-full="../img/use-main-fi.webp"><img width="1440" height="900" src="../img/use-main-fi-m.webp" loading="lazy" alt="Lisää biisit, sulje peli ja paina Asenna peliin."></button></figure></li><li class="ic"><p class="ic-t"><b>Return to Gaming Mode</b> → käynnistä peli tavalliseen tapaan.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="4"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Return to Gaming Mode → käynnistä peli tavalliseen tapaan."></button></figure></li></ol>
     <h3 class="inst-e">Jos jokin menee pieleen</h3><ul class="inst-err"><li><b>Kaksoisklikkaus Hot Pursuit Soundtrack.exe:hen ei tee mitään</b> — SteamOS:ssä normaalia: käytä <b>First Launchia</b>, myöhemmin sovellusvalikkoa (<b>Pelit</b> → <b>Hot Pursuit Soundtrack</b>) tai ohjelman kansion <b>Launchia</b>.</li><li><b>”Peli on käynnissä ja pitää tiedostojaan lukossa”</b> — sulje peli ja paina uudelleen.</li><li><b>Musiikki ei muuttunut</b> — oliko peli suljettu asennuksen aikana? Onko oikea peli valittuna (2010 / Remastered)?</li><li><b>Steam → Ominaisuudet → Tiedostot → Tarkista pelitiedostojen eheys</b> palauttaa alkuperäisen musiikin — paina taas <b>Asenna peliin</b>.</li><li><b>Ennen verkkopelaamista</b> paina <b>Palauta alkuperäinen</b> — ohjelma muuttaa pelin musiikkitiedostoja.</li><li><b>Jotain muuta</b>: lokit ovat <b>data/log.txt</b> ja <b>data/steamos-start.log</b>. Kerro, mitä teit, ja liitä lokien loppu <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">vikailmoitukseen</a>.</li></ul></div>
+</div></section>
+
+<section class="sec cop" id="faq"><div class="wrap">
+  <h2><span class="n">06</span>Kysymyksiä ja vastauksia</h2>
+  <div class="faq">
+    <article><h3>Voiko NFS Hot Pursuitin musiikin vaihtaa omiin biiseihin?</h3><p>Kyllä, sekä Hot Pursuitissa (2010) että Remasteredissa. Lisää biisi (<b>+ Lisää biisi</b> tai <b>▶︎ YT Musicista</b>), merkitse missä se soi (kisat, aika-ajo, Rapid Response, vapaa ajo, takaa-ajot), sulje peli ja paina <b>Asenna peliin</b>. Biisisi lisätään uusina kappaleina, ja pelin omat kappaleet voi kytkeä pois. Jokaisessa paikassa pitää olla vähintään yksi biisi.</p><a class="faq-go" href="#install-windows">Näin asennat Windowsiin →</a></article>
+    <article><h3>Tarvitaanko Frosty Mod Manageria, avainta tai modienhallintaa?</h3><p>Ei. Hot Pursuit ei ole Frostbite-pohjainen: ei Frostya, ei salausavainta eikä modienhallintaa. Ohjelma kirjoittaa biisit suoraan pelin kansioon, ja peli käynnistetään tavalliseen tapaan ilman Steamin käynnistysasetuksia.</p></article>
+    <article><h3>Toimiiko Steamin, EA appin ja Steam Deckin kanssa?</h3><p>Windows 10 tai 11: Hot Pursuit Remastered Steamista tai EA appista, Hot Pursuit (2010) Steamista. Steam Deck (SteamOS): Steamin pelit ja erillinen SteamOS-zip. 2010 ja Remastered asennetaan erikseen: vaihda peli ohjelmassa ja paina <b>Asenna peliin</b> vielä kerran.</p></article>
+    <article><h3>Miten saan alkuperäisen musiikin takaisin?</h3><p>Paina <b>Palauta alkuperäinen</b>: ennen ensimmäistä asennusta ohjelma tallentaa kopion alkuperäisistä musiikkitiedostoista. Myös Steamin <b>Tarkista pelitiedostojen eheys</b> palauttaa ne. Ohjelma muuttaa pelin musiikkitiedostoja, joten palauta alkuperäinen ennen verkkopeliä: verkossa omalla vastuulla.</p></article>
+  </div>
 </div></section>
 </main>
 

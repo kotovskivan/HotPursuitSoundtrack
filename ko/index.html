@@ -88,6 +88,48 @@
  "dateModified": "2026-12-02"
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://kotovskivan.github.io/HotPursuitSoundtrack/ko/",
+ "inLanguage": "ko",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "NFS Hot Pursuit(핫 퍼슛)의 음악을 내 노래로 바꿀 수 있나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "네, 2010과 리마스터 모두 됩니다. 노래를 추가하고(+ 노래 추가 또는 ▶︎ YT Music에서) 재생할 곳(레이스, 타임 트라이얼, Rapid Response, 자유 주행, 추격)을 체크한 다음, 게임을 닫고 게임에 설치를 누르세요. 노래는 새 트랙으로 추가되고 게임 원곡은 끌 수 있습니다. 모든 장소에 최소 한 곡은 있어야 합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Frosty Mod Manager, 키, 모드 매니저가 필요한가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아니요. Hot Pursuit는 Frostbite가 아니라서 Frosty도, 암호화 키도, 모드 매니저도 필요 없습니다. 프로그램이 노래를 게임 폴더에 바로 쓰고, 게임은 평소처럼 실행합니다. Steam 시작 옵션도 필요 없습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Steam, EA app, Steam Deck에서 되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Windows 10/11: Hot Pursuit Remastered는 Steam 또는 EA app, Hot Pursuit(2010)는 Steam. Steam Deck(SteamOS): Steam의 게임과 전용 SteamOS zip을 사용합니다. 2010과 리마스터는 따로 설치합니다: 프로그램에서 게임을 바꾸고 게임에 설치를 한 번 더 누르세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "원래 음악으로 되돌리려면?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "원본 복원을 누르세요. 첫 설치 전에 프로그램이 원본 음악 파일을 백업해 둡니다. Steam의 게임 파일 무결성 검사로도 되돌릴 수 있습니다. 프로그램은 게임의 음악 파일을 바꾸므로 온라인 전에 원본을 복원하세요. 온라인은 본인 책임입니다."
+   }
+  }
+ ]
+}
+</script>
 <link rel="preload" as="image" href="../img/bg.webp" fetchpriority="high">
 <link rel="icon" href="../favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=2">
@@ -421,6 +463,17 @@ footer p{margin:0 0 6px}
 @media(max-width:900px){.feats article{min-height:0}}
 
 .use-fig .mk.mk-rect:empty{border-width:0;aspect-ratio:auto}
+/* 11.12 SEO: вопросы и ответы — плашки как «Только офлайн», кромка красная / синяя по очереди */
+#faq{padding-bottom:40px}
+.faq{display:grid;gap:12px}
+@media (min-width:760px){.faq{grid-template-columns:1fr 1fr}}
+.faq article{display:flex;flex-direction:column;min-width:0;padding:18px 22px 20px;background:var(--plate);border:1px solid var(--line);border-top:3px solid var(--red)}
+.faq article:nth-child(2),.faq article:nth-child(3){border-top-color:var(--blue)}
+.faq h3{margin:0 0 10px;font:italic 800 20px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--red2)}
+.faq article:nth-child(2) h3,.faq article:nth-child(3) h3{color:var(--cyan)}
+.faq p{margin:0;color:#d5dae4;overflow-wrap:break-word}
+.faq-go{align-self:flex-start;margin-top:12px;font-size:14px;letter-spacing:.04em;text-underline-offset:3px}
+.cjk .faq h3{font-style:normal}
 </style>
 <link rel="stylesheet" href="../podval.css">
 <link rel="stylesheet" href="../komiks.css"><!-- 04.12 раздел 02 попапом-комиксом (komiks.js) -->
@@ -518,6 +571,16 @@ footer p{margin:0 0 6px}
     <h3 class="inst-e">문제가 생기면</h3><ul class="inst-err"><li><b>“게임 폴더에 접근할 수 없습니다”</b> — 게임이 Program Files에 있습니다(EA app): 프로그램을 닫고 <b>Hot Pursuit Soundtrack.exe</b>를 마우스 오른쪽 클릭 → <b>관리자 권한으로 실행</b>.</li><li><b>“게임이 실행 중이라 파일을 쓰고 있어요”</b> — 게임을 닫고 다시 누르세요.</li><li><b>음악이 안 바뀜</b> — 설치하는 동안 게임이 꺼져 있었나요? 맞는 게임(2010 / Remastered)을 골랐나요?</li><li><b>Steam → 속성 → 설치된 파일 → 게임 파일 무결성 검사</b>는 원래 음악을 되돌립니다 — 다시 <b>게임에 설치</b>을 누르세요.</li><li><b>온라인으로 하기 전에</b> <b>원본 복원</b>를 누르세요 — 프로그램이 게임의 음악 파일을 바꿉니다.</li><li><b>그 밖의 문제</b>: 로그는 <b>data\log.txt</b>(창의 <b>로그</b> 버튼). 무엇을 했는지 쓰고 로그 끝부분을 <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">버그 신고</a>에 붙여 넣으세요.</li></ul></div>
   <div class="ipane" id="install-steamos"><ol class="icards"><li class="ic"><p class="ic-t">데스크톱 모드: <b>Steam</b> 버튼 → <b>Power</b> → <b>Switch to Desktop</b>. 이렇게 생겼어요.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="0"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="데스크톱 모드: Steam 버튼 → Power → Switch to Desktop. 이렇게 생겼어요."></button></figure></li><li class="ic"><p class="ic-t">브라우저가 필요: <b>Discover</b> → Firefox → Install. Firefox가 이미 있으면 열기.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="1,2"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="브라우저가 필요: Discover → Firefox → Install. Firefox가 이미 있으면 열기."></button></figure></li><li class="ic"><p class="ic-t">이 사이트에서: <b>다운로드</b> → <b>Steam Deck</b>.</p><figure class="use-fig" data-use="ust-site-dlg" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-site-dlg-ko.webp"><img width="1440" height="900" src="../img/ust-site-dlg-ko-m.webp" loading="lazy" alt="이 사이트에서: 다운로드 → Steam Deck."></button></figure></li><li class="ic"><p class="ic-t"><b>Dolphin</b> → Downloads → zip 마우스 오른쪽 클릭 → <b>Extract</b> → <b>Extract archive here</b>.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Dolphin → Downloads → zip 마우스 오른쪽 클릭 → Extract → Extract archive here."></button></figure></li><li class="ic"><p class="ic-t"><b>Hot Pursuit Soundtrack</b> 폴더를 열고 <b>First Launch</b>를 더블 클릭해 언어 선택 → “시작”(최대 1분).</p></li><li class="ic"><p class="ic-t">약관에 동의 — 프로그램이 게임을 스스로 찾습니다. 확인하고 <b>맞아요</b>.</p><figure class="use-fig" data-use="ust-i-where" data-only="1"><button class="shot-btn" type="button" data-full="../img/ust-i-where-ko.webp"><img width="1440" height="900" src="../img/ust-i-where-ko-m.webp" loading="lazy" alt="약관에 동의 — 프로그램이 게임을 스스로 찾습니다. 확인하고 맞아요."></button></figure></li><li class="ic"><p class="ic-t">노래를 추가하고 게임을 닫은 뒤 <b>게임에 설치</b> 클릭.</p><figure class="use-fig" data-use="ust-i-addinst"><button class="shot-btn" type="button" data-full="../img/use-main-ko.webp"><img width="1440" height="900" src="../img/use-main-ko-m.webp" loading="lazy" alt="노래를 추가하고 게임을 닫은 뒤 게임에 설치 클릭."></button></figure></li><li class="ic"><p class="ic-t"><b>Return to Gaming Mode</b> → 평소처럼 게임 실행.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="4"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Return to Gaming Mode → 평소처럼 게임 실행."></button></figure></li></ol>
     <h3 class="inst-e">문제가 생기면</h3><ul class="inst-err"><li><b>Hot Pursuit Soundtrack.exe를 더블 클릭해도 아무 일도 없음</b> — SteamOS에서는 정상: <b>First Launch</b>, 다음부터는 앱 메뉴(<b>게임</b> → <b>Hot Pursuit Soundtrack</b>)나 프로그램 폴더의 <b>Launch</b>를 쓰세요.</li><li><b>“게임이 실행 중이라 파일을 쓰고 있어요”</b> — 게임을 닫고 다시 누르세요.</li><li><b>음악이 안 바뀜</b> — 설치하는 동안 게임이 꺼져 있었나요? 맞는 게임(2010 / Remastered)을 골랐나요?</li><li><b>Steam → 속성 → 설치된 파일 → 게임 파일 무결성 검사</b>는 원래 음악을 되돌립니다 — 다시 <b>게임에 설치</b>을 누르세요.</li><li><b>온라인으로 하기 전에</b> <b>원본 복원</b>를 누르세요 — 프로그램이 게임의 음악 파일을 바꿉니다.</li><li><b>그 밖의 문제</b>: 로그는 <b>data/log.txt</b>와 <b>data/steamos-start.log</b>. 무엇을 했는지 쓰고 로그 끝부분을 <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">버그 신고</a>에 붙여 넣으세요.</li></ul></div>
+</div></section>
+
+<section class="sec cop" id="faq"><div class="wrap">
+  <h2><span class="n">06</span>자주 묻는 질문</h2>
+  <div class="faq">
+    <article><h3>NFS Hot Pursuit(핫 퍼슛)의 음악을 내 노래로 바꿀 수 있나요?</h3><p>네, 2010과 리마스터 모두 됩니다. 노래를 추가하고(<b>+ 노래 추가</b> 또는 <b>▶︎ YT Music에서</b>) 재생할 곳(레이스, 타임 트라이얼, Rapid Response, 자유 주행, 추격)을 체크한 다음, 게임을 닫고 <b>게임에 설치</b>를 누르세요. 노래는 새 트랙으로 추가되고 게임 원곡은 끌 수 있습니다. 모든 장소에 최소 한 곡은 있어야 합니다.</p><a class="faq-go" href="#install-windows">Windows에 설치하는 방법 →</a></article>
+    <article><h3>Frosty Mod Manager, 키, 모드 매니저가 필요한가요?</h3><p>아니요. Hot Pursuit는 Frostbite가 아니라서 Frosty도, 암호화 키도, 모드 매니저도 필요 없습니다. 프로그램이 노래를 게임 폴더에 바로 쓰고, 게임은 평소처럼 실행합니다. Steam 시작 옵션도 필요 없습니다.</p></article>
+    <article><h3>Steam, EA app, Steam Deck에서 되나요?</h3><p>Windows 10/11: Hot Pursuit Remastered는 Steam 또는 EA app, Hot Pursuit(2010)는 Steam. Steam Deck(SteamOS): Steam의 게임과 전용 SteamOS zip을 사용합니다. 2010과 리마스터는 따로 설치합니다: 프로그램에서 게임을 바꾸고 <b>게임에 설치</b>를 한 번 더 누르세요.</p></article>
+    <article><h3>원래 음악으로 되돌리려면?</h3><p><b>원본 복원</b>을 누르세요. 첫 설치 전에 프로그램이 원본 음악 파일을 백업해 둡니다. Steam의 <b>게임 파일 무결성 검사</b>로도 되돌릴 수 있습니다. 프로그램은 게임의 음악 파일을 바꾸므로 온라인 전에 원본을 복원하세요. 온라인은 본인 책임입니다.</p></article>
+  </div>
 </div></section>
 </main>
 

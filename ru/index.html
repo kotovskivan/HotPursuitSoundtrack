@@ -88,6 +88,48 @@
  "dateModified": "2026-12-02"
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://kotovskivan.github.io/HotPursuitSoundtrack/ru/",
+ "inLanguage": "ru",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Можно ли заменить музыку в NFS Hot Pursuit своими песнями?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да, и в Hot Pursuit (2010), и в Remastered. Добавь песню (+ Добавить песню или ▶︎ Из YT Music), отметь, где она играет: гонки, на время, Rapid Response, свободная езда, погони. Закрой игру и нажми Установить в игру. Песни добавляются новыми треками, а треки игры можно выключить. В каждом месте должна быть хоть одна песня."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Нужны ли Frosty Mod Manager, ключ или менеджер модов?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Нет. Hot Pursuit не на Frostbite, поэтому ни Frosty, ни ключа шифрования, ни менеджера модов не надо. Программа пишет песни прямо в папку игры, а игру запускаешь как обычно — без параметров запуска в Steam."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Работает ли со Steam, EA app и Steam Deck?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Windows 10 или 11: Hot Pursuit Remastered из Steam или EA app, Hot Pursuit (2010) из Steam. Steam Deck (SteamOS): игры из Steam, отдельный zip для SteamOS. 2010 и Remastered устанавливаются отдельно: переключи игру в программе и нажми Установить в игру еще раз."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Как вернуть оригинальную музыку?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Нажми Вернуть как было — еще до первой установки программа сохраняет копию оригинальных файлов музыки. Проверка целостности файлов игры в Steam тоже их возвращает. Программа меняет музыкальные файлы игры, поэтому перед игрой онлайн верни оригинал: онлайн — на свой риск."
+   }
+  }
+ ]
+}
+</script>
 <link rel="preload" as="image" href="../img/bg.webp" fetchpriority="high">
 <link rel="icon" href="../favicon.ico?v=2" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=2">
@@ -421,6 +463,17 @@ footer p{margin:0 0 6px}
 @media(max-width:900px){.feats article{min-height:0}}
 
 .use-fig .mk.mk-rect:empty{border-width:0;aspect-ratio:auto}
+/* 11.12 SEO: вопросы и ответы — плашки как «Только офлайн», кромка красная / синяя по очереди */
+#faq{padding-bottom:40px}
+.faq{display:grid;gap:12px}
+@media (min-width:760px){.faq{grid-template-columns:1fr 1fr}}
+.faq article{display:flex;flex-direction:column;min-width:0;padding:18px 22px 20px;background:var(--plate);border:1px solid var(--line);border-top:3px solid var(--red)}
+.faq article:nth-child(2),.faq article:nth-child(3){border-top-color:var(--blue)}
+.faq h3{margin:0 0 10px;font:italic 800 20px/1.2 Bahnschrift,"Arial Narrow",sans-serif;text-transform:uppercase;color:var(--red2)}
+.faq article:nth-child(2) h3,.faq article:nth-child(3) h3{color:var(--cyan)}
+.faq p{margin:0;color:#d5dae4;overflow-wrap:break-word}
+.faq-go{align-self:flex-start;margin-top:12px;font-size:14px;letter-spacing:.04em;text-underline-offset:3px}
+.cjk .faq h3{font-style:normal}
 </style>
 <link rel="stylesheet" href="../podval.css">
 <link rel="stylesheet" href="../komiks.css"><!-- 04.12 раздел 02 попапом-комиксом (komiks.js) -->
@@ -518,6 +571,16 @@ footer p{margin:0 0 6px}
     <h3 class="inst-e">Если что-то не так</h3><ul class="inst-err"><li><b>«Нет доступа к папке игры»</b> — игра лежит в Program Files (EA app): закрой программу, правой кнопкой по <b>Hot Pursuit Soundtrack.exe</b> → <b>Запуск от имени администратора</b>.</li><li><b>«Игра запущена и держит свои файлы»</b> — закрой игру и нажми еще раз.</li><li><b>Музыка не поменялась</b> — была ли игра закрыта во время установки? Выбрана ли та игра (2010 / Remastered)?</li><li><b>Steam → Свойства → Установленные файлы → Проверить целостность файлов игры</b> возвращает оригинальную музыку — нажми <b>Установить в игру</b> еще раз.</li><li><b>Перед игрой онлайн</b> нажми <b>Вернуть как было</b> — программа меняет музыкальные файлы игры.</li><li><b>Что-то другое</b>: лог — <b>data\log.txt</b> (кнопка <b>Лог</b> в окне). Напиши, что делал, и вставь конец лога в <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">отчет об ошибке</a>.</li></ul></div>
   <div class="ipane" id="install-steamos"><ol class="icards"><li class="ic"><p class="ic-t">Режим рабочего стола: кнопка <b>Steam</b> → <b>Power</b> → <b>Switch to Desktop</b>. Вот так он выглядит.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="0"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Режим рабочего стола: кнопка Steam → Power → Switch to Desktop. Вот так он выглядит."></button></figure></li><li class="ic"><p class="ic-t">Нужен браузер: <b>Discover</b> → Firefox → Install. Firefox уже есть — открывай его.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="1,2"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Нужен браузер: Discover → Firefox → Install. Firefox уже есть — открывай его."></button></figure></li><li class="ic"><p class="ic-t">На этом сайте: <b>Скачать</b> → <b>Steam Deck</b>.</p><figure class="use-fig" data-use="ust-site-dlg" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-site-dlg-ru.webp"><img width="1440" height="900" src="../img/ust-site-dlg-ru-m.webp" loading="lazy" alt="На этом сайте: Скачать → Steam Deck."></button></figure></li><li class="ic"><p class="ic-t"><b>Dolphin</b> → Downloads → правой кнопкой по zip → <b>Extract</b> → <b>Extract archive here</b>.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="3"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Dolphin → Downloads → правой кнопкой по zip → Extract → Extract archive here."></button></figure></li><li class="ic"><p class="ic-t">Открой папку <b>Hot Pursuit Soundtrack</b>, дважды щелкни <b>First Launch</b> и выбери язык → «Запустить» (до минуты).</p></li><li class="ic"><p class="ic-t">Прими условия — программа сама найдет игру. Проверь и нажми <b>Верно</b>.</p><figure class="use-fig" data-use="ust-i-where" data-only="1"><button class="shot-btn" type="button" data-full="../img/ust-i-where-ru.webp"><img width="1440" height="900" src="../img/ust-i-where-ru-m.webp" loading="lazy" alt="Прими условия — программа сама найдет игру. Проверь и нажми Верно."></button></figure></li><li class="ic"><p class="ic-t">Добавь песни, закрой игру и нажми <b>Установить в игру</b>.</p><figure class="use-fig" data-use="ust-i-addinst"><button class="shot-btn" type="button" data-full="../img/use-main-ru.webp"><img width="1440" height="900" src="../img/use-main-ru-m.webp" loading="lazy" alt="Добавь песни, закрой игру и нажми Установить в игру."></button></figure></li><li class="ic"><p class="ic-t"><b>Return to Gaming Mode</b> → запускай игру как обычно.</p><figure class="use-fig" data-use="ust-deck-desk" data-only="4"><button class="shot-btn" type="button" data-full="../img/ust-deck-desk.webp"><img width="1280" height="800" src="../img/ust-deck-desk-m.webp" loading="lazy" alt="Return to Gaming Mode → запускай игру как обычно."></button></figure></li></ol>
     <h3 class="inst-e">Если что-то не так</h3><ul class="inst-err"><li><b>Двойной щелчок по Hot Pursuit Soundtrack.exe ничего не делает</b> — на SteamOS так и должно быть: запускай <b>First Launch</b>, дальше — меню приложений (<b>Игры</b> → <b>Hot Pursuit Soundtrack</b>) или <b>Launch</b> в папке программы.</li><li><b>«Игра запущена и держит свои файлы»</b> — закрой игру и нажми еще раз.</li><li><b>Музыка не поменялась</b> — была ли игра закрыта во время установки? Выбрана ли та игра (2010 / Remastered)?</li><li><b>Steam → Свойства → Установленные файлы → Проверить целостность файлов игры</b> возвращает оригинальную музыку — нажми <b>Установить в игру</b> еще раз.</li><li><b>Перед игрой онлайн</b> нажми <b>Вернуть как было</b> — программа меняет музыкальные файлы игры.</li><li><b>Что-то другое</b>: логи — <b>data/log.txt</b> и <b>data/steamos-start.log</b>. Напиши, что делал, и вставь конец логов в <a href="https://forms.gle/StNa4GFZRHckFVpi8" target="_blank" rel="noopener">отчет об ошибке</a>.</li></ul></div>
+</div></section>
+
+<section class="sec cop" id="faq"><div class="wrap">
+  <h2><span class="n">06</span>Вопросы и ответы</h2>
+  <div class="faq">
+    <article><h3>Можно ли заменить музыку в NFS Hot Pursuit своими песнями?</h3><p>Да, и в Hot Pursuit (2010), и в Remastered. Добавь песню (<b>+ Добавить песню</b> или <b>▶︎ Из YT Music</b>), отметь, где она играет: гонки, на время, Rapid Response, свободная езда, погони. Закрой игру и нажми <b>Установить в игру</b>. Песни добавляются новыми треками, а треки игры можно выключить. В каждом месте должна быть хоть одна песня.</p><a class="faq-go" href="#install-windows">Как установить на Windows →</a></article>
+    <article><h3>Нужны ли Frosty Mod Manager, ключ или менеджер модов?</h3><p>Нет. Hot Pursuit не на Frostbite, поэтому ни Frosty, ни ключа шифрования, ни менеджера модов не надо. Программа пишет песни прямо в папку игры, а игру запускаешь как обычно — без параметров запуска в Steam.</p></article>
+    <article><h3>Работает ли со Steam, EA app и Steam Deck?</h3><p>Windows 10 или 11: Hot Pursuit Remastered из Steam или EA app, Hot Pursuit (2010) из Steam. Steam Deck (SteamOS): игры из Steam, отдельный zip для SteamOS. 2010 и Remastered устанавливаются отдельно: переключи игру в программе и нажми <b>Установить в игру</b> еще раз.</p></article>
+    <article><h3>Как вернуть оригинальную музыку?</h3><p>Нажми <b>Вернуть как было</b> — еще до первой установки программа сохраняет копию оригинальных файлов музыки. Проверка целостности файлов игры в Steam тоже их возвращает. Программа меняет музыкальные файлы игры, поэтому перед игрой онлайн верни оригинал: онлайн — на свой риск.</p></article>
+  </div>
 </div></section>
 </main>
 
