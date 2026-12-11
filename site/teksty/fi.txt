@@ -28,8 +28,8 @@ hOff = Vain offline
 license = Koodi on kirjoitettu tekoälyn avulla (Claude, Anthropic). Lisenssi — GNU GPL v3: käytä, jaa, muokkaa — säilytä maininta ”Kitivski + Claude” ja pidä lähdekoodi avoimena.
 
 # --- Hot Pursuit ---
-seo_title = Hot Pursuit Soundtrack — omaa musiikkia NFS Hot Pursuitiin ja Remasteredeen (PC-modi)
-seo_desc = Omat biisit Need for Speed Hot Pursuitiin (2010) ja Hot Pursuit Remasterediin uusina kappaleina kisoihin, aika-ajoihin, Rapid Responseen, vapaaseen ajoon ja takaa-ajoihin. Biisit YouTubesta / YT Musicista / Spotifysta / Deezeristä. Myös Steam Deck. Ilmainen ja avointa lähdekoodia.
+seo_title = NFS Hot Pursuit -musiikkimodi — 2010 ja Remastered (PC)
+seo_desc = Soundtrack-modi Need for Speed Hot Pursuitiin (2010) ja Remasteredeen: omat biisit kisoihin ja takaa-ajoihin. Ilmainen, ei modimanageria, myös Steam Deck.
 heroTag = Oman musiikin modi · NFS Hot Pursuit · 2010 + Remastered · PC
 lead = Omat kappaleesi **Need for Speed Hot Pursuitiin** ja **Hot Pursuit Remasteredeen** — uusina raitoina kisoissa ja takaa-ajoissa, pelin musiikin rinnalla.
 hubSub = Ilmaisia avoimen lähdekoodin ohjelmia. Unbound, Heat ja Hot Pursuit ovat valmiina.

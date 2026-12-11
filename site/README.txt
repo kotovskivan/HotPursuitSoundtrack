@@ -32,3 +32,8 @@
   static\img\hub-unbound.jpg, hub-heat.jpg — копии с сайта Heat
   static\favicon*.png / .ico, apple-touch-icon.png   значок «HP-сигнал» (02.12; favicon.svg — тот же, на случай старых ссылок)
   og.jpg (превью ссылки 1200x630) — ЕЩЕ НЕТ: снять с первого экрана перед публикацией.
+
+11.12: страницы берут webp (bg.webp, hub-*.webp, hub-*-s.webp), телефон — video\hero-m.mp4. Меняешь jpg / hero.mp4 — пересобрать и копии:
+  ffmpeg -i bg.jpg -c:v libwebp -quality 78 bg.webp
+  ffmpeg -i hero.mp4 -an -vf "crop=960:544,scale=720:408:flags=lanczos,fps=24" -c:v libx264 -preset veryslow -crf 33 -pix_fmt yuv420p -movflags +faststart hero-m.mp4
+  title до 60 знаков, описание 140-160 (под поисковые запросы); h1 = heroTag + лого.

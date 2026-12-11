@@ -28,8 +28,8 @@ hOff = 오프라인 전용
 license = 코드는 AI(Anthropic의 Claude)와 함께 작성했습니다. 라이선스 — GNU GPL v3: 자유롭게 쓰고, 공유하고, 수정하세요 — “Kitivski + Claude” 표기와 공개 코드는 유지해 주세요.
 
 # --- Hot Pursuit ---
-seo_title = Hot Pursuit Soundtrack — NFS 핫 퍼슛 & 리마스터에 나만의 음악 (PC 모드)
-seo_desc = Need for Speed Hot Pursuit(2010)와 Hot Pursuit Remastered에 내 노래를 새 트랙으로 — 레이스, 타임 트라이얼, Rapid Response, 자유 주행, 추격에. YouTube / YT Music / Spotify / Deezer 노래도. Steam Deck도 지원. 무료, 오픈 소스.
+seo_title = NFS 핫 퍼슛 커스텀 음악 모드 — 2010 · 리마스터 (PC)
+seo_desc = 니드 포 스피드 핫 퍼슛(2010·리마스터) 사운드트랙 모드: 내 노래를 레이스와 추격의 새 트랙으로 넣으세요. 무료, 모드 매니저 불필요, Steam Deck 지원.
 heroTag = 나만의 음악 모드 · NFS Hot Pursuit · 2010 + Remastered · PC
 lead = **Need for Speed Hot Pursuit**와 **Hot Pursuit Remastered**에 내 노래를 — 레이스와 추격의 새 트랙으로, 게임 음악과 함께.
 hubSub = 무료 오픈 소스 프로그램. Unbound, Heat, Hot Pursuit 모두 준비됐어요.

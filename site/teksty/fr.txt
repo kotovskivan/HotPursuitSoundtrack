@@ -28,8 +28,8 @@ hOff = Hors ligne uniquement
 license = Le code a été écrit avec l'IA (Claude d'Anthropic). Licence — GNU GPL v3 : utilise-le, partage-le, modifie-le — garde la mention « Kitivski + Claude » et le code ouvert.
 
 # --- Hot Pursuit ---
-seo_title = Hot Pursuit Soundtrack — ta musique dans NFS Hot Pursuit et Remastered (mod PC)
-seo_desc = Tes chansons dans Need for Speed Hot Pursuit (2010) et Hot Pursuit Remastered comme nouveaux titres en course, contre-la-montre, Rapid Response, conduite libre et poursuites. Chansons de YouTube / YT Music / Spotify / Deezer. Steam Deck aussi. Gratuit et open source.
+seo_title = NFS Hot Pursuit : mod musique perso 2010 et Remastered
+seo_desc = Mod bande-son pour Need for Speed Hot Pursuit (2010) et Remastered : tes chansons en course et en poursuite. Gratuit, sans gestionnaire de mods, Steam Deck.
 heroTag = Mod musique perso · NFS Hot Pursuit · 2010 + Remastered · PC
 lead = Tes chansons dans **Need for Speed Hot Pursuit** et **Hot Pursuit Remastered** : de nouvelles pistes en course et en poursuite, à côté de la musique du jeu.
 hubSub = Programmes gratuits et open source. Unbound, Heat et Hot Pursuit sont prêts.

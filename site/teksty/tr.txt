@@ -28,8 +28,8 @@ hOff = Sadece çevrimdışı
 license = Kod yapay zekâ ile yazıldı (Anthropic'in Claude'u). Lisans — GNU GPL v3: kullan, paylaş, değiştir — “Kitivski + Claude” imzasını ve açık kodu koru.
 
 # --- Hot Pursuit ---
-seo_title = Hot Pursuit Soundtrack — NFS Hot Pursuit ve Remastered'a kendi müziğin (PC modu)
-seo_desc = Need for Speed Hot Pursuit (2010) ve Hot Pursuit Remastered'da kendi şarkıların: yarışlarda, zamana karşıda, Rapid Response'ta, serbest sürüşte ve takiplerde yeni parçalar olarak. YouTube / YT Music / Spotify / Deezer'dan şarkılar. Steam Deck de var. Ücretsiz, açık kaynak.
+seo_title = NFS Hot Pursuit müzik modu — 2010 ve Remastered (PC)
+seo_desc = Need for Speed Hot Pursuit (2010) ve Remastered için soundtrack modu: şarkıların yarış ve takiplerde yeni parça olur. Ücretsiz, mod yöneticisi gerekmez.
 heroTag = Kendi müziğin için mod · NFS Hot Pursuit · 2010 + Remastered · PC
 lead = **Need for Speed Hot Pursuit** ve **Hot Pursuit Remastered**'da kendi şarkıların — yarışlarda ve kovalamacalarda, oyunun müziğinin yanında yeni parçalar olarak.
 hubSub = Ücretsiz, açık kaynaklı programlar. Unbound, Heat ve Hot Pursuit hazır.

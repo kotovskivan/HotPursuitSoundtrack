@@ -28,8 +28,8 @@ hOff = Тільки офлайн
 license = Код написано з ШІ (Claude від Anthropic). Ліцензія — GNU GPL v3: користуйся, ділися, змінюй — залиш підпис «Kitivski + Claude» і відкритий код.
 
 # --- Hot Pursuit ---
-seo_title = Hot Pursuit Soundtrack — своя музика в NFS Hot Pursuit і Remastered (мод для PC)
-seo_desc = Свої пісні в Need for Speed Hot Pursuit (2010) і Hot Pursuit Remastered — новими треками в гонках, на час, Rapid Response, вільній їзді й погонях. Пісні з YouTube / YT Music / Spotify / Deezer. І Steam Deck. Безкоштовно, відкритий код.
+seo_title = NFS Hot Pursuit: своя музика — мод 2010 і Remastered (PC)
+seo_desc = Мод на саундтрек Need for Speed Hot Pursuit (2010) і Remastered: свої пісні новими треками в гонках і погонях. Безкоштовно, без модменеджера, є Steam Deck.
 heroTag = Мод на свою музику · NFS Hot Pursuit · 2010 + Remastered · PC
 lead = Свої пісні в **Need for Speed Hot Pursuit** і **Hot Pursuit Remastered** — новими треками в гонках і погонях, поруч із музикою гри.
 hubSub = Безкоштовні програми з відкритим кодом. Unbound, Heat і Hot Pursuit уже готові.

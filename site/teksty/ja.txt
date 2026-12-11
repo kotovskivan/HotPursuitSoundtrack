@@ -28,8 +28,8 @@ hOff = オフライン専用
 license = コードは AI（Anthropic の Claude）と一緒に書きました。ライセンス — GNU GPL v3：自由に使い、共有し、改変できます — 「Kitivski + Claude」のクレジットとオープンなコードを残してください。
 
 # --- Hot Pursuit ---
-seo_title = Hot Pursuit Soundtrack — NFS ホット・パースート／リマスターに自分の音楽を（PC用MOD）
-seo_desc = Need for Speed Hot Pursuit（2010）と Hot Pursuit Remastered に、自分の曲を新しい曲として — レース、タイムトライアル、Rapid Response、フリードライブ、追跡に。YouTube / YT Music / Spotify / Deezer の曲も。Steam Deck にも対応。無料・オープンソース。
+seo_title = NFS ホット・パースート音楽MOD — 2010／リマスター
+seo_desc = ニード・フォー・スピード ホット・パースート（2010／リマスター）の音楽MOD。自分の曲をレースと追跡の新曲に。無料、MOD管理ツール不要、Steam Deck対応。
 heroTag = 自分の音楽MOD · NFS Hot Pursuit · 2010 + Remastered · PC
 lead = **Need for Speed Hot Pursuit** と **Hot Pursuit Remastered** に自分の曲を。レースと追跡の新しいトラックとして、ゲームの音楽と一緒に流れます。
 hubSub = 無料のオープンソースアプリ。Unbound、Heat、Hot Pursuit が完成しました。

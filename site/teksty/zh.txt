@@ -28,8 +28,8 @@ hOff = 仅限离线
 license = 代码由 AI（Anthropic 的 Claude）协助编写。许可证 —— GNU GPL v3：可以使用、分享、修改 —— 请保留 “Kitivski + Claude” 署名并保持代码开源。
 
 # --- Hot Pursuit ---
-seo_title = Hot Pursuit Soundtrack — 为《极品飞车：热力追踪》及重制版加入自己的音乐（PC 模组）
-seo_desc = 在 Need for Speed Hot Pursuit（2010）和 Hot Pursuit Remastered 中，把你自己的歌作为新曲目放进比赛、计时赛、Rapid Response、自由驾驶和追逐。歌曲可来自 YouTube / YT Music / Spotify / Deezer。也支持 Steam Deck。免费、开源。
+seo_title = 极品飞车热力追踪自定义音乐模组（2010／重制版）PC
+seo_desc = 《极品飞车14：热力追踪》（NFS Hot Pursuit）及重制版原声模组：把自己的歌作为比赛和追逐中的新曲目加入游戏。免费，无需模组管理器，支持 Steam Deck。
 heroTag = 自定义音乐模组 · NFS Hot Pursuit · 2010 + Remastered · PC
 lead = 在 **Need for Speed Hot Pursuit** 和 **Hot Pursuit Remastered** 里播放你自己的歌——作为比赛和追逐中的新曲目，与游戏音乐并存。
 hubSub = 免费的开源程序。Unbound、Heat 和 Hot Pursuit 都已就绪。

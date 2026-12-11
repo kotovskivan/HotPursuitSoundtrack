@@ -71,6 +71,36 @@ _HUB = Path(r"E:/mod-stanciya/outputs/nfs-own-music/redizajn/zhivoj")
 _DEAD = {"https://nfsmods.xyz/mod/8254"}
 _PODVAL_NOTE = '{{foot}}'
 
+def _webp_size(p):
+    d = p.read_bytes()[:40]
+    if d[12:16] == b"VP8X":
+        return 1 + int.from_bytes(d[24:27], "little"), 1 + int.from_bytes(d[27:30], "little")
+    if d[12:16] == b"VP8L":
+        v = int.from_bytes(d[21:25], "little")
+        return 1 + (v & 0x3FFF), 1 + ((v >> 14) & 0x3FFF)
+    if d[12:16] == b"VP8 ":
+        return int.from_bytes(d[26:28], "little") & 0x3FFF, int.from_bytes(d[28:30], "little") & 0x3FFF
+    return None
+
+
+def _img_fix(page):
+    """11.12 (доступность): скрину инструкции — подпись из текста его карточки (иначе кнопка без названия),
+    всем скринам без width / height — настоящие размеры (место под картинку держится до загрузки)."""
+    def card(m):
+        text = html.unescape(re.sub(r"<[^>]+>", "", m.group(2))).strip()
+        return m.group(0).replace('alt=""', f'alt="{html.escape(text, quote=True)}"')
+    page = re.sub(r'<li class="ic"><p class="ic-t">((?:(.*?)))</p>.*?</li>', card, page, flags=re.S)
+
+    def size(m):
+        tag = m.group(0)
+        if " width=" in tag:
+            return tag
+        f = ROOT / "static" / "img" / m.group(1)
+        wh = _webp_size(f) if f.exists() else None
+        return tag if not wh else tag.replace("<img ", f'<img width="{wh[0]}" height="{wh[1]}" ', 1)
+    return re.sub(r'<img src="(?:\.\./)?img/([\w.-]+\.webp)"[^>]*>', size, page)
+
+
 def main():
     if not (ROOT / "sajt.txt").exists():
         fail("нет sajt.txt рядом со скриптом")
@@ -294,6 +324,7 @@ def main():
             fail(f"{L}: в странице остались {{{{...}}}} — проверь shablon.html")
         dest = OUT / path_of(L) / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
+        page = _img_fix(page)
         page = page.replace("▶", "▶︎")   # 18.11: ▶ на iPhone рисовался смайликом — FE0E = «рисуй как текст»
         dest.write_text(page, encoding="utf-8")
         print(f"  {L:3} -> gotovo/{path_of(L)}index.html   «{title}»")
